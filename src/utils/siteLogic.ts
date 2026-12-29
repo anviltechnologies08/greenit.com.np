@@ -7,7 +7,7 @@ export interface GreenRoiResult {
   annualKwhSaved: number;
   annualCo2KgReduced: number;
   annualPowerCostSavedNpr: number;
-  exchangeThreeYearSavingsUsd: number;
+  messagingThreeYearSavingsUsd: number;
 }
 
 export interface ContactFormData {
@@ -32,7 +32,12 @@ export type ValidationErrors<T> = Partial<Record<keyof T, string>>;
 
 const VALID_PAGES: PageKey[] = ['home', 'about', 'solutions', 'services', 'careers', 'contact'];
 
-export function resolveRoute(pathnameOrHash: string): PageKey {
+export interface RouteState {
+  page: PageKey;
+  solutionSlug: string | null;
+}
+
+export function resolveRouteState(pathnameOrHash: string): RouteState {
   const cleaned = pathnameOrHash
     .replace(/^#/, '')
     .split('?')[0]
@@ -40,10 +45,25 @@ export function resolveRoute(pathnameOrHash: string): PageKey {
     .toLowerCase();
 
   if (!cleaned || cleaned === 'index.html') {
-    return 'home';
+    return { page: 'home', solutionSlug: null };
   }
 
-  return VALID_PAGES.includes(cleaned as PageKey) ? (cleaned as PageKey) : 'home';
+  const segments = cleaned.split('/').filter(Boolean);
+  const head = segments[0];
+
+  if (head === 'solutions' && segments[1]) {
+    return { page: 'solutions', solutionSlug: segments[1] };
+  }
+
+  if (VALID_PAGES.includes(head as PageKey)) {
+    return { page: head as PageKey, solutionSlug: null };
+  }
+
+  return { page: 'home', solutionSlug: null };
+}
+
+export function resolveRoute(pathnameOrHash: string): PageKey {
+  return resolveRouteState(pathnameOrHash).page;
 }
 
 export function calculateGreenRoi(physicalServers: number, mailboxes: number): GreenRoiResult {
@@ -61,16 +81,16 @@ export function calculateGreenRoi(physicalServers: number, mailboxes: number): G
   const virtualAnnualKwh = effectiveHosts * 0.728 * 8760;
   const annualKwhSaved = Math.max(0, Math.round(legacyAnnualKwh - virtualAnnualKwh));
 
-  // Blended commercial grid + diesel backup backup factor in Nepal (~0.35 kg CO2 per kWh saved)
+  // Blended commercial grid + diesel backup factor in Nepal (~0.35 kg CO2 per kWh saved)
   const annualCo2KgReduced = Math.round(annualKwhSaved * 0.35);
 
   // Blended commercial tariff + backup inverter/generator cost (~NPR 16 / kWh)
   const annualPowerCostSavedNpr = annualKwhSaved * 16;
 
-  // Per-user SaaS email (~$6/user/mo -> $216 over 3 yrs) vs local MS Exchange server licensing & maintenance
+  // Per-user SaaS email (~$6/user/mo -> $216 over 3 yrs) vs sovereign on-premises enterprise mail infrastructure
   const saasThreeYearUsd = safeMailboxes * 6 * 36;
-  const localExchangeThreeYearUsd = 4800 + safeMailboxes * 42;
-  const exchangeThreeYearSavingsUsd = Math.max(0, Math.round(saasThreeYearUsd - localExchangeThreeYearUsd));
+  const localMessagingThreeYearUsd = 4800 + safeMailboxes * 42;
+  const messagingThreeYearSavingsUsd = Math.max(0, Math.round(saasThreeYearUsd - localMessagingThreeYearUsd));
 
   return {
     physicalServers: safeServers,
@@ -79,7 +99,7 @@ export function calculateGreenRoi(physicalServers: number, mailboxes: number): G
     annualKwhSaved,
     annualCo2KgReduced,
     annualPowerCostSavedNpr,
-    exchangeThreeYearSavingsUsd,
+    messagingThreeYearSavingsUsd,
   };
 }
 

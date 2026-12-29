@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ArrowRight,
   Award,
+  Building2,
   Check,
   Leaf,
   MapPin,
@@ -11,8 +12,9 @@ import {
 } from 'lucide-react';
 import {
   CLIENT_SECTORS,
+  COMPANY_ABOUT_DETAIL,
   COMPANY_INFO,
-  ENTERPRISE_ECOSYSTEM_BRANDS,
+  COMPANY_PROFILE_FACTS,
   IMAGES,
   PARTNERS,
 } from '../data/greenItContent';
@@ -27,10 +29,10 @@ interface AboutPageProps {
 
 const PARTNER_CATEGORIES = [
   'All',
-  'Virtualization & Cloud',
+  'Compute & Virtualization',
   'Storage & Continuity',
-  'Security & Backup',
-  'Networking & Systems',
+  'Networking & Edge',
+  'Cyber Security & OS',
 ] as const;
 
 const PILLARS = [
@@ -39,28 +41,28 @@ const PILLARS = [
     icon: Leaf,
     title: 'Green Computing — Less Input, Huge Output',
     description:
-      'We pioneer eco-friendly IT deployment in Nepal by moving organizations off wasteful single-app physical servers (5–10% utilization) onto VMware hypervisors (up to 95% utilization) and <5W PanoLogic zero clients.',
+      'We pioneer eco-friendly IT deployment in Nepal by moving organizations off wasteful single-app physical servers (5–10% utilization) onto enterprise hypervisors (up to 95% utilization) and <5W zero-client endpoints.',
   },
   {
     number: '02',
     icon: Award,
-    title: 'Authorized Global Standards',
+    title: 'Vendor-Neutral Systems Integration',
     description:
-      'Every architecture runs on genuine vendor-certified hardware and software from VMware, NetApp, Microsoft, Cisco, Veeam, Neverfail, RedHat, and Trend Micro—eliminating licensing risk and unsupported workarounds.',
+      'We design around your workload requirements—not a single OEM catalog. Every architecture integrates genuine, standards-compliant hardware and software from global leaders to eliminate lock-in and licensing risk.',
   },
   {
     number: '03',
     icon: ShieldAlert,
     title: 'Quick Response Team (QRT)',
     description:
-      'Enterprise infrastructure is only as reliable as the team behind it. Our dedicated QRT specialists combine continuous visible network monitoring with rapid on-site Kathmandu dispatch.',
+      'Enterprise infrastructure is only as reliable as the team behind it. Our dedicated QRT specialists combine continuous visible network monitoring with rapid on-site Kathmandu dispatch across multi-vendor stacks.',
   },
   {
     number: '04',
     icon: TrendingUp,
     title: 'SWOT, TCO & Measurable ROI',
     description:
-      'From local Microsoft Exchange hosting that eliminates compounding per-seat SaaS renewals to formal SWOT, TCO, and Cost-Benefit modeling, every engagement is accountable to hard business ROI.',
+      'From sovereign on-premises corporate messaging that replaces compounding per-seat SaaS renewals to formal SWOT, TCO, and Cost-Benefit modeling, every engagement is accountable to hard business ROI.',
   },
 ];
 
@@ -120,9 +122,103 @@ export function AboutPage({ onRequestConsultation }: AboutPageProps) {
         </div>
       </section>
 
+      {/* Comprehensive Company Overview — About Green IT Solutions Pvt. Ltd. */}
+      <Reveal>
+        <section
+          aria-labelledby="company-story-heading"
+          className="border-t border-[#E2E8E5] bg-white py-20"
+        >
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
+            <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+              {/* Left Narrative & Core Institutional Commitments */}
+              <div className="lg:col-span-7 space-y-6">
+                <div className="space-y-3">
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#057A55]">
+                    <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{COMPANY_ABOUT_DETAIL.eyebrow}</span>
+                  </p>
+                  <h2
+                    id="company-story-heading"
+                    className="font-display text-3xl font-bold leading-tight tracking-tight text-[#0E1714] sm:text-4xl"
+                  >
+                    {COMPANY_ABOUT_DETAIL.headline}
+                  </h2>
+                </div>
+
+                <div className="space-y-4 text-sm leading-relaxed text-[#3D4E47] sm:text-[15px]">
+                  {COMPANY_ABOUT_DETAIL.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+
+                <div className="grid gap-4 pt-2 sm:grid-cols-2">
+                  {COMPANY_ABOUT_DETAIL.commitments.map((item) => (
+                    <div
+                      key={item.title}
+                      className="rounded-xl border border-[#DCE5E0] bg-[#F8FAF9] p-5 space-y-2"
+                    >
+                      <h3 className="flex items-start gap-2 font-display text-sm font-bold text-[#0E1714]">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#057A55]"
+                          aria-hidden="true"
+                        />
+                        <span>{item.title}</span>
+                      </h3>
+                      <p className="pl-6 text-xs leading-relaxed text-[#4A5B54]">
+                        {item.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Corporate Profile Facts Card */}
+              <aside className="lg:col-span-5 rounded-2xl border border-[#DCE5E0] bg-[#F8FAF9] p-6 sm:p-8 space-y-6">
+                <div className="space-y-1.5 border-b border-[#E2E8E5] pb-5">
+                  <p className="text-xs font-semibold text-[#057A55]">
+                    Corporate Profile
+                  </p>
+                  <h3 className="font-display text-2xl font-bold text-[#0E1714]">
+                    {COMPANY_INFO.name}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-[#4A5B54]">
+                    Delivering independent systems integration, sustainable data centers, and contractual uptime across Nepal.
+                  </p>
+                </div>
+
+                <dl className="divide-y divide-[#E6ECE9] text-sm">
+                  {COMPANY_PROFILE_FACTS.map((fact) => (
+                    <div
+                      key={fact.label}
+                      className="flex flex-col gap-0.5 py-3 first:pt-0 last:pb-0"
+                    >
+                      <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#5E7068]">
+                        {fact.label}
+                      </dt>
+                      <dd className="font-medium text-[#0E1714]">{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => onRequestConsultation('IT Consultation (SWOT, TCO & ROI)')}
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#057A55] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#046C4E] cursor-pointer"
+                  >
+                    Schedule Executive Briefing
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
       {/* Four Operating Pillars */}
       <Reveal>
-        <section className="border-t border-[#E2E8E5] bg-white py-20">
+        <section className="border-t border-[#E2E8E5] bg-[#F8FAF9] py-20">
           <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
             <div className="max-w-2xl space-y-2.5">
               <p className="text-xs font-semibold text-[#057A55]">
@@ -174,13 +270,13 @@ export function AboutPage({ onRequestConsultation }: AboutPageProps) {
               <div className="space-y-2">
                 <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#057A55]">
                   <Award className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Authorized Global Vendor Partnerships</span>
+                  <span>Technology Partners Ecosystem</span>
                 </p>
                 <h2
                   id="partner-directory-heading"
                   className="font-display text-3xl font-bold tracking-tight text-[#0E1714]"
                 >
-                  12 Official Global Technology Partners
+                  18 Global Technology Partner Products
                 </h2>
               </div>
 
@@ -218,7 +314,7 @@ export function AboutPage({ onRequestConsultation }: AboutPageProps) {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3 border-b border-[#EDF2EF] pb-4">
-                      <PartnerLogo id={partner.id} className="h-7 w-auto" />
+                      <PartnerLogo id={partner.id} className="h-7" />
                     </div>
                     <p className="mt-4 text-xs font-medium text-[#057A55]">
                       {partner.category} · {partner.role}
@@ -229,24 +325,6 @@ export function AboutPage({ onRequestConsultation }: AboutPageProps) {
                   </div>
                 </article>
               ))}
-            </div>
-
-            {/* Hardware & Platform Ecosystem Strip */}
-            <div className="mt-10 rounded-2xl border border-[#DCE5E0] bg-white p-6">
-              <p className="text-xs font-semibold text-[#5E7068]">
-                Additional Hardware, Server & Database Integrations Supported by Green IT Solutions
-              </p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                {ENTERPRISE_ECOSYSTEM_BRANDS.map((brand) => (
-                  <div
-                    key={brand.name}
-                    className="rounded-xl border border-[#EDF2EF] bg-[#F8FAF9] px-4 py-3"
-                  >
-                    <p className="font-display text-sm font-bold text-[#0E1714]">{brand.name}</p>
-                    <p className="mt-0.5 text-xs text-[#5E7068]">{brand.domain}</p>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </section>

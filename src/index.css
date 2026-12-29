@@ -126,6 +126,43 @@
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes nodePulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.08);
+  }
+}
+
+.animate-flow-line {
+  stroke-dasharray: 6 6;
+  animation: flowDash 1.4s linear infinite;
+}
+
+.animate-flow-line-slow {
+  stroke-dasharray: 8 8;
+  animation: flowDash 2.2s linear infinite;
+}
+
+.animate-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 2.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -136,7 +173,10 @@
   .animate-hero-stagger-1,
   .animate-hero-stagger-2,
   .animate-hero-stagger-3,
-  .marquee-track {
+  .marquee-track,
+  .animate-flow-line,
+  .animate-flow-line-slow,
+  .animate-node-pulse {
     animation: none;
   }
 

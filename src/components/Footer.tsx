@@ -3,6 +3,7 @@ import { COMPANY_INFO, type PageKey } from '../data/greenItContent';
 
 interface FooterProps {
   onNavigate: (page: PageKey) => void;
+  onSelectSolution: (slug: string) => void;
 }
 
 const FOOTER_LINKS: { key: PageKey; label: string }[] = [
@@ -14,16 +15,17 @@ const FOOTER_LINKS: { key: PageKey; label: string }[] = [
   { key: 'contact', label: 'Contact' },
 ];
 
-const SOLUTION_QUICK_LINKS = [
-  'Server Virtualization (VMware)',
-  'NetApp E-Series Storage',
-  'PanoLogic Zero-Client VDI',
-  'Microsoft Exchange Server',
-  'Neverfail & Veeam BCP',
-  'Cisco Networking & Security',
+const SOLUTION_QUICK_LINKS: { slug: string; label: string }[] = [
+  { slug: 'virtualization', label: 'Virtualization' },
+  { slug: 'storage', label: 'Storage' },
+  { slug: 'business-continuity-plan', label: 'Business Continuity Plan' },
+  { slug: 'security', label: 'Security & Firewalls' },
+  { slug: 'active-directory-solutions', label: 'Active Directory Solutions' },
+  { slug: 'email-solution', label: 'Email Solution & Security' },
+  { slug: 'virtual-desktop-infrastructure-vdi', label: 'Virtual Desktop (VDI)' },
 ];
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer({ onNavigate, onSelectSolution }: FooterProps) {
   return (
     <footer className="border-t border-[#E2E8E5] bg-white">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 py-14 sm:px-8 lg:px-10 xl:px-12">
@@ -45,7 +47,7 @@ export function Footer({ onNavigate }: FooterProps) {
               />
             </a>
             <p className="max-w-sm text-sm leading-relaxed text-[#4A5B54]">
-              {COMPANY_INFO.mission} Pioneer in energy-efficient enterprise virtualization, NetApp storage, Microsoft Exchange, Cisco networking, and 24/7 Quick Response Team support in Nepal.
+              {COMPANY_INFO.mission} Independent, vendor-neutral systems integrator delivering green virtualization, enterprise storage, resilient networking, cybersecurity, and 24/7 Quick Response Team support in Nepal.
             </p>
             <div className="space-y-1.5 text-xs text-[#5E7068]">
               <p className="flex items-start gap-2">
@@ -83,20 +85,20 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <div className="md:col-span-3 space-y-3">
             <h2 className="font-display text-sm font-bold text-[#0E1714]">
-              Core Solutions
+              Enterprise Solutions
             </h2>
             <ul className="space-y-2.5 text-sm">
-              {SOLUTION_QUICK_LINKS.map((label) => (
-                <li key={label}>
+              {SOLUTION_QUICK_LINKS.map((item) => (
+                <li key={item.slug}>
                   <a
-                    href="#/solutions"
+                    href={`#/solutions/${item.slug}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate('solutions');
+                      onSelectSolution(item.slug);
                     }}
                     className="text-[#4A5B54] transition-colors hover:text-[#057A55]"
                   >
-                    {label}
+                    {item.label}
                   </a>
                 </li>
               ))}

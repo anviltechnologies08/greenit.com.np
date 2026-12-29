@@ -37,10 +37,10 @@ export function GreenRoiEstimator({ onRequestConsultation }: GreenRoiEstimatorPr
                 id="roi-heading"
                 className="font-display text-2xl font-bold tracking-tight text-[#0E1714] sm:text-3xl"
               >
-                Model your virtualization & Exchange savings
+                Model your consolidation & messaging savings
               </h2>
               <p className="text-sm leading-relaxed text-[#4A5B54]">
-                Estimate how consolidating underutilized physical servers on VMware (from 5–10% up to 95% utilization) and migrating growing teams to local Microsoft Exchange reduces power draw and 3-year licensing spend.
+                Estimate how consolidating underutilized physical servers onto enterprise hypervisors (from 5–10% up to 95% utilization) and migrating growing teams to sovereign on-premises email reduces power draw and 3-year licensing spend.
               </p>
             </div>
 
@@ -115,7 +115,7 @@ export function GreenRoiEstimator({ onRequestConsultation }: GreenRoiEstimatorPr
               <div className="bg-[#F8FAF9] p-6 transition-colors hover:bg-[#F1F7F4]">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-medium text-[#5E7068]">
-                    Target VMware HA Footprint
+                    Target HA Cluster Footprint
                   </p>
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E6F4EE] text-[#057A55]">
                     <Server className="h-4 w-4" aria-hidden="true" />
@@ -166,14 +166,14 @@ export function GreenRoiEstimator({ onRequestConsultation }: GreenRoiEstimatorPr
               <div className="bg-[#F8FAF9] p-6 transition-colors hover:bg-[#F1F7F4]">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-medium text-[#5E7068]">
-                    3-Year MS Exchange Licensing Savings
+                    3-Year Sovereign Mail TCO Savings
                   </p>
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E6F4EE] text-[#057A55]">
                     <TrendingDown className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
                 <p className="mt-3 font-mono text-3xl font-semibold tabular-nums text-[#057A55]">
-                  ${formatNumber(roi.exchangeThreeYearSavingsUsd)}
+                  ${formatNumber(roi.messagingThreeYearSavingsUsd)}
                 </p>
                 <p className="mt-1.5 text-xs text-[#4A5B54]">
                   Compared against recurring per-seat cloud mail plans
@@ -187,7 +187,7 @@ export function GreenRoiEstimator({ onRequestConsultation }: GreenRoiEstimatorPr
               </p>
               <button
                 type="button"
-                onClick={() => onRequestConsultation('Server Virtualization')}
+                onClick={() => onRequestConsultation('Server Virtualization & Consolidation')}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#057A55] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#046C4E] hover:shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Request SWOT & TCO Audit

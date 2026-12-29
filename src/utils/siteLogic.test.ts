@@ -4,45 +4,59 @@ import {
   calculateGreenRoi,
   filterByCategory,
   resolveRoute,
+  resolveRouteState,
   validateCareerApplication,
   validateContactForm,
 } from './siteLogic';
 
-test('resolveRoute maps valid routes and defaults unknown paths to home', () => {
+test('resolveRoute and resolveRouteState map top-level and individual solution routes', () => {
   assert.equal(resolveRoute('/'), 'home');
   assert.equal(resolveRoute('/solutions'), 'solutions');
   assert.equal(resolveRoute('#/services'), 'services');
   assert.equal(resolveRoute('/CAREERS/'), 'careers');
   assert.equal(resolveRoute('/about?tab=qrt'), 'about');
   assert.equal(resolveRoute('/non-existent'), 'home');
+
+  assert.deepEqual(resolveRouteState('#/solutions/virtualization'), {
+    page: 'solutions',
+    solutionSlug: 'virtualization',
+  });
+  assert.deepEqual(resolveRouteState('/solutions/email-security/'), {
+    page: 'solutions',
+    solutionSlug: 'email-security',
+  });
+  assert.deepEqual(resolveRouteState('#/solutions'), {
+    page: 'solutions',
+    solutionSlug: null,
+  });
 });
 
-test('calculateGreenRoi computes server consolidation, energy savings, and Exchange TCO', () => {
+test('calculateGreenRoi computes server consolidation, energy savings, and messaging TCO', () => {
   const result = calculateGreenRoi(24, 300);
   assert.equal(result.physicalServers, 24);
   assert.equal(result.consolidatedHosts, 5);
   assert.equal(result.serversRetired, 19);
   assert.ok(result.annualKwhSaved > 50000);
   assert.ok(result.annualCo2KgReduced > 15000);
-  assert.ok(result.exchangeThreeYearSavingsUsd > 40000);
+  assert.ok(result.messagingThreeYearSavingsUsd > 40000);
 
   // Small inputs clamp safely and never return negative savings
   const small = calculateGreenRoi(1, 5);
   assert.equal(small.physicalServers, 2);
   assert.ok(small.annualKwhSaved >= 0);
-  assert.ok(small.exchangeThreeYearSavingsUsd >= 0);
+  assert.ok(small.messagingThreeYearSavingsUsd >= 0);
 });
 
 test('filterByCategory filters cleanly by category and department', () => {
   const items = [
     { id: '1', category: 'Virtualization', department: 'Engineering & Support' },
-    { id: '2', category: 'Enterprise Email', department: 'Growth & Content' },
+    { id: '2', category: 'Enterprise Email', department: 'Growth & Advisory' },
     { id: '3', category: 'Virtualization', department: 'Engineering & Support' },
   ];
 
   assert.equal(filterByCategory(items, 'All', 'category').length, 3);
   assert.equal(filterByCategory(items, 'Virtualization', 'category').length, 2);
-  assert.equal(filterByCategory(items, 'Growth & Content', 'department').length, 1);
+  assert.equal(filterByCategory(items, 'Growth & Advisory', 'department').length, 1);
 });
 
 test('validateContactForm catches invalid inputs and passes valid submissions', () => {
@@ -67,7 +81,7 @@ test('validateContactForm catches invalid inputs and passes valid submissions', 
     organization: 'Himalayan Finance Ltd.',
     email: 'aarav@himalayanfinance.com.np',
     phone: '+977-9851034042',
-    topic: 'Server & Desktop Virtualization',
+    topic: 'Server Virtualization & Consolidation',
     message: 'We want to consolidate 18 physical servers and review AMS options.',
   });
 
@@ -76,7 +90,7 @@ test('validateContactForm catches invalid inputs and passes valid submissions', 
 
 test('validateCareerApplication validates required fields and note length', () => {
   const invalid = validateCareerApplication({
-    roleId: 'support-engineer-vmware',
+    roleId: 'systems-integration-engineer',
     fullName: 'A',
     email: 'bad@',
     phone: 'abc',
@@ -91,12 +105,12 @@ test('validateCareerApplication validates required fields and note length', () =
   assert.ok(invalid.coverNote);
 
   const valid = validateCareerApplication({
-    roleId: 'support-engineer-vmware',
+    roleId: 'systems-integration-engineer',
     fullName: 'Nabin Gurung',
     email: 'nabin.gurung@example.com',
     phone: '+977-9841002233',
     experienceYears: '3 years',
-    coverNote: 'Three years administering VMware vSphere clusters, Veeam backups, and Microsoft Exchange.',
+    coverNote: 'Three years administering enterprise hypervisor clusters, SAN storage, and corporate messaging systems.',
   });
 
   assert.deepEqual(valid, {});

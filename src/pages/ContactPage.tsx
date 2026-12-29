@@ -10,6 +10,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/greenItContent';
+import { GreenItOfficeMap } from '../components/GreenItOfficeMap';
 import {
   validateContactForm,
   type ContactFormData,
@@ -22,18 +23,21 @@ interface ContactPageProps {
 
 const TOPIC_OPTIONS = [
   'IT Consultation (SWOT, TCO & ROI)',
-  'Server Virtualization',
+  'Baseline Survey & Scientific Reporting',
+  '24/7 Visible Network Monitoring',
+  'Annual Maintenance Services (AMS) & QRT',
+  'Enterprise IT & Staff Corporate Training',
+  'Resident Engineering & Technical Outsourcing',
+  'Virtualization',
+  'Database Management',
+  'Storage',
+  'Business Continuity Plan',
+  'Security',
+  'Active Directory Solutions',
+  'Email Solution',
+  'Email Security',
   'Virtual Desktop Infrastructure (VDI)',
-  'Enterprise Storage (NetApp E-Series)',
-  'Microsoft Exchange & Email Security',
-  'Business Continuity Plan (BCP) & DR',
-  'Enterprise Networking & Cyber Security',
-  'Enterprise Servers & Database Management',
-  'Baseline Survey & Report Generation',
-  'Network Monitoring',
-  'Annual Maintenance Services (AMS)',
-  'Corporate Training',
-  'Technical & Virtual Outsourcing',
+  'Servers',
   'Essential Care AMS Inquiry',
   'Enterprise QRT AMS Inquiry',
   'Mission-Critical 24/7 Inquiry',
@@ -111,7 +115,7 @@ export function ContactPage({ preselectedTopic }: ContactPageProps) {
             Speak directly with our Kathmandu engineering desk.
           </h1>
           <p className="text-base leading-relaxed text-[#4A5B54]">
-            Request a baseline infrastructure survey, SWOT/TCO sizing review, NetApp storage brief, Microsoft Exchange comparison, or Annual Maintenance Service (AMS) quote.
+            Request a baseline infrastructure survey, vendor-neutral SWOT/TCO sizing review, storage architecture brief, sovereign messaging comparison, or Annual Maintenance Service (AMS) quote.
           </p>
         </div>
 
@@ -392,6 +396,9 @@ export function ContactPage({ preselectedTopic }: ContactPageProps) {
             </div>
           </aside>
         </div>
+
+        {/* Interactive Kathmandu Headquarters Map */}
+        <GreenItOfficeMap />
       </section>
     </div>
   );

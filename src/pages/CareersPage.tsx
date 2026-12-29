@@ -116,10 +116,10 @@ export function CareersPage() {
               <Award className="h-5 w-5" aria-hidden="true" />
             </span>
             <p className="mt-4 font-display text-lg font-bold text-[#0E1714]">
-              Vendor Certification Path
+              Multi-Domain Certification Path
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-[#4A5B54]">
-              Hands-on production exposure across VMware, NetApp E-Series, Microsoft Exchange, Cisco, Veeam, and RedHat environments.
+              Hands-on production exposure across enterprise virtualization, SAN/NAS storage, sovereign messaging, core networking, backup systems, and cybersecurity.
             </p>
           </div>
           <div className="card-interactive rounded-2xl border border-[#DCE5E0] bg-white p-6">
@@ -395,7 +395,7 @@ export function CareersPage() {
                   type="text"
                   value={formData.experienceYears}
                   onChange={(e) => setFormData({ ...formData, experienceYears: e.target.value })}
-                  placeholder="e.g., 3 years VMware, NetApp & Windows Server"
+                  placeholder="e.g., 3 years enterprise virtualization, storage & networking"
                   className="mt-1.5 w-full rounded-lg border border-[#D4DDD8] bg-[#F8FAF9] px-3.5 py-2.5 text-sm text-[#0E1714] focus:border-[#057A55] focus:bg-white focus:outline-none"
                 />
                 {errors.experienceYears && (

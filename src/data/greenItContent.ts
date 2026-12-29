@@ -2,9 +2,12 @@ export type PageKey = 'home' | 'about' | 'solutions' | 'services' | 'careers' | 
 
 export type SolutionIconName =
   | 'server'
+  | 'cpu'
   | 'monitor'
   | 'hardDrive'
   | 'mail'
+  | 'mailShield'
+  | 'keyRound'
   | 'refresh'
   | 'shield'
   | 'database';
@@ -25,23 +28,50 @@ export type ClientSectorIconName =
   | 'heartPulse'
   | 'radio';
 
+export type ServiceTrack =
+  | 'Advisory & Audits'
+  | 'Operations & Care'
+  | 'Enablement & Staffing';
+
+export interface SolutionFlowNode {
+  code: string;
+  label: string;
+  sublabel: string;
+  metric: string;
+  signalLabel: string;
+  detail: string;
+}
+
+export interface SolutionFaq {
+  question: string;
+  answer: string;
+}
+
 export interface SolutionItem {
   id: string;
   number: string;
   title: string;
+  tagline: string;
+  heroImage: string;
   icon: SolutionIconName;
   category:
     | 'Virtualization & VDI'
     | 'Storage & Continuity'
     | 'Email & Messaging'
-    | 'Networking & Security'
+    | 'Security & Identity'
     | 'Servers & Databases';
   summary: string;
+  detailedBrief: string[];
   challenge: string;
   architecture: string;
-  vendors: string[];
+  integrationLayers: string[];
   outcomes: string[];
   specs: { label: string; value: string }[];
+  flowTitle: string;
+  flowSubtitle: string;
+  flowNodes: [SolutionFlowNode, SolutionFlowNode, SolutionFlowNode, SolutionFlowNode];
+  deploymentPhases: { phase: string; title: string; detail: string }[];
+  faqs: SolutionFaq[];
   featured?: boolean;
 }
 
@@ -49,38 +79,50 @@ export interface ServiceItem {
   id: string;
   number: string;
   title: string;
+  track: ServiceTrack;
   icon: ServiceIconName;
   shortDesc: string;
   detail: string;
   deliverables: string[];
   responseCommitment: string;
+  faqs: SolutionFaq[];
+}
+
+export interface CompanyProfileFact {
+  label: string;
+  value: string;
 }
 
 export type PartnerId =
-  | 'vmware'
-  | 'netapp'
-  | 'microsoft'
-  | 'cisco'
+  | 'dell'
+  | 'lenovo'
+  | 'supermicro'
+  | 'nutanix'
+  | 'proxmox'
+  | 'citrix'
   | 'veeam'
-  | 'redhat'
+  | 'veritas'
+  | 'synology'
+  | 'cisco'
+  | 'fortinet'
+  | 'juniper'
+  | 'ubiquiti'
+  | 'paloalto'
   | 'trendmicro'
-  | 'symantec'
   | 'bitdefender'
-  | 'panologic'
-  | 'globalscape'
-  | 'neverfail';
+  | 'redhat'
+  | 'microsoft';
 
 export interface PartnerItem {
   id: PartnerId;
   name: string;
-  category: 'Virtualization & Cloud' | 'Storage & Continuity' | 'Security & Backup' | 'Networking & Systems';
+  category:
+    | 'Compute & Virtualization'
+    | 'Storage & Continuity'
+    | 'Networking & Edge'
+    | 'Cyber Security & OS';
   role: string;
   focus: string;
-}
-
-export interface EnterpriseEcosystemBrand {
-  name: string;
-  domain: string;
 }
 
 export interface ClientSectorItem {
@@ -146,6 +188,12 @@ export const IMAGES = {
   kathmanduStudio: '/src/assets/images/about_kathmandu_studio_1798539792539.jpg',
   virtualizationInfra: '/src/assets/images/solution_virtualization_infra_1798539787725.jpg',
   networkOperations: '/src/assets/images/service_network_operations_1798539791207.jpg',
+  solutionDatabase: '/src/assets/images/sol_database_analytics_1798553616972.jpg',
+  solutionStorage: '/src/assets/images/sol_enterprise_storage_1798553617237.jpg',
+  solutionContinuity: '/src/assets/images/sol_business_continuity_1798553621912.jpg',
+  solutionSecurity: '/src/assets/images/sol_cyber_security_1798553982264.jpg',
+  solutionEmailSecurity: '/src/assets/images/sol_email_security_1798553623726.jpg',
+  solutionVdi: '/src/assets/images/sol_vdi_workspace_1798553618877.jpg',
 } as const;
 
 export const COMPANY_INFO = {
@@ -153,8 +201,10 @@ export const COMPANY_INFO = {
   shortName: 'Green IT Solutions',
   slogan: 'Make your thoughts greener',
   mission: 'Shaping your creativity and job with an appropriate technology is our mission.',
-  philosophy: 'Less input and huge output — stronger, faster, eco-friendly IT infrastructure with a negligible carbon footprint.',
-  tagline: 'Pioneering sustainable enterprise IT infrastructure, virtualization, NetApp storage, and 24/7 QRT support in Nepal.',
+  philosophy:
+    'Less input and huge output — stronger, faster, eco-friendly IT infrastructure engineered without vendor lock-in.',
+  tagline:
+    'Independent, vendor-neutral enterprise IT systems integrator delivering sustainable data centers, virtualization, storage, networking, and 24/7 QRT support in Nepal.',
   address: 'Adarsha Nagar, Naya Naikap-14, Kathmandu, Nepal',
   poBox: 'GPO Box: 3433',
   phones: ['+977-1-5234472', '+977-1-5234756'],
@@ -166,26 +216,98 @@ export const COMPANY_INFO = {
   officeHours: 'Sunday – Friday, 9:30 AM – 5:30 PM NPT (QRT 24/7 for AMS clients)',
 };
 
+export const COMPANY_ABOUT_DETAIL = {
+  eyebrow: 'Who We Are · Independent Enterprise Systems Integrator',
+  headline:
+    'Built in Kathmandu to modernize Nepal’s mission-critical IT infrastructure responsibly.',
+  paragraphs: [
+    'Green IT Solutions Pvt. Ltd., headquartered at Adarsha Nagar, Naya Naikap-14, Kathmandu, is a specialized, vendor-neutral enterprise IT systems integrator serving Nepal’s commercial banks, hydropower developers, industrial manufacturing groups, healthcare campuses, national agencies, and multi-branch corporate houses.',
+    'Founded and led by experienced ICT systems architects and field engineers, our company was established around a practical conviction: Nepalese organizations should not have to choose between enterprise-grade uptime and sustainable operating costs. Under our guiding philosophy — “Less input and huge output” — we replace energy-hungry, underutilized legacy server rooms with consolidated virtualization clusters, high-density SAN/NAS storage, stateless zero-client desktops, and resilient campus networks.',
+    'Unlike single-brand resellers tied to one manufacturer’s quota, Green IT Solutions works independently across 18 global technology ecosystems. Every engagement begins with an objective baseline site survey and formal SWOT, Total Cost of Ownership (TCO), Return on Investment (ROI), and Cost-Benefit (CB) modeling—ensuring every compute node, storage shelf, firewall, and messaging cluster is right-sized for your operational workload and long-term budget.',
+    'Our accountability extends far beyond project handover. Through structured Annual Maintenance Services (AMS), visible LAN/WAN/VPN monitoring, scientific monthly SLA reporting, corporate IT training, and our 24/7 Quick Response Team (QRT), we act as an enduring engineering partner protecting your uptime year after year.',
+  ],
+  commitments: [
+    {
+      title: '100% Vendor-Neutral Engineering',
+      description:
+        'Architectures are selected strictly by workload fit, interoperability, lifecycle cost, and local serviceability—never single-OEM lock-in.',
+    },
+    {
+      title: 'Green Computing & Energy Discipline',
+      description:
+        'Consolidating physical servers and desktop towers slashes data center power consumption, UPS load, generator fuel spend, and cooling heat by up to 70%.',
+    },
+    {
+      title: 'Audit-Ready Governance & Documentation',
+      description:
+        'Every project ships with baseline inventories, runbooks, failover test logs, and logical monthly SLA reports suited for banking and public-sector audits.',
+    },
+    {
+      title: 'End-to-End Lifecycle Accountability',
+      description:
+        'From initial advisory and phased zero-disruption cutover to corporate staff training and 24/7 Kathmandu QRT dispatch under one roof.',
+    },
+  ],
+};
+
+export const COMPANY_PROFILE_FACTS: CompanyProfileFact[] = [
+  { label: 'Legal Entity', value: 'Green IT Solutions Pvt. Ltd.' },
+  { label: 'Headquarters', value: 'Adarsha Nagar, Naya Naikap-14, Kathmandu' },
+  { label: 'Core Identity', value: 'Independent, Vendor-Neutral Systems Integrator' },
+  { label: 'Guiding Slogan', value: '“Make your thoughts greener”' },
+  { label: 'Technology Ecosystem', value: '18 Global Multi-OEM Platforms Integrated' },
+  { label: 'Support Model', value: '24/7 Quick Response Team (QRT) & Unified AMS' },
+  { label: 'Advisory Framework', value: 'Baseline Surveys, SWOT, TCO, ROI & CB Analysis' },
+  { label: 'Industries Served', value: 'Banking, Energy, Manufacturing, Public, Healthcare & Corporate' },
+];
+
+export const SERVICE_DELIVERY_STEPS = [
+  {
+    step: '01',
+    title: 'Baseline Site Survey',
+    summary:
+      'Audit existing servers, SAN/NAS storage, LAN/WAN topology, rack power draw, and single points of failure to build an objective baseline.',
+  },
+  {
+    step: '02',
+    title: 'SWOT, TCO & ROI Blueprint',
+    summary:
+      'Deliver unbiased financial and technical modeling selecting right-sized multi-vendor architectures aligned to multi-year business budgets.',
+  },
+  {
+    step: '03',
+    title: 'Zero-Disruption Rollout',
+    summary:
+      'Execute staged off-peak cutovers, security hardening, failover drills, and administrator knowledge transfer with full operational runbooks.',
+  },
+  {
+    step: '04',
+    title: '24/7 QRT & Scientific Reports',
+    summary:
+      'Protect production uptime year-round through continuous visible network monitoring, monthly scientific SLA reports, and Kathmandu QRT dispatch.',
+  },
+];
+
 export const HERO_METRICS = [
   {
     value: 'Up to 95%',
     label: 'Hardware utilization',
-    context: 'Up from 5–10% on legacy single-app servers',
+    context: 'Up from 5–10% on legacy single-application servers',
   },
   {
-    value: '12 Global',
-    label: 'Authorized tech partners',
-    context: 'VMware, NetApp, Microsoft, Cisco, Veeam & more',
+    value: '18 Global',
+    label: 'Technology partner products',
+    context: 'Vendor-neutral multi-OEM integration across every layer',
   },
   {
     value: '24/7 QRT',
     label: 'Quick Response Team',
-    context: 'Rapid troubleshooting across Kathmandu Valley',
+    context: 'Rapid multi-vendor troubleshooting across Kathmandu Valley',
   },
   {
     value: 'Up to 70%',
     label: 'Power & cooling reduction',
-    context: 'Lower electricity & UPS/generator fuel load',
+    context: 'Lower electricity, UPS & diesel generator fuel load',
   },
 ];
 
@@ -193,22 +315,22 @@ export const GREEN_COMPUTING_COMPARISON: GreenComparisonItem[] = [
   {
     metric: 'Server Compute Utilization',
     traditional: '5% – 10% (one app per physical server)',
-    greenIt: 'Up to 95% via VMware hypervisor consolidation',
+    greenIt: 'Up to 95% via enterprise hypervisor consolidation',
   },
   {
     metric: 'Desktop Endpoint Energy Draw',
     traditional: '120W – 200W per bulky tower PC',
-    greenIt: '< 5W with PanoLogic zero-client VDI',
+    greenIt: '< 5W with stateless zero-client & thin-client VDI',
   },
   {
     metric: 'Storage Management & Rebuild',
     traditional: 'Manual RAID hot spares & long degraded arrays',
-    greenIt: 'NetApp Dynamic Disk Pools (DDP) auto-healing',
+    greenIt: 'Dynamic disk pooling with automated drive self-healing',
   },
   {
     metric: 'Workload Provisioning & Recovery',
     traditional: 'Weeks of procurement & slow cold restores',
-    greenIt: 'Minutes via VM encapsulation & Veeam/Neverfail HA',
+    greenIt: 'Minutes via VM encapsulation & automated HA failover',
   },
   {
     metric: 'Data Center Cooling & Carbon Load',
@@ -222,28 +344,28 @@ export const METHODOLOGY_STEPS: MethodologyStep[] = [
     step: '01',
     title: 'Baseline Survey & Audit',
     summary:
-      'We inspect existing servers, SAN/NAS storage, LAN/WAN topology, power draw, and licensing overhead to establish an exact technical baseline.',
+      'We inspect existing compute clusters, SAN/NAS storage, LAN/WAN topology, power draw, and licensing overhead to establish an objective technical baseline.',
     outputs: 'Baseline infrastructure inventory & energy audit',
   },
   {
     step: '02',
-    title: 'SWOT, TCO & ROI Blueprint',
+    title: 'Vendor-Neutral SWOT, TCO & ROI',
     summary:
-      'Our consultants run formal SWOT, Total Cost of Ownership (TCO), Return on Investment (ROI), and Cost-Benefit (CB) modeling before procurement.',
-    outputs: 'Vendor-backed architecture & financial business case',
+      'Our systems architects run independent SWOT, Total Cost of Ownership (TCO), Return on Investment (ROI), and Cost-Benefit (CB) modeling before procurement.',
+    outputs: 'Unbiased reference architecture & financial business case',
   },
   {
     step: '03',
-    title: 'Clean Implementation',
+    title: 'End-to-End System Integration',
     summary:
-      'Certified engineers deploy VMware clusters, NetApp E-Series storage, local MS Exchange, Cisco security, and VDI with zero-disruption cutover windows.',
-    outputs: 'Production cutover, failover verification & admin training',
+      'Certified engineers integrate multi-OEM servers, high-density storage arrays, local messaging clusters, redundant networks, and VDI with zero-disruption cutovers.',
+    outputs: 'Production cutover, failover testing & admin handover',
   },
   {
     step: '04',
-    title: '24/7 QRT & Scientific AMS',
+    title: '24/7 QRT & Unified AMS',
     summary:
-      'Continuous network monitoring, monthly analytical SLA reports, and priority Quick Response Team troubleshooting protect uptime year-round.',
+      'Continuous network telemetry, monthly scientific SLA reports, and priority Quick Response Team troubleshooting protect multi-vendor uptime year-round.',
     outputs: 'Monthly SLA reports & contractual QRT hotline',
   },
 ];
@@ -252,172 +374,834 @@ export const SOLUTIONS: SolutionItem[] = [
   {
     id: 'virtualization',
     number: '01',
-    title: 'Server Virtualization',
+    title: 'Virtualization',
+    tagline: 'Optimize your IT infrastructure with enterprise server virtualization.',
+    heroImage: IMAGES.virtualizationInfra,
     icon: 'server',
     category: 'Virtualization & VDI',
     featured: true,
     summary:
-      'Move beyond the outdated "one application – one physical server" model using VMware hypervisors to boost hardware utilization from 5–10% up to 95%.',
+      'Eliminate the wasteful “one application – one physical server” model by running multiple isolated enterprise workloads on consolidated Type-1 hypervisor clusters—raising hardware utilization from 5–10% up to 95%.',
+    detailedBrief: [
+      'Traditional data centers dedicate a separate physical server to each business application, email gateway, database, or web portal. In practice, each single-purpose server operates at only 5% to 10% CPU and memory utilization while continuously consuming full rack electricity, UPS capacity, and cooling load.',
+      'Green IT Solutions replaces rigid physical sprawl with vendor-neutral, hypervisor-based server clusters that abstract compute, memory, and networking into encapsulated virtual machines. Diverse enterprise operating systems run side-by-side on shared high-efficiency hosts with live migration and automated N+1 high availability.',
+      'The result is our core Green Computing standard in action: fewer physical boxes, dramatically lower power and diesel-generator consumption, rapid workload provisioning in minutes, and seamless maintenance without interrupting branch or banking operations.',
+    ],
     challenge:
-      'Traditional single-purpose physical servers waste 85% to 95% of CPU and memory while multiplying electricity bills, rack heat, cooling capacity, and hardware renewal costs.',
+      'Single-application physical servers waste up to 90% of hardware capacity while multiplying electricity bills, rack heat, cooling capacity, and hardware refresh expenditure.',
     architecture:
-      'We deploy hypervisor-based VMware vSphere clusters that abstract compute, memory, and storage into isolated, encapsulated virtual machines—running Windows, Linux, Ubuntu, and Unix side-by-side with live migration.',
-    vendors: ['VMware', 'RedHat', 'Citrix'],
+      'Vendor-neutral Type-1 hypervisor cluster connected to redundant shared SAN/NAS storage over dual-fabric switching, enabling live VM migration, dynamic resource scheduling, and automatic N+1 failover.',
+    integrationLayers: ['Type-1 Hypervisors', 'N+1 HA Clusters', 'Live Migration'],
     outcomes: [
       'Raise physical server utilization from 5–10% up to 95%',
-      'Cut data center power consumption, UPS load, and cooling costs by up to 70%',
-      'Migrate and provision business applications, databases, and e-commerce workloads in minutes',
+      'Cut data center electricity, UPS load, and cooling overhead by up to 70%',
+      'Provision new business apps, test environments, and services in minutes instead of weeks',
     ],
     specs: [
       { label: 'Target Utilization', value: 'Up to 95% host efficiency' },
-      { label: 'Guest OS Support', value: 'Windows, Linux, Ubuntu, Unix' },
-      { label: 'Availability Design', value: 'N+1 HA & live vMotion failover' },
+      { label: 'Workload Portability', value: 'Mixed Enterprise OS & Containers' },
+      { label: 'Availability Design', value: 'N+1 HA & zero-downtime live migration' },
+    ],
+    flowTitle: 'Server Consolidation & Live Failover Flow',
+    flowSubtitle: 'Watch how fragmented physical servers consolidate onto an N+1 virtualized compute cluster with automated failover.',
+    flowNodes: [
+      {
+        code: '01 · AUDIT',
+        label: 'Legacy Sprawl',
+        sublabel: '20+ Single-App Servers',
+        metric: '5–10% CPU Load',
+        signalLabel: 'P2V Capture',
+        detail: 'Baseline profiling maps CPU, RAM, disk IOPS, and peak workload windows across underutilized physical servers.',
+      },
+      {
+        code: '02 · ABSTRACT',
+        label: 'Hypervisor Layer',
+        sublabel: 'Type-1 Compute Fabric',
+        metric: 'Up to 95% Efficiency',
+        signalLabel: 'VM Encapsulation',
+        detail: 'Enterprise hypervisors decouple OS and apps from physical hardware, pooling CPU and memory across clustered nodes.',
+      },
+      {
+        code: '03 · CLUSTER',
+        label: 'Shared SAN & HA',
+        sublabel: 'N+1 Redundant Pool',
+        metric: 'Zero Single Failure',
+        signalLabel: 'Live Migration',
+        detail: 'Virtual machines reside on dual-controller shared storage so workloads shift seamlessly across hosts with zero downtime.',
+      },
+      {
+        code: '04 · OPERATE',
+        label: 'Green Output',
+        sublabel: 'Lower Power & Rapid Scale',
+        metric: '-70% Rack Energy',
+        signalLabel: 'SLA Telemetry',
+        detail: 'Centralized orchestration monitors host health, snapshots, and energy savings while spinning up new VMs in minutes.',
+      },
+    ],
+    deploymentPhases: [
+      { phase: 'Phase 01', title: 'Workload Profiling', detail: 'Capture 14-day CPU, RAM, and IOPS metrics across every existing physical server.' },
+      { phase: 'Phase 02', title: 'N+1 Cluster Sizing', detail: 'Design vendor-neutral host ratios, redundant fabric paths, and shared storage tiers.' },
+      { phase: 'Phase 03', title: 'Staged P2V Cutover', detail: 'Migrate workloads during scheduled off-peak windows with verified rollback snapshots.' },
+      { phase: 'Phase 04', title: 'HA Failover Drill', detail: 'Simulate host outages to verify live migration, alert routing, and admin runbooks.' },
+    ],
+    faqs: [
+      {
+        question: 'Can mixed operating systems run safely on the same virtual cluster?',
+        answer: 'Yes. Enterprise Type-1 hypervisors isolate each virtual machine cleanly, allowing diverse enterprise server operating systems and databases to run side-by-side on the same physical nodes.',
+      },
+      {
+        question: 'What happens if one physical host server fails during business hours?',
+        answer: 'With N+1 High Availability and shared storage, affected virtual machines automatically restart or live-migrate onto healthy cluster hosts without manual hardware intervention.',
+      },
     ],
   },
   {
-    id: 'vdi-zero-client',
+    id: 'database-management',
     number: '02',
-    title: 'Virtual Desktop Infrastructure (VDI)',
-    icon: 'monitor',
-    category: 'Virtualization & VDI',
+    title: 'Database Management',
+    tagline: 'Reduce data management complexity and turn enterprise data into actionable insights.',
+    heroImage: IMAGES.solutionDatabase,
+    icon: 'database',
+    category: 'Servers & Databases',
     summary:
-      'Centralized corporate desktops powered by server-side virtualization and PanoLogic zero-client endpoints for personalized, secure access from any workstation.',
+      'High-throughput relational database architecture, clustering, performance tuning, and mobile-ready business intelligence pipelines built for core banking, ERP, and national enterprises.',
+    detailedBrief: [
+      'Modern organizations generate massive transactional and operational datasets every hour. Previously, teams had to export records manually into separate desktop tools for reporting—wasting engineering hours, delaying executive decisions, and limiting visibility to desktop-only stations.',
+      'Green IT Solutions engineers consolidated, high-availability enterprise database environments that unify transactional reliability with real-time reporting access across desktop and mobile stakeholders. We tune indexing, storage IOPS tiers, connection pooling, and log shipping so end-of-day batch runs complete reliably.',
+      'Every database deployment incorporates strict role-based access control, encrypted backups, automated point-in-time recovery testing, and continuous latency telemetry—eliminating data silos and administrative headaches.',
+    ],
     challenge:
-      'Managing hundreds of distributed desktop PCs creates endless patching overhead, hardware failures, data leakage risk, and high office electricity consumption.',
+      'Fragmented databases, unindexed schemas, and storage IOPS bottlenecks slow core banking, ERP closing cycles, and executive reporting while inflating licensing and DBA overhead.',
     architecture:
-      'We implement VDI environments hosted on centralized data center servers paired with ultra-low-power PanoLogic zero-client devices—giving employees their personalized desktop from any terminal while centralizing security and updates.',
-    vendors: ['PanoLogic', 'VMware', 'Microsoft'],
+      'Active-passive or multi-node clustered enterprise RDBMS running on low-latency all-flash/hybrid SAN tiers with automated log shipping, read-replica analytics, and encrypted point-in-time backup vaults.',
+    integrationLayers: ['HA Database Clusters', 'IOPS & Query Tuning', 'BI & Analytics Feeds'],
     outcomes: [
-      'Eliminate noisy, power-hungry desktop towers with <5W zero-client endpoints',
-      'Simplify OS patching, application rollouts, and endpoint security from one console',
-      'Enable secure login to personalized desktops across branches and workstations',
+      'Accelerate end-of-day batch processing, ERP reporting, and fiscal closing windows',
+      'Deliver timely operational insights across executive desktops and mobile dashboards',
+      'Guarantee point-in-time transaction recoverability with automated integrity audits',
     ],
     specs: [
-      { label: 'Endpoint Power', value: '< 5W zero-client hardware' },
-      { label: 'Moving Parts', value: 'Zero local fans, drives, or OS' },
-      { label: 'Administration', value: 'Centralized golden-image updates' },
+      { label: 'Resilience Model', value: 'Clustered RDBMS with Auto-Failover' },
+      { label: 'Recovery Capability', value: 'Point-in-Time Transaction Logs' },
+      { label: 'Performance Tier', value: 'Low-Latency SAN & Query Tuning' },
+    ],
+    flowTitle: 'Enterprise Data Pipeline & HA Database Flow',
+    flowSubtitle: 'Follow how live transactions move through clustered storage, automated replication, and real-time insight delivery.',
+    flowNodes: [
+      {
+        code: '01 · INGEST',
+        label: 'Core Applications',
+        sublabel: 'Banking, ERP & Portals',
+        metric: 'High Concurrency',
+        signalLabel: 'ACID Transactions',
+        detail: 'Branch apps, financial ledgers, and web services stream structured transactions into connection-pooled database listeners.',
+      },
+      {
+        code: '02 · ENGINE',
+        label: 'Clustered RDBMS',
+        sublabel: 'Primary + Sync Standby',
+        metric: 'Sub-ms Query Plan',
+        signalLabel: 'WAL / Log Sync',
+        detail: 'Tuned indexes, memory caches, and flash-backed storage sustain peak throughput while mirroring transaction logs synchronously.',
+      },
+      {
+        code: '03 · PROTECT',
+        label: 'Vault & Audit',
+        sublabel: 'Encrypted PITR Backups',
+        metric: 'Verified Integrity',
+        signalLabel: 'Read Replica',
+        detail: 'Automated consistency checks, immutable backups, and audit trails safeguard regulated records against corruption or tampering.',
+      },
+      {
+        code: '04 · INSIGHT',
+        label: 'Actionable BI',
+        sublabel: 'Desktop & Mobile Reports',
+        metric: 'Real-Time Visibility',
+        signalLabel: 'Executive KPIs',
+        detail: 'Dedicated reporting replicas feed management dashboards cleanly without slowing live transactional operations.',
+      },
+    ],
+    deploymentPhases: [
+      { phase: 'Phase 01', title: 'Schema & Wait-Stat Audit', detail: 'Benchmark query bottlenecks, lock contention, and storage IOPS demand.' },
+      { phase: 'Phase 02', title: 'HA Cluster Engineering', detail: 'Provision redundant compute nodes, fast storage LUNs, and synchronous failover.' },
+      { phase: 'Phase 03', title: 'Zero-Loss Migration', detail: 'Synchronize live data via staged log shipping for minimal cutover downtime.' },
+      { phase: 'Phase 04', title: 'PITR & Tuning Cadence', detail: 'Verify point-in-time restores and schedule recurring index and capacity reviews.' },
+    ],
+    faqs: [
+      {
+        question: 'Can you optimize our existing slow database without replacing our ERP or banking software?',
+        answer: 'Yes. We frequently resolve severe latency issues through storage tiering, memory allocation, query indexing, and separating reporting workloads onto dedicated read replicas.',
+      },
+      {
+        question: 'How do you guarantee backups can actually be restored during an emergency?',
+        answer: 'We configure scheduled automated restore verification checks and document point-in-time recovery drills in our monthly scientific SLA reports.',
+      },
     ],
   },
   {
-    id: 'netapp-storage',
+    id: 'storage',
     number: '03',
-    title: 'Enterprise Storage (NetApp E-Series)',
+    title: 'Storage',
+    tagline: 'Store, scale, and protect all your mission-critical enterprise data.',
+    heroImage: IMAGES.solutionStorage,
     icon: 'hardDrive',
     category: 'Storage & Continuity',
     featured: true,
     summary:
-      'High-density NetApp E2700 and E5600 storage arrays with Dynamic Disk Pools (DDP), SANtricity Remote Mirroring, and full-disk encryption.',
+      'High-density, dual-controller enterprise SAN and NAS storage arrays with dynamic disk pooling, instant snapshots, remote site mirroring, and hardware full-disk encryption.',
+    detailedBrief: [
+      'Every growing enterprise relies on thousands of customer records, transaction ledgers, virtual machine disks, and compliance archives that must remain continuously available and rigorously protected. Storage platforms must scale seamlessly without forcing disruptive forklift upgrades.',
+      'Green IT Solutions architects vendor-neutral enterprise SAN and NAS storage systems tailored precisely to your IOPS profile, retention schedule, and rack footprint. By deploying active-active dual controllers and dynamic disk pooling, we eliminate idle hot-spare waste and drastically shorten drive rebuild windows.',
+      'Built-in snapshot replication, synchronous or asynchronous remote mirroring, and hardware full-disk encryption protect institutional data against hardware failure, theft, and ransomware while slashing power consumption per terabyte.',
+    ],
     challenge:
-      'Traditional RAID arrays suffer from idle hot spares, complex manual reconfiguration during expansion, and severe performance degradation whenever a drive fails.',
+      'Legacy rigid RAID arrays waste drives as idle hot spares, complicate capacity expansion, and suffer severe performance drops during multi-day rebuilds after a single disk failure.',
     architecture:
-      'Green IT Solutions deploys NetApp E-Series SAN/NAS storage featuring ultradense 60-drive 4U enclosures and Dynamic Disk Pools (DDP) to deliver sustained throughput for virtual servers, Oracle, and MS SQL databases.',
-    vendors: ['NetApp', 'Veeam', 'VMware'],
+      'Active-active dual-controller all-flash or hybrid SAN/NAS arrays in ultradense 4U enclosures with dynamic disk pooling, multipath fibre/iSCSI connectivity, and encrypted offsite replication.',
+    integrationLayers: ['Dual-Controller SAN/NAS', 'Dynamic Disk Pooling', 'Remote Mirroring'],
     outcomes: [
-      'Eliminate manual RAID reconfiguration and idle spare drives with NetApp DDP',
-      'Maximize capacity per rack unit with ultradense 60-drive 4U shelf architecture',
-      'Protect critical data via SANtricity Remote Mirroring and full-disk encryption',
+      'Eliminate manual RAID reconfiguration and idle hot spares via dynamic disk pooling',
+      'Maximize capacity per rack unit with ultradense 60-drive 4U storage shelves',
+      'Protect regulated enterprise data with instant snapshots, mirroring, and full-disk encryption',
     ],
     specs: [
-      { label: 'Flagship Systems', value: 'NetApp E2700 & E5600 Series' },
-      { label: 'Rack Density', value: 'Up to 60 drives in 4U shelf' },
-      { label: 'Data Protection', value: 'DDP, Remote Mirroring & FDE' },
+      { label: 'Array Architecture', value: 'Active-Active Dual-Controller SAN/NAS' },
+      { label: 'Rack Density', value: 'Up to 60 drives per 4U enclosure' },
+      { label: 'Data Protection', value: 'Dynamic Pooling, Mirroring & FDE' },
+    ],
+    flowTitle: 'Dual-Controller Dynamic Storage & Mirroring Flow',
+    flowSubtitle: 'Explore how active-active controllers, dynamic disk pools, and offsite mirroring keep enterprise data resilient.',
+    flowNodes: [
+      {
+        code: '01 · ACCESS',
+        label: 'Multipath Hosts',
+        sublabel: 'Dual-Fabric SAN/NAS',
+        metric: 'Zero Path Failure',
+        signalLabel: 'iSCSI / FC I/O',
+        detail: 'Hypervisors and database hosts connect across redundant network switches so a single cable or switch outage never drops storage.',
+      },
+      {
+        code: '02 · CONTROL',
+        label: 'Dual Controllers',
+        sublabel: 'Active-Active Cache',
+        metric: 'High IOPS Tier',
+        signalLabel: 'Dynamic Striping',
+        detail: 'Mirrored active-active storage controllers balance read/write queues and fail over transparently during firmware updates.',
+      },
+      {
+        code: '03 · POOL',
+        label: 'Dynamic Disk Pool',
+        sublabel: 'Self-Healing Flash/HDD',
+        metric: 'Fast Auto-Rebuild',
+        signalLabel: 'Encrypted Snapshots',
+        detail: 'Data distributes evenly across all drives so failed disks heal rapidly across the entire pool without degrading workloads.',
+      },
+      {
+        code: '04 · MIRROR',
+        label: 'Remote Replication',
+        sublabel: 'Offsite DR & FDE',
+        metric: 'AES-256 Encrypted',
+        signalLabel: 'Async/Sync Mirror',
+        detail: 'Immutable snapshots and encrypted block replication mirror mission-critical volumes to secondary disaster-recovery sites.',
+      },
+    ],
+    deploymentPhases: [
+      { phase: 'Phase 01', title: 'Capacity & IOPS Sizing', detail: 'Model read/write ratios, 5-year growth projections, and snapshot retention.' },
+      { phase: 'Phase 02', title: 'Fabric & LUN Design', detail: 'Configure dual-fabric multipathing, dynamic disk pools, and isolated storage VLANs.' },
+      { phase: 'Phase 03', title: 'Non-Disruptive Cutover', detail: 'Live-migrate virtual volumes and file shares onto the new array without downtime.' },
+      { phase: 'Phase 04', title: 'Failover & Mirror Test', detail: 'Test controller failover and offsite mirror recovery before operational sign-off.' },
+    ],
+    faqs: [
+      {
+        question: 'Can we expand storage capacity later without taking applications offline?',
+        answer: 'Yes. Dynamic disk pooling lets you add drives or expansion shelves online and automatically rebalances capacity and performance without rebuilding arrays.',
+      },
+      {
+        question: 'Should our organization choose all-flash or hybrid SAN/NAS storage?',
+        answer: 'We match media to workload IOPS: latency-sensitive databases and VDI benefit from NVMe/SSD tiers, while archives and file shares achieve optimal cost per terabyte on hybrid pools.',
+      },
     ],
   },
   {
-    id: 'microsoft-exchange',
+    id: 'business-continuity-plan',
     number: '04',
-    title: 'Microsoft Exchange & Email Security',
-    icon: 'mail',
-    category: 'Email & Messaging',
-    summary:
-      'Scalable local Microsoft Exchange Server with multi-database segmentation, Active Directory governance, and dedicated anti-ransomware email security.',
-    challenge:
-      'Per-user recurring foreign-currency email plans escalate rapidly as enterprises grow, while unguarded corporate inboxes remain the primary vector for ransomware and phishing.',
-    architecture:
-      'We build resilient on-premise and hybrid Microsoft Exchange Server clusters using Database Availability Groups (DAG), multi-database segmentation to avoid single points of failure, and Trend Micro / Symantec security gateways.',
-    vendors: ['Microsoft', 'Trend Micro', 'Symantec'],
-    outcomes: [
-      'Avoid runaway per-seat cloud costs with predictable multi-year local TCO',
-      'Eliminate single-point-of-failure risks through multi-database Exchange architecture',
-      'Block ransomware, phishing, and malware with Active Directory & gateway email defense',
-    ],
-    specs: [
-      { label: 'Resilience Model', value: 'Multi-database Exchange DAG' },
-      { label: 'Access Control', value: 'Active Directory policy governance' },
-      { label: 'Threat Defense', value: 'Anti-ransomware, SPF/DKIM/DMARC' },
-    ],
-  },
-  {
-    id: 'bcp-disaster-recovery',
-    number: '05',
-    title: 'Business Continuity Plan (BCP) & DR',
+    title: 'Business Continuity Plan',
+    tagline: 'One-click disaster recovery — keep your business running even when disaster strikes.',
+    heroImage: IMAGES.solutionContinuity,
     icon: 'refresh',
     category: 'Storage & Continuity',
     summary:
-      'Zero-downtime business continuity and disaster recovery combining Neverfail high-availability failover, VMware HA, and Veeam automated replication.',
+      'Comprehensive Business Continuity and Disaster Recovery (BCP/DR) defending against both natural hazards and man-made IT disruptions through automated replication, immutable vaults, and one-click failover.',
+    detailedBrief: [
+      'Organizations in Nepal face dual operational threats: natural disruptions such as earthquakes, floods, and power outages, alongside man-made incidents including hardware failures, OS corruption, ransomware, and civil disruptions. Even a few hours of unplanned downtime can cost banks and enterprises millions.',
+      'Green IT Solutions architects end-to-end Business Continuity Plans that move recovery from slow manual tape restores to orchestrated, near-instant failover. We combine continuous application availability, agentless virtual machine replication, air-gapped immutable backup vaults, and geographically separated DR sites.',
+      'Beyond technology installation, we codify clear Recovery Point Objectives (RPO), Recovery Time Objectives (RTO), escalation runbooks, and scheduled audit-ready DR drills so your team can execute recovery confidently at any hour.',
+    ],
     challenge:
-      'Power disruptions, hardware failures, ransomware, or regional events can halt banking and corporate operations for days without tested replication and automated failover.',
+      'Without tested replication and immutable backups, earthquakes, power surges, hardware failures, or ransomware can paralyze institutional operations for days.',
     architecture:
-      'We architect end-to-end Business Continuity Plans uniting Neverfail continuous availability clustering, Veeam agentless VM replication, and offsite Kathmandu Valley DR synchronization for rapid recovery.',
-    vendors: ['Neverfail', 'Veeam', 'VMware'],
+      'Automated multi-site replication pairing primary Kathmandu production clusters with offsite/DR replicas, immutable ransomware-proof backup repositories, and orchestrated one-click failover plans.',
+    integrationLayers: ['Automated Failover', 'Immutable Backups', 'Offsite DR Replication'],
     outcomes: [
-      'Maintain continuous uptime for mission-critical applications with automatic failover',
-      'Achieve rapid Recovery Point (RPO) and Recovery Time (RTO) objectives during incidents',
-      'Validate backup integrity automatically with audit-ready DR drill documentation',
+      'Protect core business operations against both natural disasters and cyber/hardware failures',
+      'Achieve strict contractual RPO (< 15 min) and RTO (< 30 min) recovery objectives',
+      'Demonstrate continuous resilience with scheduled, audit-ready DR drill reports',
     ],
     specs: [
-      { label: 'Continuity Engine', value: 'Neverfail HA & Veeam Replication' },
+      { label: 'Continuity Engine', value: 'Agentless Replication & Orchestrated DR' },
       { label: 'Recovery Targets', value: 'RPO < 15 min / RTO < 30 min' },
-      { label: 'Compliance', value: 'Scheduled DR drills & verification' },
+      { label: 'Ransomware Guard', value: 'Immutable Air-Gapped Backup Vaults' },
+    ],
+    flowTitle: 'One-Click Business Continuity & DR Failover Flow',
+    flowSubtitle: 'Trace how production workloads replicate continuously to immutable vaults and fail over cleanly during an incident.',
+    flowNodes: [
+      {
+        code: '01 · PRIMARY',
+        label: 'Production Site',
+        sublabel: 'Live Core Workloads',
+        metric: 'Continuous Heartbeat',
+        signalLabel: 'Changed Blocks',
+        detail: 'Primary virtual clusters, databases, and mail servers stream incremental changed blocks continuously with minimal WAN load.',
+      },
+      {
+        code: '02 · VAULT',
+        label: 'Immutable Backup',
+        sublabel: 'Ransomware-Proof Copy',
+        metric: 'Zero-Tamper Lock',
+        signalLabel: 'Verified Restore',
+        detail: 'Write-once immutable snapshots prevent encryption or deletion even if administrative credentials are compromised.',
+      },
+      {
+        code: '03 · FAILOVER',
+        label: 'One-Click DR Site',
+        sublabel: 'Orchestrated Recovery',
+        metric: 'RTO < 30 Minutes',
+        signalLabel: 'DNS & Route Cut',
+        detail: 'Pre-scripted boot sequencing brings databases, identity directories, and apps online in exact dependency order.',
+      },
+      {
+        code: '04 · FAILBACK',
+        label: 'Audit & Failback',
+        sublabel: 'Resync to Primary',
+        metric: 'Zero Data Loss',
+        signalLabel: 'DR Drill Report',
+        detail: 'Once primary infrastructure stabilizes, delta changes synchronize back cleanly and generate executive compliance logs.',
+      },
+    ],
+    deploymentPhases: [
+      { phase: 'Phase 01', title: 'Business Impact Analysis', detail: 'Classify Tier-1 to Tier-3 applications and define exact RPO/RTO targets.' },
+      { phase: 'Phase 02', title: 'Replication & Vault Setup', detail: 'Deploy encrypted WAN replication links and immutable backup storage.' },
+      { phase: 'Phase 03', title: 'Runbook Orchestration', detail: 'Automate dependency boot order, IP re-mapping, and network failover scripts.' },
+      { phase: 'Phase 04', title: 'Live DR Simulation', detail: 'Run isolated failover drills and issue formal audit verification reports.' },
+    ],
+    faqs: [
+      {
+        question: 'Can we test our Disaster Recovery failover without interrupting live users?',
+        answer: 'Yes. We run isolated sandbox DR tests on replicated images so you verify boot order, application health, and recovery time without impacting live production systems.',
+      },
+      {
+        question: 'How do immutable backups stop modern ransomware?',
+        answer: 'Immutable repositories enforce time-locked write-once policies at the storage layer, ensuring attackers cannot encrypt, alter, or wipe recovery points.',
+      },
     ],
   },
   {
-    id: 'networking-security',
-    number: '06',
-    title: 'Enterprise Networking & Cyber Security',
+    id: 'security',
+    number: '05',
+    title: 'Security',
+    tagline: 'Enterprise firewall and zero-trust security against every IT threat.',
+    heroImage: IMAGES.solutionSecurity,
     icon: 'shield',
-    category: 'Networking & Security',
+    category: 'Security & Identity',
     featured: true,
     summary:
-      'Dependable Cisco LAN/WAN/VPN backbones fortified with Trend Micro, Symantec, BitDefender endpoint protection, and GlobalScape encrypted file transfer.',
+      'Multi-layered network defense combining next-generation perimeter firewalls, zero-trust internal VLAN segmentation, encrypted branch VPNs, and endpoint detection and response (EDR).',
+    detailedBrief: [
+      'Modern threats no longer rely solely on simple port scans—attackers exploit unpatched endpoints, lateral branch links, and encrypted traffic channels from unknown origins worldwide. Defending enterprise operations demands layered, continuously monitored perimeter and internal security.',
+      'Green IT Solutions builds resilient security barriers between trusted internal corporate networks and untrusted external networks using hardware-accelerated next-generation firewalls (NGFW), intrusion prevention systems (IPS), deep SSL inspection, and strict least-privilege firewall policies.',
+      'We pair perimeter defense with micro-segmented internal VLANs, encrypted multi-branch SD-WAN/VPN tunnels, virtualization-aware endpoint defense, and audited Managed File Transfer (MFT)—giving your security team complete visibility across every packet and workstation.',
+    ],
     challenge:
-      'Multi-branch organizations face sophisticated ransomware, lateral intrusion, unsecured file transfers, and intermittent WAN bottlenecks that slow down daily work.',
+      'Multi-branch enterprises face escalating ransomware, lateral network intrusion, shadow file transfers, and blind spots across perimeter and branch traffic.',
     architecture:
-      'Redundant Cisco core switching, routing, and branch VPN tunnels paired with centralized endpoint security suites, Active Directory information-flow controls, and GlobalScape Managed File Transfer.',
-    vendors: ['Cisco', 'Trend Micro', 'Symantec', 'BitDefender', 'GlobalScape'],
+      'High-availability Next-Generation Firewalls (NGFW) with IPS/application control, micro-segmented Layer-2/Layer-3 VLAN zones, zero-trust remote access VPN, and centralized EDR + SIEM telemetry.',
+    integrationLayers: ['Next-Gen Firewalls', 'Zero-Trust VLANs', 'EDR & Encrypted MFT'],
     outcomes: [
-      'Eliminate single points of failure across headquarters and multi-branch VPN links',
-      'Defend servers and endpoints with virtualization-aware anti-malware and firewall rules',
-      'Enforce encrypted, audited corporate file exchanges via GlobalScape MFT',
+      'Inspect and filter all inbound/outbound traffic with HA next-generation firewalls',
+      'Contain breaches and stop lateral movement through zero-trust internal segmentation',
+      'Protect branch links, remote workers, and servers with encrypted VPN and EDR defense',
     ],
     specs: [
-      { label: 'Core Fabric', value: 'Redundant Cisco L2/L3 & VPN' },
-      { label: 'Security Suite', value: 'Trend Micro / BitDefender / Symantec' },
-      { label: 'File Governance', value: 'GlobalScape encrypted MFT' },
+      { label: 'Perimeter Defense', value: 'HA Next-Gen Firewall + IPS/DPI' },
+      { label: 'Network Control', value: 'Zero-Trust VLAN & Branch SD-WAN' },
+      { label: 'Endpoint & Files', value: 'EDR Protection & Audited MFT' },
+    ],
+    flowTitle: 'Zero-Trust Perimeter & Deep Inspection Flow',
+    flowSubtitle: 'See how untrusted external traffic passes through layered firewall inspection, segmentation, and endpoint telemetry.',
+    flowNodes: [
+      {
+        code: '01 · EDGE',
+        label: 'Untrusted Traffic',
+        sublabel: 'Internet & Branch WAN',
+        metric: '100% Inspected',
+        signalLabel: 'Encrypted Ingress',
+        detail: 'All external connections, remote VPN sessions, and partner links terminate strictly at hardened perimeter gateways.',
+      },
+      {
+        code: '02 · INSPECT',
+        label: 'HA NGFW & IPS',
+        sublabel: 'Deep Packet & Threat Block',
+        metric: 'Real-Time Threat Intel',
+        signalLabel: 'Policy Enforcement',
+        detail: 'Active-passive firewalls perform intrusion prevention, geo-blocking, application control, and malware sandboxing at wire speed.',
+      },
+      {
+        code: '03 · SEGMENT',
+        label: 'Zero-Trust Zones',
+        sublabel: 'Isolated Core VLANs',
+        metric: 'Least Privilege',
+        signalLabel: 'Micro-Segmented',
+        detail: 'Finance, servers, guest Wi-Fi, and management interfaces stay strictly isolated so threats cannot spread laterally.',
+      },
+      {
+        code: '04 · DEFEND',
+        label: 'EDR & Telemetry',
+        sublabel: '24/7 Threat Visibility',
+        metric: 'Rapid Containment',
+        signalLabel: 'QRT Alerting',
+        detail: 'Virtualization-aware endpoint protection and centralized security logs alert our Kathmandu QRT desk the instant anomalies appear.',
+      },
+    ],
+    deploymentPhases: [
+      { phase: 'Phase 01', title: 'Security Posture Audit', detail: 'Map open ports, flat subnets, firewall rules, and endpoint patch exposure.' },
+      { phase: 'Phase 02', title: 'HA Firewall Hardening', detail: 'Deploy redundant perimeter NGFWs with strict allow-list policies and IPS.' },
+      { phase: 'Phase 03', title: 'VLAN & VPN Rollout', detail: 'Segment internal departments and migrate branches onto encrypted tunnels.' },
+      { phase: 'Phase 04', title: 'EDR & Continuous Monitoring', detail: 'Enroll servers/endpoints and enable 24/7 anomaly alerting and audit logs.' },
+    ],
+    faqs: [
+      {
+        question: 'Will adding next-generation firewall inspection slow down our office internet or branches?',
+        answer: 'No. We size hardware-accelerated appliances specifically for your aggregate encrypted throughput and concurrent user sessions so deep inspection runs at full line speed.',
+      },
+      {
+        question: 'Can you secure remote staff connecting from outside Kathmandu headquarters?',
+        answer: 'Yes. We configure multi-factor authenticated, zero-trust VPN access enforcing device compliance before granting least-privilege access to internal apps.',
+      },
     ],
   },
   {
-    id: 'servers-databases',
-    number: '07',
-    title: 'Enterprise Servers & Database Management',
-    icon: 'database',
-    category: 'Servers & Databases',
+    id: 'active-directory-solutions',
+    number: '06',
+    title: 'Active Directory Solutions',
+    tagline: 'Control the flow of information with international directory governance standards.',
+    heroImage: IMAGES.kathmanduStudio,
+    icon: 'keyRound',
+    category: 'Security & Identity',
     summary:
-      'High-performance enterprise server hardware from Dell, HPE, and IBM paired with structured Oracle, MS SQL, and Linux database administration.',
+      'Standards-compliant enterprise directory design, centralized authentication, Group Policy governance, role-based access control, and multi-site domain replication.',
+    detailedBrief: [
+      'As an organization scales across departments and branch offices, unmanaged local computer accounts create chaos: shared passwords, inconsistent security settings, orphaned ex-employee logins, and untraceable file access.',
+      'Green IT Solutions applies international norms, procedures, and security standards to analyze, architect, and deploy enterprise Active Directory and centralized identity infrastructures. Before touching a single domain controller, our specialists map your organizational units, departmental permissions, and regulatory audit requirements.',
+      'With redundant domain controllers, hardened Group Policy Objects (GPO), single sign-on across corporate apps and email, and structured onboarding/offboarding workflows, IT administrators gain clear, auditable control over who accesses what information across the entire enterprise.',
+    ],
     challenge:
-      'Undersized hardware, unindexed schemas, and storage IOPS bottlenecks degrade core banking, ERP, and institutional applications during peak workloads.',
+      'Decentralized workstation accounts cause weak password hygiene, uncontrolled file sharing, slow user provisioning, and serious audit compliance gaps.',
     architecture:
-      'We supply and configure enterprise rack/blade servers tailored to organizational workloads alongside clustered Oracle, Microsoft SQL Server, and Red Hat Linux databases tuned for reliability and low administrative overhead.',
-    vendors: ['Microsoft', 'RedHat', 'Dell', 'HPE', 'IBM', 'Oracle'],
+      'Redundant multi-site domain controllers with hardened Organizational Unit (OU) hierarchy, Group Policy automation, centralized DNS/PKI, and audited Role-Based Access Control (RBAC).',
+    integrationLayers: ['Centralized Identity', 'Group Policy (GPO)', 'Multi-Site Replication'],
     outcomes: [
-      'Right-sized server hardware engineered for sustained peak throughput',
-      'Lower database latency during end-of-day processing and fiscal-year closing',
-      'Automated integrity verification, patching, and point-in-time log recovery',
+      'Enforce uniform password, screen-lock, USB, and software policies across every PC',
+      'Onboard or revoke staff access across email, ERP, and file shares in seconds',
+      'Maintain audit-ready authentication and privilege trails for banking and compliance reviews',
     ],
     specs: [
-      { label: 'Server Hardware', value: 'Dell, HPE & IBM Enterprise Servers' },
-      { label: 'Database Engines', value: 'MS SQL Server, Oracle, Linux RDBMS' },
-      { label: 'Optimization', value: 'HA clustering & scheduled IOPS tuning' },
+      { label: 'Domain Topology', value: 'Redundant Multi-Site Controllers' },
+      { label: 'Governance Model', value: 'OU Hierarchy, RBAC & Hardened GPO' },
+      { label: 'Audit Readiness', value: 'Centralized Login & Privilege Logs' },
+    ],
+    flowTitle: 'Centralized Identity & Policy Governance Flow',
+    flowSubtitle: 'Follow how identity verification, Group Policy rules, and RBAC govern information flow across every branch.',
+    flowNodes: [
+      {
+        code: '01 · VERIFY',
+        label: 'User Authentication',
+        sublabel: 'Single Enterprise Identity',
+        metric: 'MFA & Policy Check',
+        signalLabel: 'Kerberos / LDAP',
+        detail: 'Staff sign in once with centrally governed credentials validated against redundant domain controllers.',
+      },
+      {
+        code: '02 · GOVERN',
+        label: 'OU & Group Policy',
+        sublabel: 'Automated Device Rules',
+        metric: '100% Standardized',
+        signalLabel: 'GPO Sync',
+        detail: 'Departmental policies automatically enforce encryption, USB restrictions, patch windows, and mapped drives.',
+      },
+      {
+        code: '03 · AUTHORIZE',
+        label: 'Role-Based Access',
+        sublabel: 'Apps, Mail & File Shares',
+        metric: 'Least-Privilege RBAC',
+        signalLabel: 'Scoped Tokens',
+        detail: 'Security groups control exact read/write permissions across finance folders, corporate mail, VPN, and databases.',
+      },
+      {
+        code: '04 · AUDIT',
+        label: 'Compliance Trail',
+        sublabel: 'Real-Time Access Logs',
+        metric: 'Instant Offboarding',
+        signalLabel: 'Audit Reports',
+        detail: 'Every login, permission change, and account lock is logged centrally for instant revocation and regulatory audits.',
+      },
+    ],
+    deploymentPhases: [
+      { phase: 'Phase 01', title: 'Identity & Org Mapping', detail: 'Design clean Organizational Units, naming standards, and departmental security groups.' },
+      { phase: 'Phase 02', title: 'Redundant DC Deployment', detail: 'Build primary and secondary domain controllers with healthy DNS and site replication.' },
+      { phase: 'Phase 03', title: 'GPO & RBAC Hardening', detail: 'Roll out tested security baselines, password policies, and mapped access controls.' },
+      { phase: 'Phase 04', title: 'Workstation Onboarding', detail: 'Join headquarters and branch devices smoothly with zero user profile data loss.' },
+    ],
+    faqs: [
+      {
+        question: 'Can you clean up and restructure an existing messy Active Directory environment?',
+        answer: 'Yes. We run thorough directory health audits, resolve replication and DNS errors, rationalize legacy GPOs, and migrate smoothly onto hardened domain controllers.',
+      },
+      {
+        question: 'Does directory governance work across remote branch offices?',
+        answer: 'Yes. Properly configured site topologies and read-only/branch controllers ensure fast local logins and reliable policy enforcement even across intermittent WAN links.',
+      },
+    ],
+  },
+  {
+    id: 'email-solution',
+    number: '07',
+    title: 'Email Solution',
+    tagline: 'One unified, sovereign platform for all corporate email and collaboration.',
+    heroImage: IMAGES.networkOperations,
+    icon: 'mail',
+    category: 'Email & Messaging',
+    summary:
+      'High-availability on-premises and hybrid enterprise messaging clusters delivering LAN-speed collaboration across desktops, web, and mobile devices with predictable multi-year TCO.',
+    detailedBrief: [
+      'Corporate email remains the lifeblood of client communication, regulatory correspondence, and executive coordination—yet per-user recurring SaaS subscriptions escalate sharply in foreign currency as organizations scale past 100 to 500+ seats.',
+      'Green IT Solutions architects sovereign, enterprise-grade corporate messaging platforms uniting email, shared calendars, contacts, and mobile sync under one resilient infrastructure. Multi-database availability groups eliminate single points of failure while giving your leadership complete ownership of sensitive corporate archives.',
+      'Staff enjoy fast, unified access across desktop clients, browsers, tablets, and smartphones, integrated seamlessly with your enterprise directory and backed by daily encrypted snapshots and local Kathmandu engineering support.',
+    ],
+    challenge:
+      'Compounding per-seat cloud email fees drain annual IT budgets, while fragmented mail setups struggle with mobile sync, mailbox quotas, and strict data-residency governance.',
+    architecture:
+      'Multi-database High-Availability enterprise mail cluster integrated with centralized directory governance, TLS-encrypted mobile/web sync, compliance archiving, and automated backup verification.',
+    integrationLayers: ['HA Multi-DB Mail', 'Cross-Device Sync', 'Sovereign Archiving'],
+    outcomes: [
+      'Cut 3-year enterprise email TCO by up to 54% compared to per-seat cloud subscriptions',
+      'Deliver LAN-speed mail, shared calendars, and seamless sync across PC, Mac, and mobile',
+      'Keep full institutional sovereignty over corporate archives, retention, and compliance',
+    ],
+    specs: [
+      { label: 'Resilience Model', value: 'Multi-Database HA Mail Cluster' },
+      { label: 'Device Access', value: 'Desktop, Webmail & Encrypted Mobile' },
+      { label: 'Governance', value: 'Directory SSO & Compliance Archive' },
+    ],
+    flowTitle: 'High-Availability Enterprise Messaging Flow',
+    flowSubtitle: 'Explore how resilient mail routing, multi-database clusters, and archiving keep corporate communications fast and sovereign.',
+    flowNodes: [
+      {
+        code: '01 · CLIENTS',
+        label: 'Unified Devices',
+        sublabel: 'Desktop, Web & Mobile',
+        metric: 'Encrypted TLS Sync',
+        signalLabel: 'Active Sync / IMAP',
+        detail: 'Employees access mail, calendars, and global address lists seamlessly across office workstations and mobile devices.',
+      },
+      {
+        code: '02 · AUTH',
+        label: 'Directory & Policy',
+        sublabel: 'SSO & Quota Governance',
+        metric: 'Centralized Control',
+        signalLabel: 'Role Routing',
+        detail: 'Enterprise directory authentication governs mailbox creation, distribution lists, attachment limits, and retention rules.',
+      },
+      {
+        code: '03 · CLUSTER',
+        label: 'Multi-DB HA Mail',
+        sublabel: 'Active-Active Redundancy',
+        metric: '99.95% Uptime',
+        signalLabel: 'DB Replication',
+        detail: 'Mailboxes distribute across multiple replicated databases so single-store corruption or node failure never halts mail flow.',
+      },
+      {
+        code: '04 · ARCHIVE',
+        label: 'Sovereign Vault',
+        sublabel: 'Compliance & Fast Restore',
+        metric: 'Full Data Ownership',
+        signalLabel: 'Immutable Backup',
+        detail: 'Automated journaling, legal-hold archiving, and granular item-level recovery keep corporate history under local control.',
+      },
+    ],
+    deploymentPhases: [
+      { phase: 'Phase 01', title: 'Mailbox & TCO Sizing', detail: 'Audit mailbox count, storage growth, retention laws, and 3-year TCO savings.' },
+      { phase: 'Phase 02', title: 'HA Cluster Build', detail: 'Deploy multi-database mail nodes, SSL certificates, and clean DNS records.' },
+      { phase: 'Phase 03', title: 'Zero-Loss Migration', detail: 'Batch-migrate historic mailboxes and calendars with coexistence routing.' },
+      { phase: 'Phase 04', title: 'Mobile & Admin Handover', detail: 'Configure mobile policies, backup drills, and administrator training.' },
+    ],
+    faqs: [
+      {
+        question: 'Can we migrate hundreds of existing mailboxes without losing historical emails or downtime?',
+        answer: 'Yes. We stage background synchronization batches prior to cutover so every employee keeps their full historic inbox, folders, and calendars with minimal interruption.',
+      },
+      {
+        question: 'Does on-premises enterprise email support modern smartphones and remote teams?',
+        answer: 'Yes. Encrypted webmail and mobile sync protocols provide instant push email, calendar invites, and remote wipe controls across iOS, Android, macOS, and Windows.',
+      },
+    ],
+  },
+  {
+    id: 'email-security',
+    number: '08',
+    title: 'Email Security',
+    tagline: 'Safeguard your business from ransomware, phishing, and email-borne threats.',
+    heroImage: IMAGES.solutionEmailSecurity,
+    icon: 'mailShield',
+    category: 'Email & Messaging',
+    summary:
+      'Dedicated multi-layered email security gateways defending corporate inboxes against ransomware payloads, executive spoofing, credential phishing, and malicious links before messages ever reach staff.',
+    detailedBrief: [
+      'Email is the #1 entry vector for enterprise ransomware, business email compromise (BEC), and credential theft. Because busy professionals receive hundreds of messages daily, relying solely on human caution leaves the entire corporate network exposed to a single accidental click.',
+      'Green IT Solutions deploys specialized enterprise email security gateways directly in front of your on-premises or hybrid mail platform. Every incoming and outgoing message undergoes multi-engine anti-malware scanning, behavioral attachment sandboxing, URL time-of-click rewriting, and strict SPF/DKIM/DMARC sender authentication.',
+      'Combined with automated quarantine workflows, outbound Data Loss Prevention (DLP) policies, and practical staff phishing-awareness workshops, we neutralize threats at the gateway before they ever touch an employee workstation.',
+    ],
+    challenge:
+      'Ransomware attachments, spoofed executive wire requests, and sophisticated phishing links slip past basic spam filters and compromise entire corporate networks.',
+    architecture:
+      'Dedicated Secure Email Gateway (SEG) enforcing SPF/DKIM/DMARC authentication, behavioral attachment sandboxing, real-time URL defense, quarantine triage, and outbound DLP filtering.',
+    integrationLayers: ['Secure Mail Gateway', 'Attachment Sandboxing', 'SPF/DKIM/DMARC & DLP'],
+    outcomes: [
+      'Block ransomware attachments, zero-day malware, and phishing links before inbox delivery',
+      'Stop CEO fraud and domain spoofing with enforced SPF, DKIM, and DMARC policies',
+      'Prevent accidental leaks of confidential banking or customer records via outbound DLP',
+    ],
+    specs: [
+      { label: 'Threat Inspection', value: 'Multi-Engine AV + Behavioral Sandbox' },
+      { label: 'Sender Identity', value: 'Enforced SPF, DKIM & DMARC' },
+      { label: 'Data Protection', value: 'Outbound DLP & Quarantine Portal' },
+    ],
+    flowTitle: 'Multi-Stage Anti-Ransomware Email Defense Flow',
+    flowSubtitle: 'Watch how every inbound message is authenticated, sandboxed, and scrubbed before reaching employee inboxes.',
+    flowNodes: [
+      {
+        code: '01 · INGRESS',
+        label: 'Reputation & Auth',
+        sublabel: 'SPF / DKIM / DMARC',
+        metric: 'Blocks Spoofing',
+        signalLabel: 'SMTP Handshake',
+        detail: 'Known botnets, forged sender domains, and unauthenticated bulk relays are dropped immediately at the gateway edge.',
+      },
+      {
+        code: '02 · SANDBOX',
+        label: 'Payload Detonation',
+        sublabel: 'Attachment & URL Scan',
+        metric: 'Zero-Day Detection',
+        signalLabel: 'Behavioral Analysis',
+        detail: 'Suspicious PDFs, Office macros, and archives execute inside an isolated cloud/local sandbox to catch hidden ransomware.',
+      },
+      {
+        code: '03 · DLP & BEC',
+        label: 'Impersonation Guard',
+        sublabel: 'Phishing & Data Rules',
+        metric: 'Anti-BEC Scoring',
+        signalLabel: 'Policy Inspection',
+        detail: 'Heuristics detect lookalike executive domains and enforce outbound Data Loss Prevention on confidential financial files.',
+      },
+      {
+        code: '04 · DELIVER',
+        label: 'Clean Inbox Only',
+        sublabel: 'Quarantine & Telemetry',
+        metric: '99.9% Threat Capture',
+        signalLabel: 'Verified Mail',
+        detail: 'Only verified safe messages enter user mailboxes while suspicious items route cleanly to administrator quarantine digests.',
+      },
+    ],
+    deploymentPhases: [
+      { phase: 'Phase 01', title: 'Domain & Threat Audit', detail: 'Assess existing MX routing, SPF/DKIM/DMARC gaps, and active spam/phishing volume.' },
+      { phase: 'Phase 02', title: 'Gateway Integration', detail: 'Deploy Secure Email Gateway inline with zero disruption to live mail delivery.' },
+      { phase: 'Phase 03', title: 'Sandbox & DLP Tuning', detail: 'Enable attachment detonation, URL defense, impersonation rules, and DLP templates.' },
+      { phase: 'Phase 04', title: 'Reporting & Awareness', detail: 'Deliver weekly threat intelligence reports and staff cyber-hygiene refreshers.' },
+    ],
+    faqs: [
+      {
+        question: 'Does your Email Security gateway work with both on-premises and cloud-hosted email?',
+        answer: 'Yes. The gateway inspects traffic inline at the MX layer, seamlessly protecting on-premises corporate mail clusters, hybrid setups, and hosted email platforms.',
+      },
+      {
+        question: 'What happens if a legitimate business email gets flagged as suspicious?',
+        answer: 'Safe-sender rules and a clean quarantine digest allow authorized admins or users to inspect and release legitimate messages immediately without losing data.',
+      },
+    ],
+  },
+  {
+    id: 'virtual-desktop-infrastructure-vdi',
+    number: '09',
+    title: 'Virtual Desktop Infrastructure (VDI)',
+    tagline: 'Use centralized, ultra-low-power virtualized computers across your enterprise.',
+    heroImage: IMAGES.solutionVdi,
+    icon: 'monitor',
+    category: 'Virtualization & VDI',
+    summary:
+      'Replace noisy, power-hungry desktop towers with centralized server-hosted virtual desktops and <5W stateless zero-client endpoints—cutting endpoint energy and IT support overhead dramatically.',
+    detailedBrief: [
+      'Organizations with dozens or hundreds of staff waste massive budgets maintaining bulky desktop towers—battling constant OS patching, local virus infections, fan/hard-drive failures, electricity bills, and one-to-one desk troubleshooting.',
+      'Green IT Solutions deploys centralized Virtual Desktop Infrastructure (VDI) where every employee’s full corporate desktop runs securely inside your data center server cluster. At the desk, bulky CPUs disappear—replaced by silent, solid-state <5W zero-client or thin-client terminals with zero moving parts and zero local data stored.',
+      'IT administrators update one golden image to patch hundreds of workstations simultaneously, employees log into their personalized workspace from any desk or branch terminal, and confidential corporate data never leaves the secure server room.',
+    ],
+    challenge:
+      'Hundreds of distributed PCs drive high electricity costs, frequent hardware breakdowns, local malware outbreaks, data leakage via USBs, and exhausting desk-by-desk IT maintenance.',
+    architecture:
+      'Centralized VDI broker and hypervisor desktop pools paired with <5W stateless zero-client/thin-client endpoints, golden-image provisioning, and profile/policy redirection.',
+    integrationLayers: ['Centralized VDI Pools', '<5W Zero-Client Endpoints', 'Golden-Image Patching'],
+    outcomes: [
+      'Cut workstation power consumption from 150W+ desktop towers down to under 5W per desk',
+      'Patch, secure, and provision hundreds of employee desktops from a single golden image',
+      'Keep sensitive institutional data strictly inside the data center with zero local hard drives',
+    ],
+    specs: [
+      { label: 'Endpoint Power', value: '< 5W zero-client hardware' },
+      { label: 'Moving Parts', value: 'Zero local fans, drives, or OS' },
+      { label: 'Administration', value: 'Single golden-image console' },
+    ],
+    flowTitle: 'Centralized VDI & Zero-Client Delivery Flow',
+    flowSubtitle: 'See how one golden desktop image streams securely from the data center to ultra-low-power <5W desk endpoints.',
+    flowNodes: [
+      {
+        code: '01 · IMAGE',
+        label: 'Golden Master OS',
+        sublabel: 'Single Patch & App Stack',
+        metric: '1 Update = All Desks',
+        signalLabel: 'Instant Clone',
+        detail: 'IT teams patch OS updates, security controls, and corporate apps once on a master template instead of visiting every PC.',
+      },
+      {
+        code: '02 · BROKER',
+        label: 'VDI Compute Pool',
+        sublabel: 'Data Center Hosted VMs',
+        metric: 'Data Stays Central',
+        signalLabel: 'Profile Mount',
+        detail: 'Virtual desktops execute inside your high-availability server room with user profiles attached dynamically at login.',
+      },
+      {
+        code: '03 · STREAM',
+        label: 'Encrypted Display',
+        sublabel: 'Low-Latency LAN/WAN',
+        metric: 'Zero Local Storage',
+        signalLabel: 'Pixel Stream',
+        detail: 'Only encrypted screen pixels and keyboard/mouse inputs traverse the network—never raw corporate files or databases.',
+      },
+      {
+        code: '04 · DESK',
+        label: '<5W Zero-Client',
+        sublabel: 'Silent Stateless Endpoint',
+        metric: '95% Less Desk Power',
+        signalLabel: 'Any-Desk Login',
+        detail: 'Employees plug in and log onto their exact workspace from any terminal with zero local hard-drive failures or heat.',
+      },
+    ],
+    deploymentPhases: [
+      { phase: 'Phase 01', title: 'Persona & App Profiling', detail: 'Group staff into task, office, and power-user desktop profiles.' },
+      { phase: 'Phase 02', title: 'VDI Cluster & Golden Image', detail: 'Size host compute/IOPS and build hardened master desktop templates.' },
+      { phase: 'Phase 03', title: 'Pilot Department Rollout', detail: 'Validate peripheral printing, branch bandwidth, and user ergonomics with a pilot team.' },
+      { phase: 'Phase 04', title: 'Enterprise Endpoint Swap', detail: 'Replace legacy towers across floors and labs with <5W zero-client terminals.' },
+    ],
+    faqs: [
+      {
+        question: 'What happens if a zero-client unit at a desk is accidentally damaged?',
+        answer: 'Because zero-clients store zero data or OS locally, swapping in a spare unit takes under two minutes—the employee logs back in and resumes their exact open session immediately.',
+      },
+      {
+        question: 'Can zero-client desktops support dual monitors, printers, and banking peripherals?',
+        answer: 'Yes. Enterprise VDI endpoints cleanly support dual HD displays, office printing, and policy-approved USB peripherals while blocking unauthorized thumb drives.',
+      },
+    ],
+  },
+  {
+    id: 'servers',
+    number: '10',
+    title: 'Servers',
+    tagline: 'High-performance enterprise servers engineered for modern data centers.',
+    heroImage: IMAGES.heroDatacenter,
+    icon: 'cpu',
+    category: 'Servers & Databases',
+    summary:
+      'Right-sized, energy-efficient multi-OEM rack, tower, and modular blade server platforms engineered for virtualization clusters, core databases, high availability, and low data center PUE.',
+    detailedBrief: [
+      'The data center has become the operational heartbeat of every modern business. Yet too many IT departments spend most of their budget nursing aging, power-hungry legacy hardware—leaving too little capital or compute headroom to launch new digital services.',
+      'As an independent systems integrator, Green IT Solutions benchmarks, procures, and integrates high-performance multi-OEM rack, tower, and blade servers precisely matched to your workload profile—whether powering core banking databases, hypervisor hosts, VDI pools, or branch edge services.',
+      'Every server deployment includes dual redundant power supplies, out-of-band remote management hardening, structured rack thermal airflow planning, enterprise OS optimization, and single-contract Annual Maintenance coverage backed by our Kathmandu Quick Response Team.',
+    ],
+    challenge:
+      'Aging, oversized, or poorly matched server hardware drains IT budgets on reactive repairs while causing thermal hotspots, unpredictable downtime, and sluggish application response.',
+    architecture:
+      'Multi-OEM enterprise rack and modular servers featuring high-efficiency redundant power supplies, NVMe/SAS storage tiers, dual-port 10/25GbE NICs, and hardened out-of-band lifecycle management.',
+    integrationLayers: ['Rack & Blade Compute', 'Redundant Power & I/O', 'OS & Firmware Hardening'],
+    outcomes: [
+      'Deliver sustained peak throughput for virtualization, ERP, and core banking workloads',
+      'Reduce rack heat and power waste with high-efficiency PSUs and right-sized multi-core CPUs',
+      'Simplify lifecycle firmware patching and proactive hardware health alerts via out-of-band management',
+    ],
+    specs: [
+      { label: 'Form Factors', value: '1U/2U Rack, Tower & Modular Blade' },
+      { label: 'Redundancy', value: 'Dual Hot-Swap PSU, RAID & Multi-NIC' },
+      { label: 'Management', value: 'Hardened Out-of-Band BMC Telemetry' },
+    ],
+    flowTitle: 'Enterprise Server Sizing & Lifecycle Telemetry Flow',
+    flowSubtitle: 'Track how workloads map onto right-sized redundant server hardware with proactive health monitoring.',
+    flowNodes: [
+      {
+        code: '01 · BENCHMARK',
+        label: 'Workload Sizing',
+        sublabel: 'CPU, RAM & I/O Profile',
+        metric: 'Zero Over-Buying',
+        signalLabel: 'TCO Modeling',
+        detail: 'Engineers benchmark application compute, memory bandwidth, and expansion headroom to select the exact vendor-neutral platform.',
+      },
+      {
+        code: '02 · HARDWARE',
+        label: 'Redundant Compute',
+        sublabel: 'Dual PSU & 10/25GbE',
+        metric: 'High-Efficiency PUE',
+        signalLabel: 'Rack Integration',
+        detail: 'Enterprise rack and blade nodes deploy with hot-swap power supplies, ECC memory, fast NVMe tiers, and clean airflow cabling.',
+      },
+      {
+        code: '03 · HARDEN',
+        label: 'Firmware & OS',
+        sublabel: 'Baseline Hardened Stack',
+        metric: 'Audit Compliant',
+        signalLabel: 'BMC Telemetry',
+        detail: 'BIOS, RAID controllers, network firmware, and enterprise server OS layers are locked down and validated before handover.',
+      },
+      {
+        code: '04 · PROTECT',
+        label: 'Proactive AMS',
+        sublabel: 'Predictive Fault Alerts',
+        metric: '24/7 QRT Care',
+        signalLabel: 'Hardware SLA',
+        detail: 'Out-of-band health sensors flag thermal spikes, fan wear, or predictive disk faults early so our QRT replaces parts before failure.',
+      },
+    ],
+    deploymentPhases: [
+      { phase: 'Phase 01', title: 'Compute & Power Audit', detail: 'Verify rack U-space, UPS load budget, cooling capacity, and workload growth.' },
+      { phase: 'Phase 02', title: 'Multi-OEM Procurement', detail: 'Source genuine enterprise hardware with verified local warranty and spares.' },
+      { phase: 'Phase 03', title: 'Rack Burn-In & Hardening', detail: 'Execute 48-hour stress testing, firmware baselines, and dual-path networking.' },
+      { phase: 'Phase 04', title: 'AMS & Telemetry Onboarding', detail: 'Connect out-of-band health alerts into our Kathmandu monitoring and QRT desk.' },
+    ],
+    faqs: [
+      {
+        question: 'How do you help us choose between different global server manufacturers?',
+        answer: 'Because we are vendor-neutral across major global server ecosystems, we compare CPU density, power efficiency, warranty turnaround in Nepal, and 5-year TCO objectively.',
+      },
+      {
+        question: 'Do you handle full rack installation, structured cabling, and OS setup?',
+        answer: 'Yes. Every delivery is turnkey—covering physical racking, redundant power/network cabling, firmware hardening, OS or hypervisor setup, and full handover documentation.',
+      },
     ],
   },
 ];
@@ -427,97 +1211,163 @@ export const SERVICES: ServiceItem[] = [
     id: 'it-consultation',
     number: '01',
     title: 'IT Consultation (SWOT, TCO & ROI)',
+    track: 'Advisory & Audits',
     icon: 'compass',
     shortDesc:
-      'Strategic corporate advisory incorporating SWOT, Total Cost of Ownership (TCO), ROI, and Cost-Benefit (CB) ratio analysis.',
+      'Vendor-neutral corporate advisory incorporating SWOT, Total Cost of Ownership (TCO), ROI, and Cost-Benefit (CB) ratio analysis.',
     detail:
-      'Before you invest in hardware or software, our senior consultants evaluate business alignment using formal SWOT, TCO, ROI, and Cost-Benefit (CB) frameworks—designing an eco-friendly IT roadmap with clear financial payback.',
+      'Before you commit capital to hardware or software, our independent systems consultants evaluate business alignment using formal SWOT, TCO, ROI, and Cost-Benefit (CB) frameworks—delivering an unbiased, energy-efficient roadmap with transparent multi-year payback.',
     deliverables: [
-      'Business-aligned SWOT, TCO, ROI & Cost-Benefit (CB) ratio evaluation',
-      'Virtualization, NetApp storage, and local Exchange sizing blueprints',
-      'Phased zero-disruption enterprise migration roadmap',
+      'Unbiased SWOT, TCO, ROI & Cost-Benefit (CB) financial modeling',
+      'Right-sized virtualization, storage, directory & sovereign email blueprints',
+      'Phased zero-disruption multi-vendor modernization roadmap',
     ],
     responseCommitment: 'Formal advisory report within 10 business days',
+    faqs: [
+      {
+        question: 'Why start with a formal SWOT and TCO consultation before buying equipment?',
+        answer: 'Independent financial and technical modeling prevents oversized hardware purchases, single-vendor lock-in, and hidden recurring licensing fees over a 3-to-5-year lifecycle.',
+      },
+      {
+        question: 'Is your advisory tied to any single hardware brand?',
+        answer: 'Never. Our recommendations are 100% vendor-neutral and built strictly around workload performance, interoperability, energy efficiency, and local serviceability.',
+      },
+    ],
   },
   {
     id: 'report-generation',
     number: '02',
-    title: 'Baseline Survey & Report Generation',
+    title: 'Baseline Survey & Scientific Reporting',
+    track: 'Advisory & Audits',
     icon: 'fileBar',
     shortDesc:
-      'Initial baseline infrastructure surveys paired with logical, scientific uptime, capacity, and audit documentation.',
+      'Comprehensive baseline infrastructure surveys paired with logical, scientific uptime, capacity, and audit documentation.',
     detail:
-      'We begin engagements with comprehensive baseline surveys and continue with structured monthly and quarterly reports detailing server utilization, uptime SLAs, power savings, backup verification, and compliance posture.',
+      'Every engagement starts with a structured baseline survey of your existing IT environment—followed by recurring monthly and quarterly scientific reports covering server utilization, SLA uptime, energy reduction, backup verification, and compliance posture.',
     deliverables: [
-      'Initial infrastructure baseline survey & risk register',
+      'Initial multi-vendor infrastructure baseline survey & risk register',
       'Monthly SLA uptime, incident triage & power-efficiency reports',
-      'Capacity planning forecasts for compute, RAM, and NetApp storage',
+      'Capacity planning forecasts for compute, memory, and enterprise storage',
     ],
     responseCommitment: 'Baseline audit + monthly/quarterly executive reviews',
+    faqs: [
+      {
+        question: 'Are your reports suitable for banking and institutional IT audits?',
+        answer: 'Yes. Our documentation follows clear, evidence-backed templates detailing inventory baselines, patch history, backup restore drills, and SLA availability metrics.',
+      },
+      {
+        question: 'What does an initial baseline survey inspect?',
+        answer: 'We audit physical and virtual hosts, storage utilization, rack power/UPS load, LAN/WAN topology, firewall posture, and active backup recoverability.',
+      },
+    ],
   },
   {
     id: 'network-monitoring',
     number: '03',
-    title: 'Network Monitoring',
+    title: '24/7 Visible Network Monitoring',
+    track: 'Operations & Care',
     icon: 'activity',
     shortDesc:
-      'Proactive uptime/downtime tracking and visible diagnostic troubleshooting across LAN, WAN, and VPN links.',
+      'Proactive uptime/downtime tracking and visible diagnostic troubleshooting across headquarters LAN, branch WAN, and VPN links.',
     detail:
-      'Eliminate blind spots across core switches, branch VPN tunnels, and mission-critical servers. Our diagnostic monitoring tracks packet loss, latency, and security faults continuously so bottlenecks are resolved before outages occur.',
+      'Failure to detect silent system faults or WAN bottlenecks early can bring business operations to a standstill. Our vendor-agnostic diagnostic telemetry continuously tracks packet loss, latency, bandwidth saturation, and security faults so issues are resolved before staff experience outages.',
     deliverables: [
-      '24/7 LAN/WAN/VPN uptime tracking & threshold alerting',
+      '24/7 LAN/WAN/VPN uptime tracking & intelligent threshold alerting',
       'Real-time bandwidth diagnostics & security fault detection',
       'Proactive root-cause escalation to our Kathmandu engineering desk',
     ],
     responseCommitment: 'Continuous telemetry polling & automated escalation',
+    faqs: [
+      {
+        question: 'Can you monitor multi-branch offices and remote hydropower sites outside Kathmandu?',
+        answer: 'Yes. Our monitoring spans headquarters core fabrics, nationwide branch routers, encrypted VPN tunnels, and remote site links from a unified visibility view.',
+      },
+      {
+        question: 'Does visible monitoring work across mixed switch and firewall brands?',
+        answer: 'Yes. Using open telemetry and SNMP protocols, we monitor heterogeneous enterprise networking and server gear cleanly without vendor lock-in.',
+      },
+    ],
   },
   {
     id: 'ams',
     number: '04',
-    title: 'Annual Maintenance Services (AMS)',
+    title: 'Annual Maintenance Services (AMS) & QRT',
+    track: 'Operations & Care',
     icon: 'wrench',
     shortDesc:
-      'Contractual yearly hardware/software upkeep backed by our rapid-dispatch Quick Response Team (QRT).',
+      'Single-contract yearly upkeep across heterogeneous hardware and software, backed by our rapid-dispatch Quick Response Team (QRT).',
     detail:
-      'Designed for Nepal’s banks, manufacturing houses, and national institutions, our AMS contracts cover preventive maintenance, firmware & security updates, backup audits, and priority troubleshooting via our Quick Response Team (QRT).',
+      'Built for Nepal’s commercial banks, manufacturing houses, and national institutions, our unified AMS contracts deliver scheduled preventive maintenance, firmware and security governance, backup verification, and priority on-site dispatch via our 24/7 Quick Response Team (QRT).',
     deliverables: [
       'Scheduled quarterly preventive hardware, hypervisor & storage audits',
-      'Priority Quick Response Team (QRT) remote & on-site dispatch',
+      'Priority Quick Response Team (QRT) remote & on-site Kathmandu dispatch',
       'Firmware governance, security patching & backup restore verification',
     ],
     responseCommitment: 'Contractual SLA with 24/7 QRT hotline (+977-9851034042)',
+    faqs: [
+      {
+        question: 'Can one AMS contract cover our servers, storage, firewalls, and email together?',
+        answer: 'Yes. Our vendor-neutral AMS eliminates juggling multiple separate maintenance vendors by placing your entire core IT stack under one accountable SLA.',
+      },
+      {
+        question: 'How fast does the Quick Response Team respond to critical incidents?',
+        answer: 'Critical incidents receive immediate remote triage (within 30 minutes on Mission-Critical SLAs) paired with rapid physical dispatch from our Naya Naikap, Kathmandu hub.',
+      },
+    ],
   },
   {
     id: 'corporate-training',
     number: '05',
-    title: 'Corporate Training',
+    title: 'Enterprise IT & Staff Corporate Training',
+    track: 'Enablement & Staffing',
     icon: 'graduation',
     shortDesc:
-      'Specialized technical programs for IT administrators alongside practical digital & security workshops for non-IT staff.',
+      'Specialized hands-on technical tracks for IT administrators alongside practical cyber-hygiene workshops for corporate staff.',
     detail:
-      'Infrastructure yields maximum ROI when your people master it. We run customized Kathmandu workshops covering VMware, Microsoft Exchange, and NetApp administration for IT departments, plus cyber hygiene and workflow training for non-IT teams.',
+      'Infrastructure yields maximum ROI only when your people master it. We conduct practical Kathmandu workshops covering virtualization, SAN/NAS storage, Active Directory, corporate messaging, and network security for IT administrators—plus phishing safety and productivity training for non-IT staff.',
     deliverables: [
-      'Technical admin tracks (VMware, Exchange, Cisco, NetApp & security)',
-      'Non-technical corporate staff workshops on email safety & productivity',
-      'Hands-on lab exercises and tailored operational runbooks',
+      'Hands-on admin labs (virtualization, storage, directory, messaging & security)',
+      'Non-technical corporate workshops on email safety & ransomware awareness',
+      'Tailored operational runbooks and post-deployment handover coaching',
     ],
     responseCommitment: 'On-site Kathmandu workshops or scheduled cohorts',
+    faqs: [
+      {
+        question: 'Do you customize training around our exact deployed environment?',
+        answer: 'Yes. Rather than generic slides, our engineers build lab exercises and runbooks directly around your live cluster architecture, firewall policies, and backup workflows.',
+      },
+      {
+        question: 'Do you run phishing and cyber-safety sessions for non-technical employees?',
+        answer: 'Yes. Our staff workshops teach finance, HR, and branch teams how to spot spoofed emails, unsafe attachments, and social engineering attacks.',
+      },
+    ],
   },
   {
     id: 'outsourcing',
     number: '06',
-    title: 'Technical & Virtual Outsourcing',
+    title: 'Resident Engineering & Technical Outsourcing',
+    track: 'Enablement & Staffing',
     icon: 'users',
     shortDesc:
-      'Certified resident engineers and virtual operational teams deployed to run day-to-day enterprise IT reliably.',
+      'Vetted resident engineers and virtual operational teams deployed to run day-to-day enterprise IT reliably without hiring overhead.',
     detail:
-      'Expand your technical capacity without long hiring overhead. Green IT deploys vetted system administrators, network specialists, and field technicians backed by our senior advisory bench and structured ITIL workflows.',
+      'Scale your technical operations without months of recruitment and training overhead. Green IT Solutions deploys certified resident system administrators, network specialists, and field technicians backed directly by our senior multi-domain Kathmandu systems integration bench.',
     deliverables: [
-      'Dedicated resident engineers or shared managed-operations pods',
-      'Standardized ticketing, documentation & compliance handover protocols',
-      'Direct escalation to senior VMware, NetApp, Cisco & Microsoft architects',
+      'Dedicated resident engineers or shared virtual managed-operations pods',
+      'Standardized ticketing, documentation & compliance handover workflows',
+      'Direct escalation to senior compute, storage, network & security architects',
     ],
     responseCommitment: 'Flexible full-time, hybrid, or virtual deployment',
+    faqs: [
+      {
+        question: 'What happens when a resident engineer takes leave or encounters a complex outage?',
+        answer: 'Every resident engineer is backed by our Kathmandu QRT bench—guaranteeing seamless backup coverage and instant escalation to senior architects with zero operational gap.',
+      },
+      {
+        question: 'Can we start with hybrid or virtual operational outsourcing before full-time staffing?',
+        answer: 'Yes. We structure flexible part-time, virtual, or dedicated on-site deployments aligned with your ticket volume and office hours.',
+      },
+    ],
   },
 ];
 
@@ -531,7 +1381,7 @@ export const SUPPORT_TIERS: SupportTier[] = [
       'Quarterly preventive infrastructure & network health audits',
       'Remote troubleshooting & scheduled security patch windows',
       'Monthly system uptime & backup verification report',
-      'Direct access to certified Kathmandu support engineers',
+      'Direct access to certified Kathmandu systems engineers',
     ],
   },
   {
@@ -543,7 +1393,7 @@ export const SUPPORT_TIERS: SupportTier[] = [
     highlights: [
       'Everything in Essential Care plus continuous network monitoring',
       'Priority Quick Response Team (QRT) on-site dispatch',
-      'VMware cluster, MS Exchange & NetApp storage health tuning',
+      'Hypervisor cluster, enterprise mail & SAN/NAS storage health tuning',
       'Bi-annual corporate staff IT & cyber-hygiene refresher workshop',
     ],
   },
@@ -555,105 +1405,139 @@ export const SUPPORT_TIERS: SupportTier[] = [
     highlights: [
       'Dedicated technical account lead & resident engineer option',
       'Continuous LAN/WAN/VPN telemetry & security fault alerting',
-      'Neverfail/Veeam DR drills & regulatory compliance report packs',
-      'Direct vendor escalation across VMware, NetApp, Cisco & Microsoft',
+      'Automated DR failover drills & regulatory compliance report packs',
+      'Single-point multi-OEM escalation across compute, storage & network',
     ],
   },
 ];
 
 export const PARTNERS: PartnerItem[] = [
   {
-    id: 'vmware',
-    name: 'VMware',
-    category: 'Virtualization & Cloud',
-    role: 'Authorized Virtualization Partner',
-    focus: 'Enterprise server consolidation, vSphere HA clusters, and private cloud foundations lifting hardware utilization up to 95%.',
+    id: 'dell',
+    name: 'Dell Technologies',
+    category: 'Compute & Virtualization',
+    role: 'Enterprise Compute & Infrastructure',
+    focus: 'High-efficiency rack servers, modular compute nodes, and scalable enterprise data center systems.',
   },
   {
-    id: 'netapp',
-    name: 'NetApp',
-    category: 'Storage & Continuity',
-    role: 'Flagship Enterprise Storage Partner',
-    focus: 'NetApp E-Series (E2700 / E5600) arrays with Dynamic Disk Pools (DDP), 60-drive 4U density, and SANtricity Remote Mirroring.',
+    id: 'lenovo',
+    name: 'Lenovo',
+    category: 'Compute & Virtualization',
+    role: 'Data Center Systems',
+    focus: 'Reliable enterprise compute platforms, edge servers, and commercial workplace hardware.',
   },
   {
-    id: 'microsoft',
-    name: 'Microsoft',
-    category: 'Virtualization & Cloud',
-    role: 'Enterprise Software & Exchange Partner',
-    focus: 'Local Microsoft Exchange Server DAG, Active Directory information governance, Windows Server, and MS SQL Server.',
+    id: 'supermicro',
+    name: 'Supermicro',
+    category: 'Compute & Virtualization',
+    role: 'Green Compute Architecture',
+    focus: 'Resource-saving, energy-efficient multi-node server designs engineered for low PUE data centers.',
   },
   {
-    id: 'cisco',
-    name: 'Cisco',
-    category: 'Networking & Systems',
-    role: 'Networking & Security Partner',
-    focus: 'Core enterprise switching, multi-branch LAN/WAN/VPN routing, wireless architecture, and perimeter security firewalls.',
+    id: 'nutanix',
+    name: 'Nutanix',
+    category: 'Compute & Virtualization',
+    role: 'Hyperconverged Infrastructure',
+    focus: 'Unified compute, virtualization, and software-defined storage clusters with simplified lifecycle management.',
+  },
+  {
+    id: 'proxmox',
+    name: 'Proxmox',
+    category: 'Compute & Virtualization',
+    role: 'Open Enterprise Virtualization',
+    focus: 'Flexible, subscription-transparent hypervisor clustering, container hosting, and integrated backup workflows.',
+  },
+  {
+    id: 'citrix',
+    name: 'Citrix',
+    category: 'Compute & Virtualization',
+    role: 'Workspace & VDI Delivery',
+    focus: 'Secure virtual application and desktop delivery across branch offices and zero-client endpoints.',
   },
   {
     id: 'veeam',
     name: 'Veeam',
-    category: 'Security & Backup',
-    role: 'Backup & Availability Partner',
-    focus: 'Agentless VM backup, instant virtual machine recovery, and offsite disaster recovery replication.',
-  },
-  {
-    id: 'neverfail',
-    name: 'Neverfail',
     category: 'Storage & Continuity',
-    role: 'Business Continuity Partner',
-    focus: 'Continuous availability clustering and automated failover ensuring zero downtime for mission-critical enterprise apps.',
+    role: 'Backup & Availability',
+    focus: 'Agentless workload backup, immutable ransomware recovery vaults, and instant disaster recovery replication.',
   },
   {
-    id: 'panologic',
-    name: 'PanoLogic',
-    category: 'Virtualization & Cloud',
-    role: 'Zero-Client VDI Partner',
-    focus: 'Ultra-low-power (<5W) desktop virtualization endpoints with zero local moving parts, heat, or endpoint patching.',
+    id: 'veritas',
+    name: 'Veritas',
+    category: 'Storage & Continuity',
+    role: 'Enterprise Data Protection',
+    focus: 'High-availability clustering and multi-site backup governance for regulated institutional environments.',
   },
   {
-    id: 'redhat',
-    name: 'RedHat',
-    category: 'Networking & Systems',
-    role: 'Enterprise Linux Partner',
-    focus: 'Mission-critical Red Hat Enterprise Linux server platforms, database hosts, and open enterprise infrastructure.',
+    id: 'synology',
+    name: 'Synology',
+    category: 'Storage & Continuity',
+    role: 'Enterprise NAS & Backup Storage',
+    focus: 'High-density rackmount NAS storage, snapshot replication, and private file collaboration arrays.',
+  },
+  {
+    id: 'cisco',
+    name: 'Cisco',
+    category: 'Networking & Edge',
+    role: 'Enterprise Core Networking',
+    focus: 'High-availability core switching, multi-branch routing, wireless fabrics, and secure VPN backbones.',
+  },
+  {
+    id: 'fortinet',
+    name: 'Fortinet',
+    category: 'Networking & Edge',
+    role: 'Next-Gen Firewalls & SD-WAN',
+    focus: 'Hardware-accelerated perimeter security, secure SD-WAN branch connectivity, and zero-trust access.',
+  },
+  {
+    id: 'juniper',
+    name: 'Juniper Networks',
+    category: 'Networking & Edge',
+    role: 'Carrier & Core Switching',
+    focus: 'High-throughput campus switching, automated routing fabrics, and resilient wide-area networking.',
+  },
+  {
+    id: 'ubiquiti',
+    name: 'Ubiquiti',
+    category: 'Networking & Edge',
+    role: 'Campus Wireless & Access LAN',
+    focus: 'License-free enterprise Wi-Fi deployments, PoE switching, and centralized multi-site access management.',
+  },
+  {
+    id: 'paloalto',
+    name: 'Palo Alto Networks',
+    category: 'Cyber Security & OS',
+    role: 'Zero-Trust Network Security',
+    focus: 'Deep-inspection next-generation firewalls, threat prevention, and enterprise security operations.',
   },
   {
     id: 'trendmicro',
     name: 'Trend Micro',
-    category: 'Security & Backup',
-    role: 'Cyber Security Partner',
-    focus: 'Anti-ransomware email gateways, hybrid server protection, and centralized enterprise endpoint threat defense.',
-  },
-  {
-    id: 'symantec',
-    name: 'Symantec',
-    category: 'Security & Backup',
-    role: 'Information Security Partner',
-    focus: 'Endpoint protection, data loss prevention, and regulated enterprise information security governance.',
+    category: 'Cyber Security & OS',
+    role: 'Hybrid Workload & Email Defense',
+    focus: 'Anti-ransomware mail gateways, server workload security, and centralized enterprise threat defense.',
   },
   {
     id: 'bitdefender',
-    name: 'BitDefender',
-    category: 'Security & Backup',
-    role: 'Endpoint Security Partner',
-    focus: 'Lightweight virtualization-aware GravityZone endpoint security protecting physical and virtual workloads.',
+    name: 'Bitdefender',
+    category: 'Cyber Security & OS',
+    role: 'Endpoint & Virtualization Security',
+    focus: 'Lightweight, virtualization-aware endpoint detection and response across physical and virtual hosts.',
   },
   {
-    id: 'globalscape',
-    name: 'GlobalScape',
-    category: 'Networking & Systems',
-    role: 'Managed File Transfer Partner',
-    focus: 'Encrypted, audited enterprise file exchange built for financial, institutional, and regulated corporate workflows.',
+    id: 'redhat',
+    name: 'Red Hat',
+    category: 'Cyber Security & OS',
+    role: 'Enterprise Linux & Automation',
+    focus: 'Hardened enterprise Linux operating systems, container platforms, and infrastructure automation.',
   },
-];
-
-export const ENTERPRISE_ECOSYSTEM_BRANDS: EnterpriseEcosystemBrand[] = [
-  { name: 'Dell Technologies', domain: 'Enterprise Servers & Hardware' },
-  { name: 'HPE', domain: 'Rack & Blade Compute' },
-  { name: 'IBM Systems', domain: 'Mission-Critical Infrastructure' },
-  { name: 'Oracle', domain: 'Enterprise Database Integration' },
-  { name: 'Citrix', domain: 'Virtualization & Workspace Delivery' },
+  {
+    id: 'microsoft',
+    name: 'Microsoft',
+    category: 'Cyber Security & OS',
+    role: 'Enterprise OS, Directory & Messaging',
+    focus: 'Enterprise server operating systems, centralized directory governance, databases, and collaborative messaging.',
+  },
 ];
 
 export const CLIENT_SECTORS: ClientSectorItem[] = [
@@ -662,12 +1546,12 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
     name: 'Commercial & Development Banks',
     icon: 'landmark',
     organizationsServed: 'Core Banking & Head-Office Data Centers',
-    flagshipStack: 'VMware HA · NetApp E-Series · Neverfail BCP · 24/7 QRT',
+    flagshipStack: 'HA Virtualization · Redundant SAN · Automated BCP · 24/7 QRT',
     impactSummary:
       'High-availability virtualization, multi-database storage, and audit-ready disaster recovery built for Nepal’s regulated financial institutions.',
     deliverables: [
       'Server consolidation cutting data center power & UPS load',
-      'Active Directory & GlobalScape secure financial data transfer',
+      'Directory governance & encrypted institutional file transfer',
     ],
   },
   {
@@ -675,7 +1559,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
     name: 'Hydropower & Energy Utilities',
     icon: 'zap',
     organizationsServed: 'Generation Projects & Kathmandu Corporate Offices',
-    flagshipStack: 'Cisco VPN · Local MS Exchange · Network Monitoring',
+    flagshipStack: 'Multi-Site SD-WAN/VPN · Sovereign Messaging · Telemetry',
     impactSummary:
       'Dependable multi-site WAN/VPN connectivity linking remote project sites with Kathmandu headquarters under proactive network monitoring.',
     deliverables: [
@@ -688,7 +1572,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
     name: 'Manufacturing & Industrial Groups',
     icon: 'factory',
     organizationsServed: 'Multi-Plant Enterprises & Trading Houses',
-    flagshipStack: 'PanoLogic VDI · MS SQL · Enterprise QRT AMS',
+    flagshipStack: 'Zero-Client VDI · Clustered RDBMS · Enterprise QRT AMS',
     impactSummary:
       'Centralized VDI workstations and ERP database optimization lowering floor maintenance overhead and keeping distribution lines uninterrupted.',
     deliverables: [
@@ -701,9 +1585,9 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
     name: 'National Agencies & Public Sector',
     icon: 'building',
     organizationsServed: 'Regulatory Bodies & National Organizations',
-    flagshipStack: 'Baseline Surveys · RedHat Linux · Veeam Backup',
+    flagshipStack: 'Baseline Surveys · Enterprise Linux · Immutable Backups',
     impactSummary:
-      'Vendor-certified infrastructure deployments compliant with local governance, backed by transparent scientific reporting and staff training.',
+      'Standards-based, vendor-neutral infrastructure deployments compliant with local governance, backed by scientific reporting and staff training.',
     deliverables: [
       'Formal SWOT, TCO & Cost-Benefit advisory documentation',
       'Hands-on administration training for internal IT teams',
@@ -714,7 +1598,7 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
     name: 'Healthcare & Academic Campuses',
     icon: 'heartPulse',
     organizationsServed: 'Hospitals, Labs & Higher Education Institutions',
-    flagshipStack: 'VDI Labs · NetApp DDP Storage · BitDefender Security',
+    flagshipStack: 'VDI Labs · High-Density NAS/SAN · Endpoint Defense',
     impactSummary:
       'Silent, cool-running zero-client labs and resilient medical/student record storage engineered for long lifecycles and minimal electricity draw.',
     deliverables: [
@@ -727,11 +1611,11 @@ export const CLIENT_SECTORS: ClientSectorItem[] = [
     name: 'Corporate Conglomerates & Telecom',
     icon: 'radio',
     organizationsServed: 'High-Headcount Multi-Branch Enterprises',
-    flagshipStack: 'MS Exchange DAG · Trend Micro · Technical Outsourcing',
+    flagshipStack: 'HA Corporate Mail · Perimeter Security · Resident Engineers',
     impactSummary:
       'Predictable multi-year enterprise email TCO, perimeter threat management, and certified resident engineers supporting continuous expansion.',
     deliverables: [
-      '300+ mailbox local Exchange migrations with LAN-speed access',
+      '300+ mailbox sovereign email migrations with LAN-speed access',
       'Dedicated resident engineers backed by senior QRT leads',
     ],
   },
@@ -742,13 +1626,13 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     id: 'banking-virtualization',
     sector: 'Commercial Banking · Kathmandu',
     client: 'National Commercial Bank Infrastructure',
-    headline: 'Consolidated 24 legacy physical servers into a 3-host VMware HA cluster with NetApp storage',
+    headline: 'Consolidated 24 legacy physical servers into a 3-host HA virtual cluster with shared SAN storage',
     metric: '-68% Data Center Power Draw',
     metricContext: 'Measured over 12 months post-cutover across primary Kathmandu DC',
     before:
       'Individual banking utilities, reporting tools, and branch services ran on 24 aging physical servers operating at under 10% utilization with high cooling overhead.',
     solution:
-      'Green IT Solutions designed an N+1 VMware vSphere cluster backed by NetApp E-Series Dynamic Disk Pools and Veeam automated replication across weekend cutover windows.',
+      'Green IT Solutions integrated a vendor-neutral N+1 hypervisor cluster backed by dual-controller dynamic-pool SAN storage and automated replication across weekend cutover windows.',
     outcome:
       'Cut rack power consumption by 68%, eliminated unplanned single-host downtime, and reduced new server provisioning from 3 weeks to under 25 minutes.',
     quote:
@@ -757,34 +1641,34 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     role: 'Head of IT Infrastructure, National Financial Institution',
   },
   {
-    id: 'exchange-sovereign-mail',
+    id: 'sovereign-mail-migration',
     sector: 'Corporate Group · Multi-Branch Nepal',
     client: '380-Seat Enterprise Messaging Migration',
-    headline: 'Deployed multi-database local Microsoft Exchange Server replacing escalating SaaS bills',
+    headline: 'Deployed multi-database on-premises enterprise mail cluster replacing escalating SaaS bills',
     metric: '54% 3-Year Email TCO Reduction',
-    metricContext: 'Across 380 corporate mailboxes with dual-node DAG resilience',
+    metricContext: 'Across 380 corporate mailboxes with dual-node HA resilience',
     before:
       'Rapid headcount growth caused annual foreign-currency email licensing bills to surge while branch offices experienced bandwidth delays on large attachments.',
     solution:
-      'Configured a redundant local Microsoft Exchange Server cluster with multi-database segmentation, Active Directory governance, Trend Micro email security, and daily Veeam snapshots.',
+      'Integrated a redundant local messaging cluster with multi-database segmentation, directory access governance, gateway anti-ransomware filtering, and daily immutable snapshots.',
     outcome:
       'Reduced 3-year messaging expenditure by 54%, delivered LAN-speed mail access across Kathmandu offices, and established full internal control over corporate archives.',
     quote:
-      'Moving to a properly architected local Microsoft Exchange environment gave us predictable costs and noticeably faster collaboration across all our departments.',
+      'Moving to a properly architected local enterprise messaging platform gave us predictable costs and noticeably faster collaboration across all our departments.',
     author: 'Sunita Karki',
     role: 'Director of Operations, Kathmandu Corporate Group',
   },
   {
     id: 'network-ams-continuity',
     sector: 'Institutional & Multi-Branch · Nepal',
-    client: 'Multi-Site Cisco Network & 24/7 AMS Governance',
+    client: 'Multi-Site Core Network & 24/7 AMS Governance',
     headline: 'Unified visible LAN/WAN/VPN monitoring and preventive AMS across 14 branches',
     metric: '99.94% Annual Network Uptime',
     metricContext: 'Audited via monthly scientific SLA performance reports',
     before:
       'Intermittent branch disconnects went undetected until staff reported outages, resulting in lost productivity and reactive troubleshooting.',
     solution:
-      'Standardized branch routing on Cisco hardware, deployed visible diagnostic network monitoring, and onboarded the organization onto our Enterprise QRT Annual Maintenance SLA.',
+      'Standardized multi-branch routing and redundant VPN links, deployed visible diagnostic network telemetry, and onboarded the organization onto our Enterprise QRT Annual Maintenance SLA.',
     outcome:
       'Achieved 99.94% verified uptime, cut mean-time-to-resolution under 45 minutes, and provided leadership with transparent monthly capacity and health reports.',
     quote:
@@ -796,44 +1680,44 @@ export const CASE_STUDIES: CaseStudyItem[] = [
 
 export const CAREER_ROLES: CareerRole[] = [
   {
-    id: 'support-engineer-vmware',
-    title: 'Support Engineer (VMware & Microsoft)',
+    id: 'systems-integration-engineer',
+    title: 'Systems Integration Engineer (Virtualization & Compute)',
     department: 'Engineering & Support',
     employmentType: 'Full-Time',
     location: 'Kathmandu, Nepal (On-site & Client Sites)',
-    experience: '2+ years in enterprise systems',
+    experience: '2+ years in enterprise systems integration',
     summary:
-      'Deploy, configure, and troubleshoot VMware vSphere clusters, NetApp E-Series storage, Windows Server, Active Directory, and Microsoft Exchange for banking and corporate clients.',
+      'Deploy, integrate, and troubleshoot multi-OEM hypervisor clusters, dual-controller SAN/NAS storage, enterprise directory services, and on-premises messaging for banking and corporate clients.',
     requirements: [
-      'Hands-on experience with VMware ESXi/vCenter and Windows Server administration',
-      'Strong diagnostic approach for Exchange Server, Veeam backup verification, and SAN storage',
+      'Hands-on experience with enterprise Type-1 hypervisors and server OS administration',
+      'Strong diagnostic skills across corporate mail systems, backup verification, and SAN/NAS storage',
       'Clear client communication skills and readiness for Quick Response Team (QRT) rotations',
     ],
   },
   {
     id: 'network-specialist',
-    title: 'Network Specialist & Support Engineer',
+    title: 'Network & Security Infrastructure Engineer',
     department: 'Engineering & Support',
     employmentType: 'Full-Time',
     location: 'Kathmandu, Nepal',
     experience: '2–4 years in enterprise networking',
     summary:
-      'Design, secure, and monitor multi-branch Cisco LAN/WAN/VPN networks, VLAN segmentation, and perimeter firewalls with visible diagnostic telemetry.',
+      'Design, secure, and monitor multi-branch LAN/WAN/SD-WAN networks, VLAN segmentation, and next-generation perimeter firewalls with visible diagnostic telemetry.',
     requirements: [
-      'Solid command of Cisco routing, switching, firewall policies, and WAN troubleshooting',
-      'Experience configuring uptime/SNMP monitoring tools and documenting topologies',
-      'CCNA or equivalent enterprise networking certification preferred',
+      'Solid command of enterprise routing, switching, firewall policies, and WAN troubleshooting',
+      'Experience configuring uptime/SNMP monitoring tools and documenting multi-vendor topologies',
+      'Recognized enterprise networking or security certification preferred',
     ],
   },
   {
     id: 'hardware-network-tech',
-    title: 'Hardware & Network Technician',
+    title: 'Data Center & Field Systems Technician',
     department: 'Engineering & Support',
     employmentType: 'Full-Time / Part-Time',
     location: 'Kathmandu Valley, Nepal',
     experience: '1+ years field technical support',
     summary:
-      'Execute rack installations, Dell/HPE server setup, PanoLogic VDI rollouts, preventive AMS checks, and on-site endpoint troubleshooting across client offices.',
+      'Execute rack installations, multi-OEM server setup, zero-client VDI rollouts, preventive AMS checks, and on-site endpoint troubleshooting across client offices.',
     requirements: [
       'Practical proficiency in enterprise server hardware, UPS systems, and structured LAN cabling',
       'Reliable field support attitude with structured preventive maintenance reporting',
@@ -842,13 +1726,13 @@ export const CAREER_ROLES: CareerRole[] = [
   },
   {
     id: 'business-development-sales',
-    title: 'Business Development Manager / Technical Sales Engineer',
+    title: 'Business Development Manager / Solutions Advisor',
     department: 'Growth & Advisory',
     employmentType: 'Full-Time',
     location: 'Kathmandu, Nepal',
     experience: '2–5 years B2B ICT sales & enterprise advisory',
     summary:
-      'Build lasting executive relationships across Nepal’s banking, hydropower, manufacturing, and public sectors—presenting TCO/ROI value for virtualization, NetApp storage, and AMS.',
+      'Build lasting executive relationships across Nepal’s banking, hydropower, manufacturing, and public sectors—presenting vendor-neutral TCO/ROI value for systems integration and AMS.',
     requirements: [
       'Proven B2B account growth and technical proposal coordination in Nepal’s ICT industry',
       'Ability to communicate SWOT, TCO, and ROI advantages clearly to CIOs and procurement committees',
@@ -863,7 +1747,7 @@ export const CAREER_ROLES: CareerRole[] = [
     location: 'Kathmandu, Nepal (Hybrid)',
     experience: '1–3 years analysis or technical documentation',
     summary:
-      'Support baseline client assessments, TCO/CB financial models, solution briefs, corporate training manuals, and scientific client documentation alongside senior engineers.',
+      'Support baseline client assessments, TCO/CB financial models, solution briefs, corporate training manuals, and scientific client documentation alongside senior systems architects.',
     requirements: [
       'Analytical mindset with crisp, accurate English technical and business writing',
       'Familiarity with enterprise IT concepts (virtualization, storage, email security, networking)',

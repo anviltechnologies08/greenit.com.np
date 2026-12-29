@@ -20,7 +20,6 @@ import {
   CASE_STUDIES,
   CLIENT_SECTORS,
   COMPANY_INFO,
-  ENTERPRISE_ECOSYSTEM_BRANDS,
   GREEN_COMPUTING_COMPARISON,
   HERO_METRICS,
   IMAGES,
@@ -42,14 +41,23 @@ import {
 
 interface HomePageProps {
   onNavigate: (page: PageKey) => void;
+  onSelectSolution: (slug: string) => void;
   onRequestConsultation: (topic: string) => void;
 }
 
 const HERO_METRIC_ICONS = [Cpu, Award, ShieldCheck, Zap];
 const METHODOLOGY_ICONS = [ClipboardCheck, BarChart3, ServerCog, Headphones];
 
-export function HomePage({ onNavigate, onRequestConsultation }: HomePageProps) {
+export function HomePage({
+  onNavigate,
+  onSelectSolution,
+  onRequestConsultation,
+}: HomePageProps) {
   const [comparisonView, setComparisonView] = useState<'side-by-side' | 'green-focus'>('side-by-side');
+  const [activeSolutionId, setActiveSolutionId] = useState<string>(SOLUTIONS[0].id);
+
+  const activeSolution =
+    SOLUTIONS.find((item) => item.id === activeSolutionId) ?? SOLUTIONS[0];
 
   return (
     <div className="animate-page-enter">
@@ -81,13 +89,13 @@ export function HomePage({ onNavigate, onRequestConsultation }: HomePageProps) {
             <div className="space-y-4">
               <p className="animate-hero-stagger-1 inline-flex items-center gap-2 text-sm font-semibold text-[#057A55]">
                 <Leaf className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Kathmandu, Nepal · Enterprise ICT & Green Computing</span>
+                <span>Kathmandu, Nepal · Vendor-Neutral Enterprise Systems Integrator</span>
               </p>
               <h1 className="animate-hero-stagger-2 font-display text-[clamp(2.15rem,3.6vw,3.5rem)] font-bold leading-[1.09] tracking-tight text-[#0E1714]">
                 Sustainable IT infrastructure engineered for enterprise uptime.
               </h1>
               <p className="animate-hero-stagger-3 max-w-xl text-base leading-relaxed text-[#2F4039] sm:text-[17px]">
-                {COMPANY_INFO.mission} We architect VMware virtualization, NetApp E-Series storage, PanoLogic VDI, local Microsoft Exchange, Cisco security, and 24/7 Quick Response Team maintenance for Nepal’s banks and national enterprises.
+                {COMPANY_INFO.mission} As an independent systems integrator, we architect multi-vendor server virtualization, high-density SAN/NAS storage, zero-client VDI, sovereign corporate messaging, resilient networks, and 24/7 Quick Response Team maintenance for Nepal’s banks and national enterprises.
               </p>
             </div>
 
@@ -106,7 +114,7 @@ export function HomePage({ onNavigate, onRequestConsultation }: HomePageProps) {
                 onClick={() => onNavigate('solutions')}
                 className="inline-flex min-h-[46px] items-center gap-1.5 text-sm font-semibold text-[#0E1714] underline decoration-[#057A55]/50 underline-offset-4 transition-colors hover:text-[#057A55] hover:decoration-[#057A55] whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Explore 7 Enterprise Solutions
+                Explore 10 Enterprise Solutions
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
@@ -114,11 +122,11 @@ export function HomePage({ onNavigate, onRequestConsultation }: HomePageProps) {
             <div className="animate-hero-stagger-3 flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs font-semibold text-[#3C4F47]">
               <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                 <Check className="h-3.5 w-3.5 text-[#057A55]" aria-hidden="true" />
-                Authorized Global Partners
+                Vendor-Neutral Systems Integration
               </span>
               <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                 <Check className="h-3.5 w-3.5 text-[#057A55]" aria-hidden="true" />
-                SWOT, TCO & ROI Advisory
+                SWOT, TCO &amp; ROI Advisory
               </span>
               <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                 <Check className="h-3.5 w-3.5 text-[#057A55]" aria-hidden="true" />
@@ -167,13 +175,13 @@ export function HomePage({ onNavigate, onRequestConsultation }: HomePageProps) {
             <div>
               <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#057A55]">
                 <Award className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Authorized Global Technology Partners</span>
+                <span>Technology Partners</span>
               </p>
               <h2
                 id="partners-ribbon-heading"
                 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#0E1714]"
               >
-                Partnered with the world’s enterprise technology leaders
+                Multi-vendor integration across global enterprise technology platforms
               </h2>
             </div>
             <button
@@ -181,7 +189,7 @@ export function HomePage({ onNavigate, onRequestConsultation }: HomePageProps) {
               onClick={() => onNavigate('about')}
               className="inline-flex items-center gap-1 text-sm font-semibold text-[#057A55] transition-colors hover:text-[#046C4E] whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Explore all 12 partner profiles
+              Explore all 18 technology partners
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
@@ -201,9 +209,9 @@ export function HomePage({ onNavigate, onRequestConsultation }: HomePageProps) {
             {[...PARTNERS, ...PARTNERS].map((partner, index) => (
               <div
                 key={`${partner.id}-${index}`}
-                className="flex min-w-[200px] flex-col justify-between rounded-xl border border-[#E2E8E5] bg-[#F8FAF9] px-5 py-4 transition-all duration-200 hover:border-[#057A55]/40 hover:bg-white hover:shadow-sm"
+                className="flex min-w-[215px] flex-col justify-between rounded-xl border border-[#E2E8E5] bg-[#F8FAF9] px-5 py-4 transition-all duration-200 hover:border-[#057A55]/40 hover:bg-white hover:shadow-sm"
               >
-                <PartnerLogo id={partner.id} className="h-7 w-auto" />
+                <PartnerLogo id={partner.id} className="h-7" />
                 <p className="mt-2.5 text-[11px] font-medium text-[#5E7068]">
                   {partner.category}
                 </p>
@@ -211,27 +219,9 @@ export function HomePage({ onNavigate, onRequestConsultation }: HomePageProps) {
             ))}
           </div>
         </div>
-
-        {/* Extended Hardware & Enterprise Integration Ecosystem */}
-        <div className="mx-auto mt-6 max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EDF2EF] pt-5 text-xs text-[#5E7068]">
-            <span className="font-semibold text-[#2F3E38]">
-              Enterprise Hardware & Platform Integrations:
-            </span>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              {ENTERPRISE_ECOSYSTEM_BRANDS.map((brand) => (
-                <span key={brand.name} className="inline-flex items-center gap-1.5">
-                  <span className="font-display font-semibold text-[#0E1714]">{brand.name}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{brand.domain}</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
       </section>
 
-      {/* Core Infrastructure Solutions — Asymmetric Bento Grid */}
+      {/* Complete Enterprise Solutions Portfolio — Executive Master-Detail Architecture Console */}
       <Reveal>
         <section
           aria-labelledby="capabilities-heading"
@@ -248,7 +238,7 @@ export function HomePage({ onNavigate, onRequestConsultation }: HomePageProps) {
                   id="capabilities-heading"
                   className="font-display text-3xl font-bold tracking-tight text-[#0E1714] sm:text-4xl"
                 >
-                  Virtualization, NetApp storage, VDI, Exchange, and cyber defense
+                  Virtualization, enterprise storage, VDI, messaging, and cyber defense
                 </h2>
               </div>
               <button
@@ -256,77 +246,167 @@ export function HomePage({ onNavigate, onRequestConsultation }: HomePageProps) {
                 onClick={() => onNavigate('solutions')}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#057A55] transition-colors hover:text-[#046C4E] whitespace-nowrap shrink-0 cursor-pointer"
               >
-                View all 7 technical architecture briefs
+                View all 10 individual solution briefs
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mt-10 grid gap-6 lg:grid-cols-3">
-              {SOLUTIONS.map((solution, idx) => {
-                const isWide = idx === 0 || idx === 2 || idx === 5;
-                return (
-                  <article
-                    key={solution.id}
-                    className={`card-interactive group flex flex-col justify-between rounded-2xl border border-[#DCE5E0] bg-white p-6 sm:p-7 hover:border-[#057A55]/45 ${
-                      isWide ? 'lg:col-span-2' : 'lg:col-span-1'
-                    }`}
-                  >
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="flex items-center gap-3">
-                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#057A55] transition-colors duration-200 group-hover:bg-[#057A55] group-hover:text-white">
-                            <SolutionIcon name={solution.icon} className="h-5 w-5" />
-                          </span>
-                          <div className="text-xs text-[#5E7068]">
-                            <span className="font-mono font-semibold tabular-nums text-[#057A55]">
-                              {solution.number}.
+            {/* Unified 12-Column Interactive Solutions Showcase — All 10 Solutions Indexed 01–10 */}
+            <div className="mt-10 overflow-hidden rounded-2xl border border-[#DCE5E0] bg-white shadow-[0_20px_48px_-32px_rgba(14,23,20,0.22)] lg:grid lg:grid-cols-12">
+              {/* Left Navigation Rail: All 10 Solutions Indexed 01–10 */}
+              <div
+                role="tablist"
+                aria-label="Enterprise infrastructure solutions"
+                className="divide-y divide-[#E8EFEC] border-b border-[#DCE5E0] bg-[#F7FAF8] lg:col-span-5 lg:border-b-0 lg:border-r"
+              >
+                {SOLUTIONS.map((solution) => {
+                  const isActive = solution.id === activeSolution.id;
+                  return (
+                    <button
+                      key={solution.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveSolutionId(solution.id)}
+                      className={`group flex w-full items-center justify-between gap-3 px-5 py-3 text-left transition-all cursor-pointer sm:px-6 ${
+                        isActive
+                          ? 'bg-white shadow-[inset_3px_0_0_0_#057A55]'
+                          : 'hover:bg-white/70'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                            isActive
+                              ? 'bg-[#057A55] text-white'
+                              : 'bg-[#E6F4EE] text-[#057A55] group-hover:bg-[#057A55]/15'
+                          }`}
+                        >
+                          <SolutionIcon name={solution.icon} className="h-4 w-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-medium text-[#5E7068]">
+                            <span className="font-mono font-semibold text-[#057A55]">
+                              {solution.number}
                             </span>{' '}
-                            <span className="font-medium text-[#2F3E38]">{solution.category}</span>
-                            <p className="mt-0.5 text-[11px] text-[#5E7068]">
-                              {solution.vendors.join(' · ')}
-                            </p>
-                          </div>
+                            · {solution.category}
+                          </p>
+                          <p
+                            className={`truncate font-display text-sm font-bold ${
+                              isActive ? 'text-[#0E1714]' : 'text-[#23322C] group-hover:text-[#0E1714]'
+                            }`}
+                          >
+                            {solution.title}
+                          </p>
                         </div>
                       </div>
+                      <ArrowRight
+                        className={`h-4 w-4 shrink-0 transition-transform ${
+                          isActive
+                            ? 'translate-x-0.5 text-[#057A55]'
+                            : 'text-[#8FA099] group-hover:text-[#057A55]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
 
-                      <h3 className="font-display text-xl font-bold text-[#0E1714] sm:text-2xl">
-                        {solution.title}
-                      </h3>
-
-                      <p className="text-sm leading-relaxed text-[#4A5B54]">
-                        {solution.summary}
-                      </p>
-
-                      <ul className="space-y-2 border-t border-[#EDF2EF] pt-4 text-sm text-[#2F3E38]">
-                        {solution.outcomes.slice(0, isWide ? 3 : 2).map((item) => (
-                          <li key={item} className="flex items-start gap-2 leading-snug">
-                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#057A55]" aria-hidden="true" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+              {/* Right Executive Architecture Brief Panel */}
+              <div
+                key={activeSolution.id}
+                role="tabpanel"
+                className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7 lg:p-10 animate-panel-fade"
+              >
+                <div className="space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EDF2EF] pb-5">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#057A55]">
+                        <SolutionIcon name={activeSolution.icon} className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <p className="font-mono text-xs font-semibold text-[#057A55]">
+                          SOLUTION {activeSolution.number} · {activeSolution.category.toUpperCase()}
+                        </p>
+                        <p className="mt-0.5 text-xs text-[#5E7068]">
+                          {activeSolution.integrationLayers.join(' · ')}
+                        </p>
+                      </div>
                     </div>
+                  </div>
 
-                    <div className="mt-6 flex items-center justify-between border-t border-[#F1F5F3] pt-4">
-                      <button
-                        type="button"
-                        onClick={() => onRequestConsultation(solution.title)}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#057A55] transition-colors group-hover:text-[#046C4E] cursor-pointer"
+                  <div className="space-y-3">
+                    <h3 className="font-display text-2xl font-bold tracking-tight text-[#0E1714] sm:text-3xl">
+                      {activeSolution.title}
+                    </h3>
+                    <p className="text-sm font-semibold text-[#057A55]">
+                      {activeSolution.tagline}
+                    </p>
+                    <p className="text-sm leading-relaxed text-[#3D4E47] sm:text-[15px]">
+                      {activeSolution.summary}
+                    </p>
+                    <p className="text-sm leading-relaxed text-[#5E7068]">
+                      {activeSolution.architecture}
+                    </p>
+                  </div>
+
+                  {/* 3-Column Technical Specification Strip */}
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    {activeSolution.specs.map((spec) => (
+                      <div
+                        key={spec.label}
+                        className="rounded-xl border border-[#E2E8E5] bg-[#F8FAF9] px-4 py-3.5"
                       >
-                        Request {solution.category} brief
-                        <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onNavigate('solutions')}
-                        className="text-xs font-medium text-[#5E7068] hover:text-[#0E1714] cursor-pointer"
-                      >
-                        Specs →
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
+                        <p className="text-[11px] font-semibold uppercase tracking-wide text-[#5E7068]">
+                          {spec.label}
+                        </p>
+                        <p className="mt-1 font-display text-xs font-bold leading-snug text-[#0E1714] sm:text-[13px]">
+                          {spec.value}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Enterprise Outcomes Checklist */}
+                  <div className="space-y-2.5">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#5E7068]">
+                      Measured Operational Outcomes
+                    </p>
+                    <ul className="space-y-2.5 text-sm text-[#23322C]">
+                      {activeSolution.outcomes.map((outcome) => (
+                        <li key={outcome} className="flex items-start gap-2.5 leading-snug">
+                          <Check
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#057A55]"
+                            aria-hidden="true"
+                          />
+                          <span>{outcome}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Bottom Action Bar */}
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#EDF2EF] pt-6">
+                  <button
+                    type="button"
+                    onClick={() => onSelectSolution(activeSolution.id)}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#057A55] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#046C4E] cursor-pointer"
+                  >
+                    Open Detailed Brief &amp; Flow
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onRequestConsultation(activeSolution.title)}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#057A55] transition-colors hover:text-[#046C4E] cursor-pointer"
+                  >
+                    Request sizing consultation
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -352,7 +432,7 @@ export function HomePage({ onNavigate, onRequestConsultation }: HomePageProps) {
                   Less input, huge output — replacing wasteful legacy server rooms
                 </h2>
                 <p className="text-sm leading-relaxed text-[#4A5B54]">
-                  {COMPANY_INFO.philosophy} See how Green IT’s hypervisor virtualization, PanoLogic zero-clients, and NetApp Dynamic Disk Pools compare against traditional single-application deployments.
+                  {COMPANY_INFO.philosophy} See how Green IT’s vendor-neutral hypervisor consolidation, zero-client endpoints, and dynamic pooled storage compare against traditional single-application deployments.
                 </p>
               </div>
 
@@ -453,7 +533,7 @@ export function HomePage({ onNavigate, onRequestConsultation }: HomePageProps) {
               <div className="max-w-2xl space-y-2.5">
                 <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#057A55]">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Valued Clients & National Enterprise Sectors</span>
+                  <span>Valued Clients &amp; National Enterprise Sectors</span>
                 </p>
                 <h2
                   id="clients-heading"
@@ -639,16 +719,16 @@ export function HomePage({ onNavigate, onRequestConsultation }: HomePageProps) {
                 <div className="space-y-3">
                   <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#057A55]">
                     <Headphones className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Lifecycle Operations & Quick Response Team</span>
+                    <span>Enterprise IT Services &amp; Quick Response Team</span>
                   </p>
                   <h2
                     id="services-preview-heading"
                     className="font-display text-3xl font-bold tracking-tight text-[#0E1714]"
                   >
-                    Six guaranteed IT services backed by our 24/7 QRT desk
+                    Six guaranteed corporate IT services backed by 24/7 QRT
                   </h2>
                   <p className="text-sm leading-relaxed text-[#4A5B54]">
-                    From SWOT/TCO consultation and baseline infrastructure surveys to visible LAN/WAN/VPN monitoring, Annual Maintenance Services (AMS), corporate training, and technical outsourcing.
+                    From SWOT, TCO &amp; ROI advisory and baseline surveys to 24/7 visible network monitoring, Annual Maintenance Services (AMS), corporate training, and resident engineering.
                   </p>
                 </div>
 
@@ -663,7 +743,7 @@ export function HomePage({ onNavigate, onRequestConsultation }: HomePageProps) {
                   onClick={() => onNavigate('services')}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#057A55] transition-colors hover:text-[#046C4E] cursor-pointer"
                 >
-                  Compare AMS & Support Tiers
+                  Explore all Services, FAQs &amp; AMS Tiers
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>

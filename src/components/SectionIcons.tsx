@@ -2,18 +2,21 @@ import {
   Activity,
   Building2,
   Compass,
+  Cpu,
   Database,
   Factory,
   FileBarChart2,
   GraduationCap,
   HardDrive,
   HeartPulse,
+  KeyRound,
   Landmark,
   MailCheck,
   Monitor,
   Radio,
   RefreshCw,
   Server,
+  ShieldAlert,
   ShieldCheck,
   Users,
   Wrench,
@@ -35,12 +38,18 @@ export function SolutionIcon({
   switch (name) {
     case 'server':
       return <Server className={className} aria-hidden="true" />;
+    case 'cpu':
+      return <Cpu className={className} aria-hidden="true" />;
     case 'monitor':
       return <Monitor className={className} aria-hidden="true" />;
     case 'hardDrive':
       return <HardDrive className={className} aria-hidden="true" />;
     case 'mail':
       return <MailCheck className={className} aria-hidden="true" />;
+    case 'mailShield':
+      return <ShieldAlert className={className} aria-hidden="true" />;
+    case 'keyRound':
+      return <KeyRound className={className} aria-hidden="true" />;
     case 'refresh':
       return <RefreshCw className={className} aria-hidden="true" />;
     case 'shield':
