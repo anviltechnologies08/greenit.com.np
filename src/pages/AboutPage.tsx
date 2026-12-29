@@ -1,0 +1,349 @@
+import { useState } from 'react';
+import {
+  ArrowRight,
+  Award,
+  Check,
+  Leaf,
+  MapPin,
+  Phone,
+  ShieldAlert,
+  TrendingUp,
+} from 'lucide-react';
+import {
+  CLIENT_SECTORS,
+  COMPANY_INFO,
+  ENTERPRISE_ECOSYSTEM_BRANDS,
+  IMAGES,
+  PARTNERS,
+} from '../data/greenItContent';
+import { filterByCategory } from '../utils/siteLogic';
+import { Reveal } from '../components/Reveal';
+import { PartnerLogo } from '../components/PartnerLogo';
+import { ClientSectorIcon } from '../components/SectionIcons';
+
+interface AboutPageProps {
+  onRequestConsultation: (topic: string) => void;
+}
+
+const PARTNER_CATEGORIES = [
+  'All',
+  'Virtualization & Cloud',
+  'Storage & Continuity',
+  'Security & Backup',
+  'Networking & Systems',
+] as const;
+
+const PILLARS = [
+  {
+    number: '01',
+    icon: Leaf,
+    title: 'Green Computing — Less Input, Huge Output',
+    description:
+      'We pioneer eco-friendly IT deployment in Nepal by moving organizations off wasteful single-app physical servers (5–10% utilization) onto VMware hypervisors (up to 95% utilization) and <5W PanoLogic zero clients.',
+  },
+  {
+    number: '02',
+    icon: Award,
+    title: 'Authorized Global Standards',
+    description:
+      'Every architecture runs on genuine vendor-certified hardware and software from VMware, NetApp, Microsoft, Cisco, Veeam, Neverfail, RedHat, and Trend Micro—eliminating licensing risk and unsupported workarounds.',
+  },
+  {
+    number: '03',
+    icon: ShieldAlert,
+    title: 'Quick Response Team (QRT)',
+    description:
+      'Enterprise infrastructure is only as reliable as the team behind it. Our dedicated QRT specialists combine continuous visible network monitoring with rapid on-site Kathmandu dispatch.',
+  },
+  {
+    number: '04',
+    icon: TrendingUp,
+    title: 'SWOT, TCO & Measurable ROI',
+    description:
+      'From local Microsoft Exchange hosting that eliminates compounding per-seat SaaS renewals to formal SWOT, TCO, and Cost-Benefit modeling, every engagement is accountable to hard business ROI.',
+  },
+];
+
+export function AboutPage({ onRequestConsultation }: AboutPageProps) {
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const visiblePartners = filterByCategory(PARTNERS, selectedCategory, 'category');
+
+  return (
+    <div className="animate-page-enter">
+      {/* Page Hero — Full-bleed softly faded architectural background */}
+      <section className="relative overflow-hidden bg-[#EEF5F1]">
+        <img
+          src={IMAGES.kathmanduStudio}
+          alt=""
+          aria-hidden="true"
+          referrerPolicy="no-referrer"
+          loading="eager"
+          decoding="async"
+          className="pointer-events-none select-none absolute inset-0 h-full w-full object-cover object-[65%_center] sm:object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F8FAF9]/[0.95] via-[#F8FAF9]/[0.88] to-[#F8FAF9]/[0.72] lg:from-[#F8FAF9]/[0.96] lg:via-[#F8FAF9]/[0.82] lg:to-[#F8FAF9]/[0.38]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F8FAF9]/65 via-transparent to-[#F8FAF9]"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:px-10 lg:pt-20 lg:pb-18 xl:px-12">
+          <div className="max-w-2xl xl:max-w-[44rem] space-y-6">
+            <div className="space-y-4">
+              <p className="animate-hero-stagger-1 inline-flex items-center gap-1.5 text-sm font-semibold text-[#057A55]">
+                <Leaf className="h-4 w-4" aria-hidden="true" />
+                <span>About Green IT Solutions Pvt. Ltd.</span>
+              </p>
+              <h1 className="animate-hero-stagger-2 font-display text-[clamp(2.1rem,3.4vw,3.35rem)] font-bold leading-[1.1] tracking-tight text-[#0E1714]">
+                Pioneering environmentally responsible enterprise IT in Nepal.
+              </h1>
+              <p className="animate-hero-stagger-3 max-w-xl text-base leading-relaxed text-[#2F4039] sm:text-[17px]">
+                Headquartered at {COMPANY_INFO.address}, Green IT Solutions Pvt. Ltd. is managed by experienced ICT specialists dedicated to introducing energy-efficient, high-output technology architectures across Nepal’s banks, enterprises, and national organizations.
+              </p>
+            </div>
+
+            <div className="animate-hero-stagger-3 max-w-xl rounded-2xl border border-[#D4E0DA]/90 bg-white/95 p-6 shadow-[0_14px_34px_-22px_rgba(14,23,20,0.2)] backdrop-blur-sm space-y-2">
+              <p className="text-xs font-semibold text-[#057A55]">
+                Our Mission · “{COMPANY_INFO.slogan}”
+              </p>
+              <p className="font-display text-xl font-bold leading-snug text-[#0E1714]">
+                “{COMPANY_INFO.mission}”
+              </p>
+              <p className="text-xs leading-relaxed text-[#4A5B54]">
+                {COMPANY_INFO.philosophy}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Four Operating Pillars */}
+      <Reveal>
+        <section className="border-t border-[#E2E8E5] bg-white py-20">
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
+            <div className="max-w-2xl space-y-2.5">
+              <p className="text-xs font-semibold text-[#057A55]">
+                How We Operate
+              </p>
+              <h2 className="font-display text-3xl font-bold tracking-tight text-[#0E1714]">
+                Engineering principles that guide every deployment
+              </h2>
+            </div>
+
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              {PILLARS.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.number}
+                    className="card-interactive rounded-2xl border border-[#DCE5E0] bg-[#F8FAF9] p-6 sm:p-7"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#057A55]">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="font-mono text-sm font-semibold text-[#057A55]">
+                        {pillar.number}.
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-display text-xl font-bold text-[#0E1714]">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#4A5B54]">
+                      {pillar.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      {/* Filterable Global Technology Partners Directory with Brand Logos */}
+      <Reveal>
+        <section
+          aria-labelledby="partner-directory-heading"
+          className="border-t border-[#E2E8E5] bg-[#F8FAF9] py-20"
+        >
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <div className="space-y-2">
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#057A55]">
+                  <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Authorized Global Vendor Partnerships</span>
+                </p>
+                <h2
+                  id="partner-directory-heading"
+                  className="font-display text-3xl font-bold tracking-tight text-[#0E1714]"
+                >
+                  12 Official Global Technology Partners
+                </h2>
+              </div>
+
+              <div
+                role="group"
+                aria-label="Filter partners by category"
+                className="flex flex-wrap items-center gap-1 rounded-lg bg-[#E9F0EC] p-1"
+              >
+                {PARTNER_CATEGORIES.map((category) => {
+                  const active = selectedCategory === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      onClick={() => setSelectedCategory(category)}
+                      aria-pressed={active}
+                      className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        active
+                          ? 'bg-white text-[#0E1714] shadow-xs'
+                          : 'text-[#4A5B54] hover:text-[#0E1714]'
+                      }`}
+                    >
+                      {category}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {visiblePartners.map((partner) => (
+                <article
+                  key={partner.id}
+                  className="card-interactive flex flex-col justify-between rounded-2xl border border-[#DCE5E0] bg-white p-6 animate-panel-fade"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 border-b border-[#EDF2EF] pb-4">
+                      <PartnerLogo id={partner.id} className="h-7 w-auto" />
+                    </div>
+                    <p className="mt-4 text-xs font-medium text-[#057A55]">
+                      {partner.category} · {partner.role}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#4A5B54]">
+                      {partner.focus}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {/* Hardware & Platform Ecosystem Strip */}
+            <div className="mt-10 rounded-2xl border border-[#DCE5E0] bg-white p-6">
+              <p className="text-xs font-semibold text-[#5E7068]">
+                Additional Hardware, Server & Database Integrations Supported by Green IT Solutions
+              </p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                {ENTERPRISE_ECOSYSTEM_BRANDS.map((brand) => (
+                  <div
+                    key={brand.name}
+                    className="rounded-xl border border-[#EDF2EF] bg-[#F8FAF9] px-4 py-3"
+                  >
+                    <p className="font-display text-sm font-bold text-[#0E1714]">{brand.name}</p>
+                    <p className="mt-0.5 text-xs text-[#5E7068]">{brand.domain}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      {/* Clients & Sectors Served */}
+      <Reveal>
+        <section className="border-t border-[#E2E8E5] bg-white py-20">
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
+            <div className="max-w-2xl space-y-2.5">
+              <p className="text-xs font-semibold text-[#057A55]">
+                Clients & National Reach
+              </p>
+              <h2 className="font-display text-3xl font-bold tracking-tight text-[#0E1714]">
+                Industries powered by Green IT infrastructure across Nepal
+              </h2>
+            </div>
+
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {CLIENT_SECTORS.map((sector) => (
+                <div
+                  key={sector.id}
+                  className="card-interactive rounded-2xl border border-[#DCE5E0] bg-[#F8FAF9] p-6 space-y-3.5"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#057A55]">
+                      <ClientSectorIcon name={sector.icon} className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-base font-bold text-[#0E1714]">
+                        {sector.name}
+                      </h3>
+                      <p className="text-xs text-[#5E7068]">{sector.organizationsServed}</p>
+                    </div>
+                  </div>
+                  <ul className="space-y-1.5 text-xs text-[#2F3E38]">
+                    {sector.deliverables.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#057A55]" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      {/* Quick Response Team (QRT) Section */}
+      <Reveal>
+        <section className="border-t border-[#E2E8E5] py-20">
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#057A55]">
+                  <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Quick Response Team (QRT)</span>
+                </p>
+                <h2 className="font-display text-3xl font-bold tracking-tight text-[#0E1714]">
+                  Rapid diagnostic troubleshooting when uptime matters most
+                </h2>
+                <p className="text-sm leading-relaxed text-[#4A5B54]">
+                  Banks, corporate houses, and multi-branch institutions across Nepal depend on Green IT Solutions for disciplined day-two operations. Our Quick Response Team unites remote visible network diagnostics with swift physical dispatch from our Naya Naikap, Kathmandu hub.
+                </p>
+              </div>
+              <div className="lg:col-span-5 rounded-2xl border border-[#DCE5E0] bg-white p-6 sm:p-7 space-y-4">
+                <p className="text-xs font-semibold text-[#5E7068]">
+                  Direct QRT Hotline & Support Desk
+                </p>
+                <p className="font-mono text-2xl font-semibold tabular-nums text-[#057A55]">
+                  {COMPANY_INFO.qrtMobile}
+                </p>
+                <div className="space-y-1.5 text-xs text-[#4A5B54]">
+                  <p className="flex items-center gap-2">
+                    <Phone className="h-3.5 w-3.5 text-[#057A55]" aria-hidden="true" />
+                    <span>Office: {COMPANY_INFO.phones.join(' / ')}</span>
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <MapPin className="h-3.5 w-3.5 text-[#057A55]" aria-hidden="true" />
+                    <span>{COMPANY_INFO.address}</span>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onRequestConsultation('Annual Maintenance Services (AMS)')}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#057A55] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#046C4E] cursor-pointer"
+                >
+                  Schedule QRT SLA Briefing
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+    </div>
+  );
+}
