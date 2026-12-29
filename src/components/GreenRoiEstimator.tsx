@@ -23,10 +23,10 @@ export function GreenRoiEstimator({ onRequestConsultation }: GreenRoiEstimatorPr
   return (
     <section
       aria-labelledby="roi-heading"
-      className="border-y border-[#E2E8E5] bg-white py-20"
+      className="border-y border-[#E2E8E5] bg-white py-14 sm:py-16 lg:py-20"
     >
-      <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-8 lg:px-10 xl:px-12">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#057A55]">
@@ -112,7 +112,7 @@ export function GreenRoiEstimator({ onRequestConsultation }: GreenRoiEstimatorPr
               data-testid="roi-results"
               className="grid gap-px overflow-hidden rounded-2xl border border-[#DCE5E0] bg-[#DCE5E0] sm:grid-cols-2"
             >
-              <div className="bg-[#F8FAF9] p-6 transition-colors hover:bg-[#F1F7F4]">
+              <div className="bg-[#F8FAF9] p-5 sm:p-6 transition-colors hover:bg-[#F1F7F4]">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-medium text-[#5E7068]">
                     Target HA Cluster Footprint
@@ -121,7 +121,7 @@ export function GreenRoiEstimator({ onRequestConsultation }: GreenRoiEstimatorPr
                     <Server className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
-                <p className="mt-3 font-mono text-3xl font-semibold tabular-nums text-[#0E1714]">
+                <p className="mt-3 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-[#0E1714]">
                   {roi.consolidatedHosts} hosts
                 </p>
                 <p className="mt-1.5 text-xs text-[#4A5B54]">
@@ -129,7 +129,7 @@ export function GreenRoiEstimator({ onRequestConsultation }: GreenRoiEstimatorPr
                 </p>
               </div>
 
-              <div className="bg-[#F8FAF9] p-6 transition-colors hover:bg-[#F1F7F4]">
+              <div className="bg-[#F8FAF9] p-5 sm:p-6 transition-colors hover:bg-[#F1F7F4]">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-medium text-[#5E7068]">
                     Estimated Power & Cooling Saved
@@ -138,7 +138,7 @@ export function GreenRoiEstimator({ onRequestConsultation }: GreenRoiEstimatorPr
                     <Zap className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
-                <p className="mt-3 font-mono text-3xl font-semibold tabular-nums text-[#057A55]">
+                <p className="mt-3 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-[#057A55]">
                   {formatNumber(roi.annualKwhSaved)} kWh
                 </p>
                 <p className="mt-1.5 text-xs text-[#4A5B54]">
@@ -146,7 +146,7 @@ export function GreenRoiEstimator({ onRequestConsultation }: GreenRoiEstimatorPr
                 </p>
               </div>
 
-              <div className="bg-[#F8FAF9] p-6 transition-colors hover:bg-[#F1F7F4]">
+              <div className="bg-[#F8FAF9] p-5 sm:p-6 transition-colors hover:bg-[#F1F7F4]">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-medium text-[#5E7068]">
                     Annual Carbon Footprint Reduced
@@ -155,7 +155,7 @@ export function GreenRoiEstimator({ onRequestConsultation }: GreenRoiEstimatorPr
                     <Leaf className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
-                <p className="mt-3 font-mono text-3xl font-semibold tabular-nums text-[#0E1714]">
+                <p className="mt-3 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-[#0E1714]">
                   {formatNumber(roi.annualCo2KgReduced)} kg
                 </p>
                 <p className="mt-1.5 text-xs text-[#4A5B54]">
@@ -163,7 +163,7 @@ export function GreenRoiEstimator({ onRequestConsultation }: GreenRoiEstimatorPr
                 </p>
               </div>
 
-              <div className="bg-[#F8FAF9] p-6 transition-colors hover:bg-[#F1F7F4]">
+              <div className="bg-[#F8FAF9] p-5 sm:p-6 transition-colors hover:bg-[#F1F7F4]">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-medium text-[#5E7068]">
                     3-Year Sovereign Mail TCO Savings
@@ -172,7 +172,7 @@ export function GreenRoiEstimator({ onRequestConsultation }: GreenRoiEstimatorPr
                     <TrendingDown className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
-                <p className="mt-3 font-mono text-3xl font-semibold tabular-nums text-[#057A55]">
+                <p className="mt-3 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-[#057A55]">
                   ${formatNumber(roi.messagingThreeYearSavingsUsd)}
                 </p>
                 <p className="mt-1.5 text-xs text-[#4A5B54]">
@@ -188,7 +188,7 @@ export function GreenRoiEstimator({ onRequestConsultation }: GreenRoiEstimatorPr
               <button
                 type="button"
                 onClick={() => onRequestConsultation('Server Virtualization & Consolidation')}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#057A55] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#046C4E] hover:shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#057A55] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#046C4E] hover:shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Request SWOT & TCO Audit
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

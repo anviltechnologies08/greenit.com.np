@@ -92,26 +92,26 @@ export function AboutPage({ onRequestConsultation }: AboutPageProps) {
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F8FAF9]/65 via-transparent to-[#F8FAF9]"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:px-10 lg:pt-20 lg:pb-18 xl:px-12">
-          <div className="max-w-2xl xl:max-w-[44rem] space-y-6">
-            <div className="space-y-4">
+        <div className="relative z-10 mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-12 lg:px-10 lg:pt-20 lg:pb-18 xl:px-12">
+          <div className="max-w-2xl xl:max-w-[44rem] space-y-5 sm:space-y-6">
+            <div className="space-y-3.5 sm:space-y-4">
               <p className="animate-hero-stagger-1 inline-flex items-center gap-1.5 text-sm font-semibold text-[#057A55]">
                 <Leaf className="h-4 w-4" aria-hidden="true" />
                 <span>About Green IT Solutions Pvt. Ltd.</span>
               </p>
-              <h1 className="animate-hero-stagger-2 font-display text-[clamp(2.1rem,3.4vw,3.35rem)] font-bold leading-[1.1] tracking-tight text-[#0E1714]">
+              <h1 className="animate-hero-stagger-2 font-display text-[clamp(1.85rem,3.4vw,3.35rem)] font-bold leading-[1.12] tracking-tight text-[#0E1714]">
                 Pioneering environmentally responsible enterprise IT in Nepal.
               </h1>
-              <p className="animate-hero-stagger-3 max-w-xl text-base leading-relaxed text-[#2F4039] sm:text-[17px]">
+              <p className="animate-hero-stagger-3 max-w-xl text-[15px] sm:text-base leading-relaxed text-[#2F4039] lg:text-[17px]">
                 Headquartered at {COMPANY_INFO.address}, Green IT Solutions Pvt. Ltd. is managed by experienced ICT specialists dedicated to introducing energy-efficient, high-output technology architectures across Nepal’s banks, enterprises, and national organizations.
               </p>
             </div>
 
-            <div className="animate-hero-stagger-3 max-w-xl rounded-2xl border border-[#D4E0DA]/90 bg-white/95 p-6 shadow-[0_14px_34px_-22px_rgba(14,23,20,0.2)] backdrop-blur-sm space-y-2">
+            <div className="animate-hero-stagger-3 max-w-xl rounded-2xl border border-[#D4E0DA]/90 bg-white/95 p-5 sm:p-6 shadow-[0_14px_34px_-22px_rgba(14,23,20,0.2)] backdrop-blur-sm space-y-2">
               <p className="text-xs font-semibold text-[#057A55]">
                 Our Mission · “{COMPANY_INFO.slogan}”
               </p>
-              <p className="font-display text-xl font-bold leading-snug text-[#0E1714]">
+              <p className="font-display text-lg sm:text-xl font-bold leading-snug text-[#0E1714]">
                 “{COMPANY_INFO.mission}”
               </p>
               <p className="text-xs leading-relaxed text-[#4A5B54]">
@@ -126,9 +126,9 @@ export function AboutPage({ onRequestConsultation }: AboutPageProps) {
       <Reveal>
         <section
           aria-labelledby="company-story-heading"
-          className="border-t border-[#E2E8E5] bg-white py-20"
+          className="border-t border-[#E2E8E5] bg-white py-14 sm:py-16 lg:py-20"
         >
-          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-8 lg:px-10 xl:px-12">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
               {/* Left Narrative & Core Institutional Commitments */}
               <div className="lg:col-span-7 space-y-6">
@@ -218,8 +218,8 @@ export function AboutPage({ onRequestConsultation }: AboutPageProps) {
 
       {/* Four Operating Pillars */}
       <Reveal>
-        <section className="border-t border-[#E2E8E5] bg-[#F8FAF9] py-20">
-          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
+        <section className="border-t border-[#E2E8E5] bg-[#F8FAF9] py-14 sm:py-16 lg:py-20">
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-8 lg:px-10 xl:px-12">
             <div className="max-w-2xl space-y-2.5">
               <p className="text-xs font-semibold text-[#057A55]">
                 How We Operate
@@ -263,9 +263,9 @@ export function AboutPage({ onRequestConsultation }: AboutPageProps) {
       <Reveal>
         <section
           aria-labelledby="partner-directory-heading"
-          className="border-t border-[#E2E8E5] bg-[#F8FAF9] py-20"
+          className="border-t border-[#E2E8E5] bg-[#F8FAF9] py-14 sm:py-16 lg:py-20"
         >
-          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-8 lg:px-10 xl:px-12">
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div className="space-y-2">
                 <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#057A55]">
@@ -332,8 +332,8 @@ export function AboutPage({ onRequestConsultation }: AboutPageProps) {
 
       {/* Clients & Sectors Served */}
       <Reveal>
-        <section className="border-t border-[#E2E8E5] bg-white py-20">
-          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
+        <section className="border-t border-[#E2E8E5] bg-white py-14 sm:py-16 lg:py-20">
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-8 lg:px-10 xl:px-12">
             <div className="max-w-2xl space-y-2.5">
               <p className="text-xs font-semibold text-[#057A55]">
                 Clients & National Reach
@@ -377,8 +377,8 @@ export function AboutPage({ onRequestConsultation }: AboutPageProps) {
 
       {/* Quick Response Team (QRT) Section */}
       <Reveal>
-        <section className="border-t border-[#E2E8E5] py-20">
-          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
+        <section className="border-t border-[#E2E8E5] py-14 sm:py-16 lg:py-20">
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-8 lg:px-10 xl:px-12">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7 space-y-4">
                 <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#057A55]">
@@ -412,7 +412,7 @@ export function AboutPage({ onRequestConsultation }: AboutPageProps) {
                 <button
                   type="button"
                   onClick={() => onRequestConsultation('Annual Maintenance Services (AMS)')}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#057A55] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#046C4E] cursor-pointer"
+                  className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#057A55] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#046C4E] cursor-pointer"
                 >
                   Schedule QRT SLA Briefing
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

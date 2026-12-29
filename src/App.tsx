@@ -105,7 +105,7 @@ export default function App() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAF9] text-[#0E1714]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F8FAF9] text-[#0E1714]">
       {gmpQuotaExceeded && (
         <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-[60] shadow-sm">
           <span>
@@ -127,7 +127,7 @@ export default function App() {
 
       <main
         key={`${currentPage}-${activeSolution?.id ?? 'index'}`}
-        className="flex-1 pt-[74px] sm:pt-[84px]"
+        className="flex-1 pt-[66px] sm:pt-[74px] lg:pt-[84px]"
       >
         {currentPage === 'home' && (
           <HomePage

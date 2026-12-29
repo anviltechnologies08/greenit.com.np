@@ -105,24 +105,24 @@ export function ContactPage({ preselectedTopic }: ContactPageProps) {
 
   return (
     <div className="animate-page-enter">
-      <section className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 pb-20 pt-10 sm:px-8 sm:pt-14 lg:px-10 xl:px-12">
-        <div className="max-w-2xl space-y-4">
+      <section className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 pb-14 pt-8 sm:px-8 sm:pb-18 sm:pt-12 lg:px-10 lg:pb-20 lg:pt-14 xl:px-12">
+        <div className="max-w-2xl space-y-3.5 sm:space-y-4">
           <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#057A55]">
             <Phone className="h-4 w-4" aria-hidden="true" />
             <span>Contact Green IT Solutions</span>
           </p>
-          <h1 className="font-display text-[clamp(2.1rem,3.6vw,3.25rem)] font-bold leading-[1.1] tracking-tight text-[#0E1714]">
+          <h1 className="font-display text-[clamp(1.85rem,3.6vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-[#0E1714]">
             Speak directly with our Kathmandu engineering desk.
           </h1>
-          <p className="text-base leading-relaxed text-[#4A5B54]">
+          <p className="text-[15px] sm:text-base leading-relaxed text-[#4A5B54]">
             Request a baseline infrastructure survey, vendor-neutral SWOT/TCO sizing review, storage architecture brief, sovereign messaging comparison, or Annual Maintenance Service (AMS) quote.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="mt-8 sm:mt-12 grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           {/* Left Column: Validated Inquiry Form */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="rounded-2xl border border-[#DCE5E0] bg-white p-6 sm:p-8">
+            <div className="rounded-2xl border border-[#DCE5E0] bg-white p-5 sm:p-8">
               <h2 className="font-display text-xl font-bold text-[#0E1714]">
                 Project & Consultation Brief
               </h2>
@@ -262,7 +262,7 @@ export function ContactPage({ preselectedTopic }: ContactPageProps) {
                 <div className="pt-1">
                   <button
                     type="submit"
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#057A55] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#046C4E] cursor-pointer"
+                    className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#057A55] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#046C4E] cursor-pointer"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                     Submit Consultation Request

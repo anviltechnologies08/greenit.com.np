@@ -124,7 +124,7 @@ function KathmanduOfficeMapCanvas() {
 
   if (status === 'loading') {
     return (
-      <div className="flex h-[380px] sm:h-[430px] w-full flex-col items-center justify-center gap-3 bg-[#F2F7F4] px-6 text-center">
+      <div className="flex h-[300px] sm:h-[380px] lg:h-[430px] w-full flex-col items-center justify-center gap-3 overflow-hidden bg-[#F2F7F4] px-6 text-center">
         <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#057A55] shadow-xs">
           <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
         </span>
@@ -138,7 +138,7 @@ function KathmanduOfficeMapCanvas() {
 
   if (status === 'error' || !location) {
     return (
-      <div className="flex h-[380px] sm:h-[430px] w-full flex-col items-center justify-center gap-4 bg-[#F2F7F4] px-6 text-center">
+      <div className="flex h-[300px] sm:h-[380px] lg:h-[430px] w-full flex-col items-center justify-center gap-4 overflow-hidden bg-[#F2F7F4] px-6 text-center">
         <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F4EE] text-[#057A55]">
           <MapPin className="h-6 w-6" aria-hidden="true" />
         </span>
@@ -164,7 +164,7 @@ function KathmanduOfficeMapCanvas() {
   }
 
   return (
-    <div className="relative h-[380px] sm:h-[430px] w-full">
+    <div className="relative h-[300px] sm:h-[380px] lg:h-[430px] w-full overflow-hidden">
       <GoogleMap
         mapId="DEMO_MAP_ID"
         defaultCenter={{ lat: location.lat, lng: location.lng }}
@@ -243,10 +243,10 @@ export function GreenItOfficeMap() {
   return (
     <section
       aria-labelledby="office-map-heading"
-      className="mt-14 overflow-hidden rounded-2xl border border-[#DCE5E0] bg-white shadow-[0_18px_42px_-28px_rgba(14,23,20,0.22)]"
+      className="mt-10 sm:mt-14 overflow-hidden rounded-2xl border border-[#DCE5E0] bg-white shadow-[0_18px_42px_-28px_rgba(14,23,20,0.22)]"
     >
       {/* Top Location Header Bar */}
-      <div className="flex flex-col gap-4 border-b border-[#E2E8E5] bg-[#F8FAF9] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+      <div className="flex flex-col gap-4 border-b border-[#E2E8E5] bg-[#F8FAF9] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-5">
         <div className="flex items-start gap-3.5">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#057A55]">
             <MapPin className="h-5 w-5" aria-hidden="true" />
@@ -271,7 +271,7 @@ export function GreenItOfficeMap() {
           href={directionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[42px] items-center justify-center gap-2 self-start rounded-lg border border-[#057A55] bg-white px-4 py-2 text-xs font-semibold text-[#057A55] transition-colors hover:bg-[#057A55] hover:text-white whitespace-nowrap shrink-0 sm:self-center"
+          className="inline-flex min-h-[42px] w-full sm:w-auto items-center justify-center gap-2 self-start rounded-lg border border-[#057A55] bg-white px-4 py-2 text-xs font-semibold text-[#057A55] transition-colors hover:bg-[#057A55] hover:text-white whitespace-nowrap shrink-0 sm:self-center"
         >
           <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
           Open in Google Maps
@@ -285,7 +285,7 @@ export function GreenItOfficeMap() {
           <KathmanduOfficeMapCanvas />
         </APIProvider>
       ) : (
-        <div className="flex h-[380px] sm:h-[430px] w-full flex-col items-center justify-center gap-3 bg-[#F2F7F4] px-6 text-center">
+        <div className="flex h-[300px] sm:h-[380px] lg:h-[430px] w-full flex-col items-center justify-center gap-3 overflow-hidden bg-[#F2F7F4] px-6 text-center">
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F4EE] text-[#057A55]">
             <MapPin className="h-6 w-6" aria-hidden="true" />
           </span>
@@ -305,7 +305,7 @@ export function GreenItOfficeMap() {
       )}
 
       {/* Compact Visitor & Dispatch Details Footer */}
-      <div className="grid gap-4 border-t border-[#E2E8E5] bg-white px-6 py-4 text-xs text-[#4A5B54] sm:grid-cols-3 sm:px-7">
+      <div className="grid gap-3.5 sm:gap-4 border-t border-[#E2E8E5] bg-white px-4 py-4 text-xs text-[#4A5B54] sm:grid-cols-3 sm:px-7">
         <div className="flex items-center gap-2.5">
           <Clock className="h-4 w-4 shrink-0 text-[#057A55]" aria-hidden="true" />
           <span>

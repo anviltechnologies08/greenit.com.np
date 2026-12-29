@@ -28,9 +28,9 @@ const SOLUTION_QUICK_LINKS: { slug: string; label: string }[] = [
 export function Footer({ onNavigate, onSelectSolution }: FooterProps) {
   return (
     <footer className="border-t border-[#E2E8E5] bg-white">
-      <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 py-14 sm:px-8 lg:px-10 xl:px-12">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4 space-y-4">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-12 sm:px-8 sm:py-14 lg:px-10 xl:px-12">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
             <a
               href="#/"
               onClick={(e) => {
@@ -61,7 +61,7 @@ export function Footer({ onNavigate, onSelectSolution }: FooterProps) {
             </div>
           </div>
 
-          <div className="md:col-span-2 space-y-3">
+          <div className="lg:col-span-2 space-y-3">
             <h2 className="font-display text-sm font-bold text-[#0E1714]">
               Company
             </h2>
@@ -83,7 +83,7 @@ export function Footer({ onNavigate, onSelectSolution }: FooterProps) {
             </ul>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
+          <div className="lg:col-span-3 space-y-3">
             <h2 className="font-display text-sm font-bold text-[#0E1714]">
               Enterprise Solutions
             </h2>
@@ -105,7 +105,7 @@ export function Footer({ onNavigate, onSelectSolution }: FooterProps) {
             </ul>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
+          <div className="sm:col-span-2 lg:col-span-3 space-y-3">
             <h2 className="font-display text-sm font-bold text-[#0E1714]">
               Direct Channels
             </h2>
@@ -161,7 +161,7 @@ export function Footer({ onNavigate, onSelectSolution }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[#E2E8E5] pt-6 text-xs text-[#5E7068] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 sm:mt-12 flex flex-col gap-3 border-t border-[#E2E8E5] pt-6 text-xs text-[#5E7068] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {COMPANY_INFO.name} All rights reserved.</p>
           <p>Kathmandu, Nepal · {COMPANY_INFO.slogan}</p>
         </div>

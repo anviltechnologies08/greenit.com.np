@@ -54,22 +54,22 @@ export function SolutionsPage({
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F8FAF9]/65 via-transparent to-[#F8FAF9]"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:px-10 lg:pt-20 lg:pb-18 xl:px-12">
-          <div className="max-w-2xl xl:max-w-[44rem] space-y-6">
-            <div className="space-y-4">
-              <p className="animate-hero-stagger-1 inline-flex items-center gap-1.5 text-sm font-semibold text-[#057A55]">
-                <Layers className="h-4 w-4" aria-hidden="true" />
+        <div className="relative z-10 mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-12 lg:px-10 lg:pt-20 lg:pb-18 xl:px-12">
+          <div className="max-w-2xl xl:max-w-[44rem] space-y-5 sm:space-y-6">
+            <div className="space-y-3 sm:space-y-4">
+              <p className="animate-hero-stagger-1 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#057A55]">
+                <Layers className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Enterprise Solutions · Show Simple, Go for Green</span>
               </p>
-              <h1 className="animate-hero-stagger-2 font-display text-[clamp(2.1rem,3.4vw,3.35rem)] font-bold leading-[1.1] tracking-tight text-[#0E1714]">
+              <h1 className="animate-hero-stagger-2 font-display text-[clamp(1.85rem,4.2vw,3.35rem)] font-bold leading-[1.1] tracking-tight text-[#0E1714]">
                 Complete enterprise IT solutions designed, planned, and integrated end-to-end.
               </h1>
-              <p className="animate-hero-stagger-3 max-w-xl text-base leading-relaxed text-[#2F4039] sm:text-[17px]">
+              <p className="animate-hero-stagger-3 max-w-xl text-sm leading-relaxed text-[#2F4039] sm:text-base lg:text-[17px]">
                 We deliver practical, vendor-neutral infrastructure solutions engineered to rejuvenate and scale your enterprise IT—spanning virtualization, database management, storage, business continuity, security, Active Directory, corporate email, email security, VDI, and servers.
               </p>
             </div>
 
-            <div className="animate-hero-stagger-3 flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs font-semibold text-[#3C4F47]">
+            <div className="animate-hero-stagger-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-1 text-xs font-semibold text-[#3C4F47]">
               <span>10 Specialized Solutions</span>
               <span aria-hidden="true">·</span>
               <span>Interactive Architecture Flows</span>
@@ -81,7 +81,7 @@ export function SolutionsPage({
       </section>
 
       {/* Filter Bar & 10-Solution Catalog matching greenit.com.np/?q=solutions */}
-      <section className="border-t border-[#E2E8E5] py-16">
+      <section className="border-t border-[#E2E8E5] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
           <div className="space-y-5">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -135,24 +135,22 @@ export function SolutionsPage({
                 key={solution.id}
                 className="card-interactive group relative overflow-hidden flex flex-col justify-between rounded-2xl border border-[#DCE5E0] bg-white p-6 sm:p-7 hover:border-[#057A55]/50 animate-panel-fade"
               >
-                {/* Unique softly faded topic background */}
-                <img
-                  src={solution.heroImage}
-                  alt=""
-                  aria-hidden="true"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                  className="pointer-events-none select-none absolute inset-x-0 top-0 h-44 w-full object-cover object-right opacity-40 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
+                {/* Unique softly faded topic background — clipped cleanly so hover scaling never leaves a seam */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-r from-white/[0.97] via-white/[0.84] to-white/[0.35]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-white/25 via-white/55 to-white"
-                />
+                  className="pointer-events-none select-none absolute inset-x-0 top-0 h-48 overflow-hidden"
+                >
+                  <img
+                    src={solution.heroImage}
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-right opacity-40 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-white/[0.97] via-white/[0.84] to-white/[0.34]" />
+                  <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0.70)_62%,#FFFFFF_90%,#FFFFFF_100%)]" />
+                </div>
 
                 <div className="relative z-10 space-y-4">
                   <div className="flex items-start justify-between gap-4">

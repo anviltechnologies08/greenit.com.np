@@ -95,22 +95,22 @@ export function CareersPage() {
   return (
     <div className="animate-page-enter">
       {/* Page Hero */}
-      <section className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 pb-14 pt-10 sm:px-8 sm:pt-14 lg:px-10 xl:px-12">
-        <div className="max-w-3xl space-y-4">
+      <section className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 pb-12 pt-8 sm:px-8 sm:pb-14 sm:pt-12 lg:px-10 lg:pt-14 xl:px-12">
+        <div className="max-w-3xl space-y-3.5 sm:space-y-4">
           <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#057A55]">
             <Briefcase className="h-4 w-4" aria-hidden="true" />
             <span>Careers at Green IT Solutions · Kathmandu</span>
           </p>
-          <h1 className="font-display text-[clamp(2.1rem,3.6vw,3.25rem)] font-bold leading-[1.1] tracking-tight text-[#0E1714]">
+          <h1 className="font-display text-[clamp(1.85rem,3.6vw,3.25rem)] font-bold leading-[1.12] tracking-tight text-[#0E1714]">
             Build Nepal’s most dependable enterprise infrastructure.
           </h1>
-          <p className="text-base leading-relaxed text-[#4A5B54]">
+          <p className="text-[15px] sm:text-base leading-relaxed text-[#4A5B54]">
             We recruit dynamic full-time and part-time engineers, technicians, technical sales leaders, and analysts who value precision troubleshooting, vendor-certified skills, and long-term client trust.
           </p>
         </div>
 
         {/* Culture Highlights */}
-        <div className="mt-10 grid gap-5 sm:grid-cols-3">
+        <div className="mt-8 sm:mt-10 grid gap-4 sm:gap-5 sm:grid-cols-3">
           <div className="card-interactive rounded-2xl border border-[#DCE5E0] bg-white p-6">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#057A55]">
               <Award className="h-5 w-5" aria-hidden="true" />
@@ -148,8 +148,8 @@ export function CareersPage() {
       </section>
 
       {/* Open Roles Directory */}
-      <section className="border-t border-[#E2E8E5] py-16">
-        <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
+      <section className="border-t border-[#E2E8E5] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-8 lg:px-10 xl:px-12">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="space-y-1">
               <h2 className="font-display text-2xl font-bold text-[#0E1714]">
@@ -269,7 +269,7 @@ export function CareersPage() {
                           type="button"
                           onClick={() => openApplication(role)}
                           aria-label={`Apply for ${role.title}`}
-                          className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#057A55] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#046C4E] whitespace-nowrap cursor-pointer"
+                          className="inline-flex min-h-[42px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#057A55] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#046C4E] whitespace-nowrap cursor-pointer"
                         >
                           Apply for Role
                           <ArrowRight className="h-4 w-4" aria-hidden="true" />

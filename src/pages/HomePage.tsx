@@ -84,26 +84,26 @@ export function HomePage({
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F8FAF9]/65 via-transparent to-[#F8FAF9]"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 pb-14 pt-12 sm:px-8 sm:pt-16 lg:px-10 lg:pt-20 lg:pb-16 xl:px-12">
-          <div className="max-w-2xl xl:max-w-[44rem] space-y-6">
-            <div className="space-y-4">
-              <p className="animate-hero-stagger-1 inline-flex items-center gap-2 text-sm font-semibold text-[#057A55]">
-                <Leaf className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <div className="relative z-10 mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 pb-10 pt-7 sm:px-8 sm:pb-12 sm:pt-10 lg:px-10 lg:pt-14 lg:pb-14 xl:px-12 xl:pt-20 xl:pb-16">
+          <div className="max-w-2xl xl:max-w-[44rem] space-y-5 sm:space-y-6">
+            <div className="space-y-3 sm:space-y-4">
+              <p className="animate-hero-stagger-1 inline-flex items-start sm:items-center gap-2 text-xs sm:text-sm font-semibold text-[#057A55]">
+                <Leaf className="mt-0.5 sm:mt-0 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Kathmandu, Nepal · Vendor-Neutral Enterprise Systems Integrator</span>
               </p>
-              <h1 className="animate-hero-stagger-2 font-display text-[clamp(2.15rem,3.6vw,3.5rem)] font-bold leading-[1.09] tracking-tight text-[#0E1714]">
+              <h1 className="animate-hero-stagger-2 font-display text-[clamp(1.85rem,4.5vw,3.5rem)] font-bold leading-[1.1] tracking-tight text-[#0E1714]">
                 Sustainable IT infrastructure engineered for enterprise uptime.
               </h1>
-              <p className="animate-hero-stagger-3 max-w-xl text-base leading-relaxed text-[#2F4039] sm:text-[17px]">
+              <p className="animate-hero-stagger-3 max-w-xl text-sm leading-relaxed text-[#2F4039] sm:text-base lg:text-[17px]">
                 {COMPANY_INFO.mission} As an independent systems integrator, we architect multi-vendor server virtualization, high-density SAN/NAS storage, zero-client VDI, sovereign corporate messaging, resilient networks, and 24/7 Quick Response Team maintenance for Nepal’s banks and national enterprises.
               </p>
             </div>
 
-            <div className="animate-hero-stagger-3 flex flex-wrap items-center gap-5 pt-1">
+            <div className="animate-hero-stagger-3 flex flex-col items-stretch gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
               <button
                 type="button"
                 onClick={() => onRequestConsultation('IT Consultation (SWOT, TCO & ROI)')}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#057A55] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgba(5,122,85,0.65)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#046C4E] whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#057A55] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgba(5,122,85,0.65)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#046C4E] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Schedule IT Consultation
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -112,31 +112,31 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onNavigate('solutions')}
-                className="inline-flex min-h-[46px] items-center gap-1.5 text-sm font-semibold text-[#0E1714] underline decoration-[#057A55]/50 underline-offset-4 transition-colors hover:text-[#057A55] hover:decoration-[#057A55] whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex min-h-[44px] items-center justify-center sm:justify-start gap-1.5 text-sm font-semibold text-[#0E1714] underline decoration-[#057A55]/50 underline-offset-4 transition-colors hover:text-[#057A55] hover:decoration-[#057A55] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Explore 10 Enterprise Solutions
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="animate-hero-stagger-3 flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs font-semibold text-[#3C4F47]">
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                <Check className="h-3.5 w-3.5 text-[#057A55]" aria-hidden="true" />
+            <div className="animate-hero-stagger-3 flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-semibold text-[#3C4F47]">
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 shrink-0 text-[#057A55]" aria-hidden="true" />
                 Vendor-Neutral Systems Integration
               </span>
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                <Check className="h-3.5 w-3.5 text-[#057A55]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 shrink-0 text-[#057A55]" aria-hidden="true" />
                 SWOT, TCO &amp; ROI Advisory
               </span>
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                <Check className="h-3.5 w-3.5 text-[#057A55]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 shrink-0 text-[#057A55]" aria-hidden="true" />
                 24/7 QRT Kathmandu Dispatch
               </span>
             </div>
           </div>
 
-          {/* Full-width 4-column quantified metrics strip anchored cleanly over faded hero base */}
-          <div className="mt-12 lg:mt-16 grid gap-px overflow-hidden rounded-2xl border border-[#D4E0DA]/90 bg-[#D4E0DA]/80 shadow-[0_18px_42px_-26px_rgba(14,23,20,0.22)] backdrop-blur-sm sm:grid-cols-2 lg:grid-cols-4">
+          {/* Desktop-only 4-column quantified metrics strip (hidden on all phone & tablet portrait/landscape views) */}
+          <div className="hidden xl:grid mt-14 gap-px overflow-hidden rounded-2xl border border-[#D4E0DA]/90 bg-[#D4E0DA]/80 shadow-[0_18px_42px_-26px_rgba(14,23,20,0.22)] backdrop-blur-sm xl:grid-cols-4">
             {HERO_METRICS.map((metric, idx) => {
               const Icon = HERO_METRIC_ICONS[idx % HERO_METRIC_ICONS.length];
               return (
@@ -196,23 +196,23 @@ export function HomePage({
         </div>
 
         {/* Continuous Smooth Partner Logo Marquee */}
-        <div className="marquee-wrapper relative mt-8 overflow-hidden">
+        <div className="marquee-wrapper relative mt-6 sm:mt-8 overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent sm:w-28"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-white to-transparent sm:w-28"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent sm:w-28"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-white to-transparent sm:w-28"
           />
-          <div className="marquee-track flex items-center gap-4 py-2">
+          <div className="marquee-track flex items-center gap-3 sm:gap-4 py-2">
             {[...PARTNERS, ...PARTNERS].map((partner, index) => (
               <div
                 key={`${partner.id}-${index}`}
-                className="flex min-w-[215px] flex-col justify-between rounded-xl border border-[#E2E8E5] bg-[#F8FAF9] px-5 py-4 transition-all duration-200 hover:border-[#057A55]/40 hover:bg-white hover:shadow-sm"
+                className="flex min-w-[178px] sm:min-w-[215px] flex-col justify-between rounded-xl border border-[#E2E8E5] bg-[#F8FAF9] px-4 py-3.5 sm:px-5 sm:py-4 transition-all duration-200 hover:border-[#057A55]/40 hover:bg-white hover:shadow-sm"
               >
-                <PartnerLogo id={partner.id} className="h-7" />
-                <p className="mt-2.5 text-[11px] font-medium text-[#5E7068]">
+                <PartnerLogo id={partner.id} className="h-6 sm:h-7" />
+                <p className="mt-2 sm:mt-2.5 text-[11px] font-medium text-[#5E7068]">
                   {partner.category}
                 </p>
               </div>
@@ -225,9 +225,9 @@ export function HomePage({
       <Reveal>
         <section
           aria-labelledby="capabilities-heading"
-          className="py-20"
+          className="py-14 sm:py-16 lg:py-20"
         >
-          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-8 lg:px-10 xl:px-12">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl space-y-2.5">
                 <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#057A55]">
@@ -251,13 +251,13 @@ export function HomePage({
               </button>
             </div>
 
-            {/* Unified 12-Column Interactive Solutions Showcase — All 10 Solutions Indexed 01–10 */}
-            <div className="mt-10 overflow-hidden rounded-2xl border border-[#DCE5E0] bg-white shadow-[0_20px_48px_-32px_rgba(14,23,20,0.22)] lg:grid lg:grid-cols-12">
-              {/* Left Navigation Rail: All 10 Solutions Indexed 01–10 */}
+            {/* Unified 12-Column Interactive Solutions Showcase — Horizontal Tab Strip on Phone/Tablet, Left Rail on Desktop */}
+            <div className="mt-8 sm:mt-10 overflow-hidden rounded-2xl border border-[#DCE5E0] bg-white shadow-[0_20px_48px_-32px_rgba(14,23,20,0.22)] lg:grid lg:grid-cols-12">
+              {/* Navigation Rail: Compact horizontal scrollable chips on phone/tablet; indexed vertical rail on desktop */}
               <div
                 role="tablist"
                 aria-label="Enterprise infrastructure solutions"
-                className="divide-y divide-[#E8EFEC] border-b border-[#DCE5E0] bg-[#F7FAF8] lg:col-span-5 lg:border-b-0 lg:border-r"
+                className="flex gap-2 overflow-x-auto border-b border-[#DCE5E0] bg-[#F7FAF8] p-3 sm:p-4 lg:col-span-5 lg:block lg:overflow-visible lg:divide-y lg:divide-[#E8EFEC] lg:border-b-0 lg:border-r lg:p-0"
               >
                 {SOLUTIONS.map((solution) => {
                   const isActive = solution.id === activeSolution.id;
@@ -268,15 +268,15 @@ export function HomePage({
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveSolutionId(solution.id)}
-                      className={`group flex w-full items-center justify-between gap-3 px-5 py-3 text-left transition-all cursor-pointer sm:px-6 ${
+                      className={`group flex shrink-0 items-center justify-between gap-2.5 rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer lg:w-full lg:rounded-none lg:border-0 lg:px-6 lg:py-3 ${
                         isActive
-                          ? 'bg-white shadow-[inset_3px_0_0_0_#057A55]'
-                          : 'hover:bg-white/70'
+                          ? 'border-[#057A55] bg-white shadow-xs lg:shadow-[inset_3px_0_0_0_#057A55]'
+                          : 'border-[#DCE5E0] bg-white/80 hover:border-[#057A55]/40 hover:bg-white lg:bg-transparent lg:hover:bg-white/70'
                       }`}
                     >
-                      <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex items-center gap-2.5 lg:gap-3 min-w-0">
                         <span
-                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                          className={`flex h-8 w-8 lg:h-9 lg:w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
                             isActive
                               ? 'bg-[#057A55] text-white'
                               : 'bg-[#E6F4EE] text-[#057A55] group-hover:bg-[#057A55]/15'
@@ -285,14 +285,14 @@ export function HomePage({
                           <SolutionIcon name={solution.icon} className="h-4 w-4" />
                         </span>
                         <div className="min-w-0">
-                          <p className="text-[11px] font-medium text-[#5E7068]">
+                          <p className="text-[10px] lg:text-[11px] font-medium text-[#5E7068] whitespace-nowrap">
                             <span className="font-mono font-semibold text-[#057A55]">
                               {solution.number}
                             </span>{' '}
-                            · {solution.category}
+                            <span className="hidden lg:inline">· {solution.category}</span>
                           </p>
                           <p
-                            className={`truncate font-display text-sm font-bold ${
+                            className={`whitespace-nowrap lg:truncate font-display text-xs sm:text-sm font-bold ${
                               isActive ? 'text-[#0E1714]' : 'text-[#23322C] group-hover:text-[#0E1714]'
                             }`}
                           >
@@ -301,7 +301,7 @@ export function HomePage({
                         </div>
                       </div>
                       <ArrowRight
-                        className={`h-4 w-4 shrink-0 transition-transform ${
+                        className={`hidden lg:block h-4 w-4 shrink-0 transition-transform ${
                           isActive
                             ? 'translate-x-0.5 text-[#057A55]'
                             : 'text-[#8FA099] group-hover:text-[#057A55]'
@@ -388,11 +388,11 @@ export function HomePage({
                 </div>
 
                 {/* Bottom Action Bar */}
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#EDF2EF] pt-6">
+                <div className="mt-7 flex flex-col gap-3 border-t border-[#EDF2EF] pt-5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:pt-6">
                   <button
                     type="button"
                     onClick={() => onSelectSolution(activeSolution.id)}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#057A55] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#046C4E] cursor-pointer"
+                    className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#057A55] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#046C4E] cursor-pointer"
                   >
                     Open Detailed Brief &amp; Flow
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -400,7 +400,7 @@ export function HomePage({
                   <button
                     type="button"
                     onClick={() => onRequestConsultation(activeSolution.title)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#057A55] transition-colors hover:text-[#046C4E] cursor-pointer"
+                    className="inline-flex items-center justify-center sm:justify-start gap-1.5 text-sm font-semibold text-[#057A55] transition-colors hover:text-[#046C4E] cursor-pointer"
                   >
                     Request sizing consultation
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -416,9 +416,9 @@ export function HomePage({
       <Reveal>
         <section
           aria-labelledby="green-philosophy-heading"
-          className="border-y border-[#E2E8E5] bg-white py-20"
+          className="border-y border-[#E2E8E5] bg-white py-14 sm:py-16 lg:py-20"
         >
-          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-12">
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-8 lg:px-10 xl:px-12">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl space-y-2.5">
                 <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#057A55]">
@@ -787,8 +787,8 @@ export function HomePage({
 
       {/* Final Conversion CTA */}
       <Reveal>
-        <section className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-5 py-20 sm:px-8 lg:px-10 xl:px-12">
-          <div className="flex flex-col gap-8 rounded-2xl border border-[#057A55]/20 bg-gradient-to-br from-[#EDF7F3] via-white to-[#F4FBF7] p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+        <section className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20 xl:px-12">
+          <div className="flex flex-col gap-6 sm:gap-8 rounded-2xl border border-[#057A55]/20 bg-gradient-to-br from-[#EDF7F3] via-white to-[#F4FBF7] p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:p-12">
             <div className="max-w-2xl space-y-3">
               <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#057A55]">
                 <Phone className="h-3.5 w-3.5" aria-hidden="true" />
@@ -813,7 +813,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onRequestConsultation('Infrastructure Modernization & AMS')}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#057A55] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_-10px_rgba(5,122,85,0.65)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#046C4E] whitespace-nowrap cursor-pointer"
+                className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#057A55] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_-10px_rgba(5,122,85,0.65)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#046C4E] whitespace-nowrap cursor-pointer"
               >
                 Request Proposal
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
