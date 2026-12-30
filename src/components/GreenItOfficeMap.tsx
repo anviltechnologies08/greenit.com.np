@@ -27,15 +27,15 @@ interface ResolvedOfficeLocation {
   googleMapsURI: string;
 }
 
-const GREEN_IT_PLACE_ID = 'ChIJ0-cWfGUY6zkR1J87A8FbMLA';
+const ADARSHA_NAGAR_PLACE_ID = 'ChIJ7S2beJwi6zkRVXOU83R4LgM';
 
 const OFFICE_SEARCH_QUERIES = [
-  'Green IT Solutions Pvt. Ltd., Naya Naikap, Kathmandu',
-  'Adarsha Nagar, Naya Naikap, Kathmandu, Nepal',
+  'Adarsha Nagar, Chandragiri, Bagmati Province 44600',
+  'Adarsha Nagar, Naikap, Kathmandu, Nepal',
 ] as const;
 
 const EMBED_MAP_QUERY = encodeURIComponent(
-  'Green IT Solutions Pvt. Ltd., Naya Naikap, Kathmandu'
+  'Adarsha Nagar, Chandragiri, Bagmati Province 44600, Nepal'
 );
 const EMBED_MAP_SRC = `https://maps.google.com/maps?q=${EMBED_MAP_QUERY}&t=m&z=17&ie=UTF8&iwloc=B&output=embed`;
 
@@ -254,8 +254,8 @@ export function GreenItOfficeMap() {
   }, []);
 
   const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    COMPANY_INFO.name
-  )}&query_place_id=${GREEN_IT_PLACE_ID}`;
+    COMPANY_INFO.address
+  )}&query_place_id=${ADARSHA_NAGAR_PLACE_ID}`;
 
   const showSdkMap = Boolean(apiKey) && !useEmbedFallback;
 
