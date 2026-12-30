@@ -32,6 +32,11 @@ const OFFICE_SEARCH_QUERIES = [
   'Naya Naikap, Kathmandu, Nepal',
 ] as const;
 
+const EMBED_MAP_QUERY = encodeURIComponent(
+  'Adarsha Nagar, Naya Naikap, Kathmandu, Nepal'
+);
+const EMBED_MAP_SRC = `https://maps.google.com/maps?q=${EMBED_MAP_QUERY}&t=m&z=16&ie=UTF8&iwloc=B&output=embed`;
+
 function isQuotaError(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '');
   return (
@@ -42,15 +47,44 @@ function isQuotaError(error: unknown): boolean {
   );
 }
 
+function InteractiveEmbedMapFrame() {
+  return (
+    <div className="relative h-[340px] sm:h-[400px] lg:h-[440px] w-full overflow-hidden bg-[#EEF5F1]">
+      <iframe
+        title={`${COMPANY_INFO.name} — ${COMPANY_INFO.address}`}
+        src={EMBED_MAP_SRC}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        allowFullScreen
+        className="h-full w-full border-0"
+      />
+    </div>
+  );
+}
+
 function KathmanduOfficeMapCanvas() {
   const placesLib = useMapsLibrary('places');
   const [markerRef, marker] = useAdvancedMarkerRef();
   const [location, setLocation] = useState<ResolvedOfficeLocation | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [infoOpen, setInfoOpen] = useState(true);
+  const [infoOpen, setInfoOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 640 : true
+  );
 
   const inFlightRef = useRef(false);
   const resolvedOnceRef = useRef(false);
+
+  useEffect(() => {
+    // If Maps JS Places library does not initialize within 6s (e.g. blocked/invalid key), show live embedded map
+    if (status !== 'loading') return;
+    const timeoutId = window.setTimeout(() => {
+      if (!resolvedOnceRef.current) {
+        resolvedOnceRef.current = true;
+        setStatus('error');
+      }
+    }, 6000);
+    return () => window.clearTimeout(timeoutId);
+  }, [status]);
 
   useEffect(() => {
     if (!placesLib || inFlightRef.current || resolvedOnceRef.current) {
@@ -118,13 +152,9 @@ function KathmanduOfficeMapCanvas() {
     };
   }, [placesLib]);
 
-  const fallbackMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `Green IT Solutions Pvt. Ltd., ${COMPANY_INFO.address}`
-  )}`;
-
   if (status === 'loading') {
     return (
-      <div className="flex h-[300px] sm:h-[380px] lg:h-[430px] w-full flex-col items-center justify-center gap-3 overflow-hidden bg-[#F2F7F4] px-6 text-center">
+      <div className="flex h-[340px] sm:h-[400px] lg:h-[440px] w-full flex-col items-center justify-center gap-3 overflow-hidden bg-[#F2F7F4] px-6 text-center">
         <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#057A55] shadow-xs">
           <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
         </span>
@@ -137,34 +167,11 @@ function KathmanduOfficeMapCanvas() {
   }
 
   if (status === 'error' || !location) {
-    return (
-      <div className="flex h-[300px] sm:h-[380px] lg:h-[430px] w-full flex-col items-center justify-center gap-4 overflow-hidden bg-[#F2F7F4] px-6 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F4EE] text-[#057A55]">
-          <MapPin className="h-6 w-6" aria-hidden="true" />
-        </span>
-        <div className="max-w-md space-y-1.5">
-          <p className="font-display text-base font-bold text-[#0E1714]">
-            {COMPANY_INFO.name}
-          </p>
-          <p className="text-sm text-[#4A5B54]">{COMPANY_INFO.address}</p>
-          <p className="text-xs text-[#5E7068]">{COMPANY_INFO.officeHours}</p>
-        </div>
-        <a
-          href={fallbackMapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#057A55] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#046C4E]"
-        >
-          <Navigation className="h-4 w-4" aria-hidden="true" />
-          Open Directions in Google Maps
-          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-        </a>
-      </div>
-    );
+    return <InteractiveEmbedMapFrame />;
   }
 
   return (
-    <div className="relative h-[300px] sm:h-[380px] lg:h-[430px] w-full overflow-hidden">
+    <div className="relative h-[340px] sm:h-[400px] lg:h-[440px] w-full overflow-hidden">
       <GoogleMap
         mapId="DEMO_MAP_ID"
         defaultCenter={{ lat: location.lat, lng: location.lng }}
@@ -193,7 +200,7 @@ function KathmanduOfficeMapCanvas() {
         {infoOpen && marker && (
           <InfoWindow
             anchor={marker}
-            maxWidth={290}
+            maxWidth={270}
             onCloseClick={() => setInfoOpen(false)}
           >
             <div className="space-y-2 p-1 text-[#0E1714]">
@@ -220,7 +227,7 @@ function KathmanduOfficeMapCanvas() {
                 href={location.googleMapsURI}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded pt-0.5 text-xs font-semibold text-[#057A55] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#057A55]/40"
+                className="inline-flex items-center gap-1.5 rounded pt-0.5 text-xs font-semibold text-[#057A55] outline-none hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#057A55]/40"
               >
                 <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
                 Get Directions in Google Maps
@@ -235,10 +242,20 @@ function KathmanduOfficeMapCanvas() {
 }
 
 export function GreenItOfficeMap() {
-  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
+  const apiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim();
+  const [useEmbedFallback, setUseEmbedFallback] = useState(false);
+
+  useEffect(() => {
+    const handleQuotaOrAuthFailure = () => setUseEmbedFallback(true);
+    window.addEventListener('gmp-quota-exceeded', handleQuotaOrAuthFailure);
+    return () => window.removeEventListener('gmp-quota-exceeded', handleQuotaOrAuthFailure);
+  }, []);
+
   const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `Green IT Solutions Pvt. Ltd., ${COMPANY_INFO.address}`
   )}`;
+
+  const showSdkMap = Boolean(apiKey) && !useEmbedFallback;
 
   return (
     <section
@@ -280,28 +297,17 @@ export function GreenItOfficeMap() {
       </div>
 
       {/* Interactive Google Map Canvas */}
-      {apiKey ? (
-        <APIProvider apiKey={apiKey} language="en" region="NP">
+      {showSdkMap ? (
+        <APIProvider
+          apiKey={apiKey!}
+          language="en"
+          region="NP"
+          onError={() => setUseEmbedFallback(true)}
+        >
           <KathmanduOfficeMapCanvas />
         </APIProvider>
       ) : (
-        <div className="flex h-[300px] sm:h-[380px] lg:h-[430px] w-full flex-col items-center justify-center gap-3 overflow-hidden bg-[#F2F7F4] px-6 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F4EE] text-[#057A55]">
-            <MapPin className="h-6 w-6" aria-hidden="true" />
-          </span>
-          <p className="font-display text-base font-bold text-[#0E1714]">
-            {COMPANY_INFO.address}
-          </p>
-          <a
-            href={directionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#057A55] hover:underline"
-          >
-            View on Google Maps
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
+        <InteractiveEmbedMapFrame />
       )}
 
       {/* Compact Visitor & Dispatch Details Footer */}
