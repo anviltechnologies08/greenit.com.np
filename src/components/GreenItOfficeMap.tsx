@@ -27,15 +27,17 @@ interface ResolvedOfficeLocation {
   googleMapsURI: string;
 }
 
+const GREEN_IT_PLACE_ID = 'ChIJ0-cWfGUY6zkR1J87A8FbMLA';
+
 const OFFICE_SEARCH_QUERIES = [
+  'Green IT Solutions Pvt. Ltd., Naya Naikap, Kathmandu',
   'Adarsha Nagar, Naya Naikap, Kathmandu, Nepal',
-  'Naya Naikap, Kathmandu, Nepal',
 ] as const;
 
 const EMBED_MAP_QUERY = encodeURIComponent(
-  'Adarsha Nagar, Naya Naikap, Kathmandu, Nepal'
+  'Green IT Solutions Pvt. Ltd., Naya Naikap, Kathmandu'
 );
-const EMBED_MAP_SRC = `https://maps.google.com/maps?q=${EMBED_MAP_QUERY}&t=m&z=16&ie=UTF8&iwloc=B&output=embed`;
+const EMBED_MAP_SRC = `https://maps.google.com/maps?q=${EMBED_MAP_QUERY}&t=m&z=17&ie=UTF8&iwloc=B&output=embed`;
 
 function isQuotaError(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '');
@@ -175,7 +177,7 @@ function KathmanduOfficeMapCanvas() {
       <GoogleMap
         mapId="DEMO_MAP_ID"
         defaultCenter={{ lat: location.lat, lng: location.lng }}
-        defaultZoom={16}
+        defaultZoom={17}
         gestureHandling="cooperative"
         streetViewControl={false}
         mapTypeControl={false}
@@ -252,8 +254,8 @@ export function GreenItOfficeMap() {
   }, []);
 
   const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `Green IT Solutions Pvt. Ltd., ${COMPANY_INFO.address}`
-  )}`;
+    COMPANY_INFO.name
+  )}&query_place_id=${GREEN_IT_PLACE_ID}`;
 
   const showSdkMap = Boolean(apiKey) && !useEmbedFallback;
 
