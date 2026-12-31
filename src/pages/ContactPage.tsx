@@ -11,7 +11,9 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/greenItContent';
 import { GreenItOfficeMap } from '../components/GreenItOfficeMap';
+import { WhatsAppIcon } from '../components/WhatsAppButton';
 import {
+  buildWhatsAppUrl,
   validateContactForm,
   type ContactFormData,
   type ValidationErrors,
@@ -382,17 +384,33 @@ export function ContactPage({ preselectedTopic }: ContactPageProps) {
               </dl>
             </div>
 
-            <div className="rounded-2xl border border-[#057A55]/25 bg-[#F4FBF7] p-6 sm:p-7 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#057A55]">
-                <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-                <span>Quick Response Team (QRT) Hotline</span>
+            <div className="rounded-2xl border border-[#057A55]/25 bg-[#F4FBF7] p-6 sm:p-7 space-y-4">
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#057A55]">
+                  <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+                  <span>Quick Response Team (QRT) Hotline</span>
+                </div>
+                <p className="font-mono text-2xl font-semibold tabular-nums text-[#0E1714]">
+                  {COMPANY_INFO.qrtMobile}
+                </p>
+                <p className="text-sm leading-relaxed text-[#4A5B54]">
+                  Dedicated direct line for existing Annual Maintenance Services (AMS) clients needing urgent infrastructure troubleshooting or on-site Kathmandu Valley dispatch.
+                </p>
               </div>
-              <p className="font-mono text-2xl font-semibold tabular-nums text-[#0E1714]">
-                {COMPANY_INFO.qrtMobile}
-              </p>
-              <p className="text-sm leading-relaxed text-[#4A5B54]">
-                Dedicated direct line for existing Annual Maintenance Services (AMS) clients needing urgent infrastructure troubleshooting or on-site Kathmandu Valley dispatch.
-              </p>
+              <div className="pt-1">
+                <a
+                  href={buildWhatsAppUrl(
+                    COMPANY_INFO.whatsappNumber,
+                    COMPANY_INFO.whatsappDefaultMessage
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-lg bg-[#128C7E] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0E7367] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#057A55] whitespace-nowrap"
+                >
+                  <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
             </div>
           </aside>
         </div>

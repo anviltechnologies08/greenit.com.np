@@ -3,6 +3,7 @@ import { SOLUTIONS, type PageKey } from './data/greenItContent';
 import { resolveRouteState, type RouteState } from './utils/siteLogic';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { WhatsAppFloatingButton } from './components/WhatsAppButton';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { SolutionsPage } from './pages/SolutionsPage';
@@ -171,6 +172,7 @@ export default function App() {
       </main>
 
       <Footer onNavigate={navigate} onSelectSolution={navigateToSolution} />
+      <WhatsAppFloatingButton contextLabel={activeSolution?.title} />
     </div>
   );
 }

@@ -169,3 +169,13 @@ export function validateCareerApplication(
 export function formatNumber(value: number): string {
   return new Intl.NumberFormat('en-US').format(value);
 }
+
+export function buildWhatsAppUrl(phoneNumber: string, message?: string): string {
+  const digits = phoneNumber.replace(/\D/g, '');
+  const baseUrl = `https://wa.me/${digits}`;
+  const trimmed = message?.trim();
+  if (!trimmed) {
+    return baseUrl;
+  }
+  return `${baseUrl}?text=${encodeURIComponent(trimmed)}`;
+}

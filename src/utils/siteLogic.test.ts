@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildWhatsAppUrl,
   calculateGreenRoi,
   filterByCategory,
   resolveRoute,
@@ -116,4 +117,13 @@ test('validateCareerApplication validates required fields and note length', () =
   });
 
   assert.deepEqual(valid, {});
+});
+
+test('buildWhatsAppUrl strips formatting characters and encodes optional message text', () => {
+  assert.equal(buildWhatsAppUrl('+977-9851034042'), 'https://wa.me/9779851034042');
+  assert.equal(
+    buildWhatsAppUrl('+977 985-103-4042', '  Hello Green IT Solutions  '),
+    'https://wa.me/9779851034042?text=Hello%20Green%20IT%20Solutions'
+  );
+  assert.equal(buildWhatsAppUrl('9779851034042', '   '), 'https://wa.me/9779851034042');
 });

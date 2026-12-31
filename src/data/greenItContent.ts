@@ -274,6 +274,10 @@ export const COMPANY_INFO = {
   phones: ['+977-1-5234472', '+977-1-5234756'],
   fax: '+977-1-5234894',
   qrtMobile: '+977-9851034042',
+  whatsappNumber: '9779851034042',
+  whatsappDisplay: '+977-9851034042',
+  whatsappDefaultMessage:
+    'Hello Green IT Solutions, I would like to inquire about your enterprise IT infrastructure solutions and services.',
   email: 'info@greenit.com.np',
   careersEmail: 'jobs@greenit.com.np',
   website: 'greenit.com.np',

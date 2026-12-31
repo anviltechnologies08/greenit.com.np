@@ -1,5 +1,7 @@
 import { Clock, Globe, Mail, MapPin, Phone, ShieldAlert } from 'lucide-react';
 import { COMPANY_INFO, type PageKey } from '../data/greenItContent';
+import { buildWhatsAppUrl } from '../utils/siteLogic';
+import { WhatsAppIcon } from './WhatsAppButton';
 
 interface FooterProps {
   onNavigate: (page: PageKey) => void;
@@ -126,6 +128,25 @@ export function Footer({ onNavigate, onSelectSolution }: FooterProps) {
                   <dt className="text-xs text-[#5E7068]">Quick Response Team (QRT)</dt>
                   <dd className="font-mono font-semibold tabular-nums text-[#057A55]">
                     {COMPANY_INFO.qrtMobile}
+                  </dd>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#1EBE5D]" />
+                <div>
+                  <dt className="text-xs text-[#5E7068]">WhatsApp Desk</dt>
+                  <dd className="font-mono text-xs sm:text-sm tabular-nums text-[#0E1714]">
+                    <a
+                      href={buildWhatsAppUrl(
+                        COMPANY_INFO.whatsappNumber,
+                        COMPANY_INFO.whatsappDefaultMessage
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[#0E1714] hover:text-[#057A55] transition-colors"
+                    >
+                      {COMPANY_INFO.whatsappDisplay}
+                    </a>
                   </dd>
                 </div>
               </div>
