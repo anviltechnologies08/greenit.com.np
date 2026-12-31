@@ -30,7 +30,7 @@ export interface CareerApplicationData {
 
 export type ValidationErrors<T> = Partial<Record<keyof T, string>>;
 
-const VALID_PAGES: PageKey[] = ['home', 'about', 'solutions', 'services', 'careers', 'contact'];
+const VALID_PAGES: PageKey[] = ['home', 'about', 'solutions', 'services', 'customers', 'careers', 'contact'];
 
 export interface RouteState {
   page: PageKey;

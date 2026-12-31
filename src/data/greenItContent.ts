@@ -1,4 +1,4 @@
-export type PageKey = 'home' | 'about' | 'solutions' | 'services' | 'careers' | 'contact';
+export type PageKey = 'home' | 'about' | 'solutions' | 'services' | 'customers' | 'careers' | 'contact';
 
 export type SolutionIconName =
   | 'server'
@@ -183,8 +183,40 @@ export interface SupportTier {
   recommended?: boolean;
 }
 
+export type CustomerIndustryCategory =
+  | 'Banking & Finance'
+  | 'Hydropower & Energy'
+  | 'Manufacturing & Trade'
+  | 'Public Sector & Agencies'
+  | 'Healthcare & Education'
+  | 'Corporate & Telecom';
+
+export interface CustomerDeploymentProfile {
+  id: string;
+  category: CustomerIndustryCategory;
+  clientLabel: string;
+  location: string;
+  engagementTitle: string;
+  summary: string;
+  solutionsDeployed: string[];
+  measuredImpact: string;
+  supportModel: string;
+}
+
+export interface DirectorProfile {
+  id: string;
+  role: string;
+  department: string;
+  initials: string;
+  defaultCaption: string;
+}
+
 export const IMAGES = {
   heroDatacenter: '/src/assets/images/hero_green_datacenter_1798539787670.jpg',
+  heroFiberBackbone: '/src/assets/images/hero_fiber_backbone_1798690152569.jpg',
+  heroKathmanduNoc: '/src/assets/images/hero_kathmandu_noc_1798690152819.jpg',
+  heroCloudStorage: '/src/assets/images/hero_cloud_storage_vault_1798690151971.jpg',
+  heroVdiWorkspace: '/src/assets/images/hero_vdi_workspace_1798690152293.jpg',
   kathmanduStudio: '/src/assets/images/about_kathmandu_studio_1798539792539.jpg',
   virtualizationInfra: '/src/assets/images/solution_virtualization_infra_1798539787725.jpg',
   networkOperations: '/src/assets/images/service_network_operations_1798539791207.jpg',
@@ -195,6 +227,39 @@ export const IMAGES = {
   solutionEmailSecurity: '/src/assets/images/sol_email_security_1798553623726.jpg',
   solutionVdi: '/src/assets/images/sol_vdi_workspace_1798553618877.jpg',
 } as const;
+
+export const HERO_BACKGROUND_SLIDES = [
+  {
+    id: 'green-datacenter',
+    src: IMAGES.heroDatacenter,
+    objectPosition: 'object-[65%_center] sm:object-center',
+    motionVariant: 'zoom-in-right',
+  },
+  {
+    id: 'fiber-backbone',
+    src: IMAGES.heroFiberBackbone,
+    objectPosition: 'object-[68%_center] sm:object-center',
+    motionVariant: 'zoom-in-left',
+  },
+  {
+    id: 'kathmandu-noc',
+    src: IMAGES.heroKathmanduNoc,
+    objectPosition: 'object-[62%_center] sm:object-center',
+    motionVariant: 'zoom-in-up',
+  },
+  {
+    id: 'cloud-storage-vault',
+    src: IMAGES.heroCloudStorage,
+    objectPosition: 'object-[70%_center] sm:object-center',
+    motionVariant: 'zoom-in-center',
+  },
+  {
+    id: 'vdi-workspace',
+    src: IMAGES.heroVdiWorkspace,
+    objectPosition: 'object-[64%_center] sm:object-center',
+    motionVariant: 'zoom-in-right',
+  },
+] as const;
 
 export const COMPANY_INFO = {
   name: 'Green IT Solutions Pvt. Ltd.',
@@ -259,6 +324,173 @@ export const COMPANY_PROFILE_FACTS: CompanyProfileFact[] = [
   { label: 'Support Model', value: '24/7 Quick Response Team (QRT) & Unified AMS' },
   { label: 'Advisory Framework', value: 'Baseline Surveys, SWOT, TCO, ROI & CB Analysis' },
   { label: 'Industries Served', value: 'Banking, Energy, Manufacturing, Public, Healthcare & Corporate' },
+];
+
+export const CORPORATE_IDENTITY = {
+  vision:
+    'To provide innovative and efficient IT Solutions and ITC related Services carrying a global vision for dynamic business enterprises in an emerging competitive environment.',
+  mission:
+    'To help our clients realize their goals through appropriate IT solutions, creating a greener society with a sustainable technological advancement.',
+  coreValues:
+    'Green IT Solutions highly optimizes your business processes. Our core values being scalability, reliability and availability, the central belief is that we regard our every customer equally and imagine satisfying them from all aspects. We are highly motivated to make a difference in your business with proper responsibility and accountability. Besides these values, we are bound to our norms of equality, integrity and durability. After all, we have an extravaganza of techno-revolution, all the while going green.',
+  coreValuePillars: [
+    'Scalability',
+    'Reliability',
+    'Availability',
+    'Equality',
+    'Integrity',
+    'Durability',
+  ],
+  whatWeValue: [
+    'Pristine quality in services we provide.',
+    'Direct and reliable communication channels.',
+    'Providing superior customer services to our clients.',
+    'Hiring and training competent IT Professionals.',
+    'Providing ethical and practical working atmosphere.',
+  ],
+} as const;
+
+export const DIRECTOR_PROFILES: DirectorProfile[] = [
+  {
+    id: 'managing-director',
+    role: 'Managing Director',
+    department: 'Corporate Strategy & Client Partnerships',
+    initials: 'MD',
+    defaultCaption: 'Executive Leadership · Kathmandu HQ',
+  },
+  {
+    id: 'technical-director',
+    role: 'Executive Director',
+    department: 'Enterprise Architecture & QRT Operations',
+    initials: 'ED',
+    defaultCaption: 'Systems Integration & Governance · Kathmandu HQ',
+  },
+];
+
+export const DIRECTORS_MESSAGE = {
+  eyebrow: 'Leadership Perspective',
+  title: 'Message from the Directors',
+  leadQuote:
+    'Every organization we serve—whether a commercial bank, a hydropower developer, or a growing national enterprise—deserves honest engineering, equal dedication, and technology built to last.',
+  paragraphs: [
+    'When we founded Green IT Solutions Pvt. Ltd. in Kathmandu, we set out to challenge a widespread misconception in enterprise IT: that reliability requires over-provisioning power-hungry hardware or locking institutions into rigid, single-vendor contracts. Our conviction was—and remains—that sustainable, thoughtfully engineered infrastructure delivers superior uptime while reducing energy waste and total cost of ownership.',
+    'Across every engagement, our board and engineering teams hold themselves accountable to scalability, reliability, and availability. We treat every customer equally, communicate directly and transparently, and stand behind every architecture long after deployment through structured Annual Maintenance Services and our 24/7 Quick Response Team.',
+    'As Nepal’s enterprises modernize for an increasingly competitive digital landscape, we remain deeply grateful to our valued customers, technology partners, and dedicated IT professionals. Together, we will keep advancing dependable, energy-conscious infrastructure—building a stronger business ecosystem and a greener society.',
+  ],
+  signOff: 'Warm regards,',
+  signatureTitle: 'Board of Directors',
+  signatureOrg: 'Green IT Solutions Pvt. Ltd. · Adarsha Nagar, Naya Naikap-14, Kathmandu, Nepal',
+} as const;
+
+export const CUSTOMER_PROFILES: CustomerDeploymentProfile[] = [
+  {
+    id: 'cust-commercial-bank-dc',
+    category: 'Banking & Finance',
+    clientLabel: 'National Commercial Bank',
+    location: 'Kathmandu Valley · Primary & DR Sites',
+    engagementTitle: 'HA Server Virtualization & Redundant SAN Consolidation',
+    summary:
+      'Consolidated 24 legacy physical application servers onto a 3-host N+1 Type-1 hypervisor cluster paired with dual-controller SAN storage and automated disaster replication.',
+    solutionsDeployed: ['Virtualization', 'Storage', 'Business Continuity Plan'],
+    measuredImpact: '68% lower rack power draw · Zero unplanned banking downtime',
+    supportModel: 'Mission-Critical 24/7 QRT AMS',
+  },
+  {
+    id: 'cust-dev-bank-security',
+    category: 'Banking & Finance',
+    clientLabel: 'Multi-Branch Development Bank',
+    location: '40+ Branches Nationwide',
+    engagementTitle: 'Zero-Trust Perimeter Security & Active Directory Hardening',
+    summary:
+      'Deployed HA next-generation perimeter firewalls, segmented branch VPN fabric, centralized identity governance, and multi-layered email threat protection.',
+    solutionsDeployed: ['Security', 'Active Directory Solutions', 'Email Security'],
+    measuredImpact: '99.95% inter-branch link uptime · Audit-ready compliance logs',
+    supportModel: 'Enterprise QRT & Visible Network Monitoring',
+  },
+  {
+    id: 'cust-hydropower-wan',
+    category: 'Hydropower & Energy',
+    clientLabel: 'Himalayan Hydropower Project Group',
+    location: 'Kathmandu Head Office & 4 Project Sites',
+    engagementTitle: 'Resilient Multi-Site WAN/VPN & Sovereign Corporate Mail',
+    summary:
+      'Architected redundant encrypted WAN links uniting remote power-generation sites with Kathmandu headquarters, backed by an on-premises HA corporate messaging platform.',
+    solutionsDeployed: ['Email Solution', 'Security', 'Business Continuity Plan'],
+    measuredImpact: '48% 3-year messaging savings · Continuous site telemetry',
+    supportModel: '24/7 Visible Network Monitoring & AMS',
+  },
+  {
+    id: 'cust-energy-utility-db',
+    category: 'Hydropower & Energy',
+    clientLabel: 'Renewable Energy Utility',
+    location: 'Kathmandu · Operations Center',
+    engagementTitle: 'High-Availability Enterprise Database & Storage Vault',
+    summary:
+      'Engineered active-standby relational database clusters on mirrored NVMe-accelerated storage with immutable off-site backup snapshots for generation and billing data.',
+    solutionsDeployed: ['Database Management', 'Storage', 'Servers'],
+    measuredImpact: 'Sub-15-minute RPO · 3.4× faster end-of-month reporting',
+    supportModel: 'Enterprise QRT AMS & Quarterly Health Audits',
+  },
+  {
+    id: 'cust-manufacturing-vdi',
+    category: 'Manufacturing & Trade',
+    clientLabel: 'National Industrial & FMCG Group',
+    location: 'Kathmandu HQ & Birgunj / Hetauda Plants',
+    engagementTitle: 'Zero-Client VDI Rollout & Centralized ERP Compute',
+    summary:
+      'Replaced 110 high-wattage desktop towers across plant offices and distribution desks with <5W stateless zero-client endpoints served from a centralized HA VDI cluster.',
+    solutionsDeployed: ['Virtual Desktop Infrastructure (VDI)', 'Virtualization', 'Servers'],
+    measuredImpact: '72% endpoint power cut · Minutes-fast terminal replacement',
+    supportModel: 'Annual Maintenance Services & Staff Training',
+  },
+  {
+    id: 'cust-public-agency-audit',
+    category: 'Public Sector & Agencies',
+    clientLabel: 'National Public-Sector Institution',
+    location: 'Singha Durbar / Kathmandu Corridor',
+    engagementTitle: 'Baseline Infrastructure Survey, Sovereign Storage & Backup',
+    summary:
+      'Conducted a scientific baseline infrastructure audit and modernized core directory services, document storage arrays, and air-gapped immutable recovery vaults.',
+    solutionsDeployed: ['Storage', 'Active Directory Solutions', 'Business Continuity Plan'],
+    measuredImpact: '100% documented runbooks · Verified quarterly DR drills',
+    supportModel: 'Scientific Reporting & Resident Engineering',
+  },
+  {
+    id: 'cust-hospital-campus',
+    category: 'Healthcare & Education',
+    clientLabel: 'Multi-Specialty Teaching Hospital',
+    location: 'Kathmandu Valley',
+    engagementTitle: 'Silent VDI Nursing Stations & Resilient Clinical Record Storage',
+    summary:
+      'Implemented cool, quiet zero-client workstations for clinical departments backed by dual-fabric SAN storage protecting patient records and imaging archives 24/7.',
+    solutionsDeployed: ['Virtual Desktop Infrastructure (VDI)', 'Storage', 'Database Management'],
+    measuredImpact: '99.98% clinical system availability · Lower ward heat & noise',
+    supportModel: 'Mission-Critical 24/7 QRT AMS',
+  },
+  {
+    id: 'cust-university-labs',
+    category: 'Healthcare & Education',
+    clientLabel: 'Higher Education & Research Campus',
+    location: 'Lalitpur & Kathmandu',
+    engagementTitle: 'Green Computing Labs & Campus Network Modernization',
+    summary:
+      'Transformed multi-building student labs onto centralized virtual desktops and segmented campus switching, cutting electricity bills while simplifying term resets.',
+    solutionsDeployed: ['Virtual Desktop Infrastructure (VDI)', 'Security', 'Servers'],
+    measuredImpact: '65% lab energy reduction · Centralized image updates in 10 mins',
+    supportModel: 'Essential Care AMS & Admin Training',
+  },
+  {
+    id: 'cust-corporate-conglomerate',
+    category: 'Corporate & Telecom',
+    clientLabel: 'Multi-Division Corporate House',
+    location: 'Kathmandu & 14 Regional Offices',
+    engagementTitle: '380-Seat Sovereign Corporate Email Cluster & Email Security',
+    summary:
+      'Migrated 380 mailboxes off escalating recurring cloud subscriptions onto a dual-node HA on-premises messaging cluster protected by DMARC, sandboxing, and anti-phishing gateways.',
+    solutionsDeployed: ['Email Solution', 'Email Security', 'Virtualization'],
+    measuredImpact: '54% 3-year email TCO reduction · Instant LAN mailbox speed',
+    supportModel: 'Enterprise QRT AMS & Resident Support',
+  },
 ];
 
 export const SERVICE_DELIVERY_STEPS = [

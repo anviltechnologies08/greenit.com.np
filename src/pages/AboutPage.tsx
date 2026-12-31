@@ -4,10 +4,14 @@ import {
   Award,
   Building2,
   Check,
+  Compass,
+  Eye,
+  HeartHandshake,
   Leaf,
   MapPin,
   Phone,
   ShieldAlert,
+  Target,
   TrendingUp,
 } from 'lucide-react';
 import {
@@ -15,15 +19,19 @@ import {
   COMPANY_ABOUT_DETAIL,
   COMPANY_INFO,
   COMPANY_PROFILE_FACTS,
+  CORPORATE_IDENTITY,
   IMAGES,
   PARTNERS,
+  type PageKey,
 } from '../data/greenItContent';
 import { filterByCategory } from '../utils/siteLogic';
 import { Reveal } from '../components/Reveal';
 import { PartnerLogo } from '../components/PartnerLogo';
 import { ClientSectorIcon } from '../components/SectionIcons';
+import { DirectorsMessageSection } from '../components/DirectorsMessageSection';
 
 interface AboutPageProps {
+  onNavigate: (page: PageKey) => void;
   onRequestConsultation: (topic: string) => void;
 }
 
@@ -66,7 +74,7 @@ const PILLARS = [
   },
 ];
 
-export function AboutPage({ onRequestConsultation }: AboutPageProps) {
+export function AboutPage({ onNavigate, onRequestConsultation }: AboutPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const visiblePartners = filterByCategory(PARTNERS, selectedCategory, 'category');
 
@@ -112,7 +120,7 @@ export function AboutPage({ onRequestConsultation }: AboutPageProps) {
                 Our Mission · “{COMPANY_INFO.slogan}”
               </p>
               <p className="font-display text-lg sm:text-xl font-bold leading-snug text-[#0E1714]">
-                “{COMPANY_INFO.mission}”
+                “{CORPORATE_IDENTITY.mission}”
               </p>
               <p className="text-xs leading-relaxed text-[#4A5B54]">
                 {COMPANY_INFO.philosophy}
@@ -214,6 +222,110 @@ export function AboutPage({ onRequestConsultation }: AboutPageProps) {
             </div>
           </div>
         </section>
+      </Reveal>
+
+      {/* Our Vision, Mission, Core Values & What We Value */}
+      <Reveal>
+        <section
+          aria-labelledby="vision-values-heading"
+          className="border-t border-[#E2E8E5] bg-[#F2F6F4] py-14 sm:py-16 lg:py-20"
+        >
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-8 lg:px-10 xl:px-12">
+            <div className="max-w-2xl space-y-2.5">
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#057A55]">
+                <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Purpose &amp; Principles</span>
+              </p>
+              <h2
+                id="vision-values-heading"
+                className="font-display text-3xl font-bold tracking-tight text-[#0E1714] sm:text-4xl"
+              >
+                Our Vision, Mission &amp; Core Values
+              </h2>
+            </div>
+
+            {/* Vision & Mission — 2-Column Executive Row */}
+            <div className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-2">
+              <article className="rounded-2xl border border-[#DCE5E0] bg-white p-6 sm:p-8 space-y-4">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#057A55]">
+                    <Eye className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display text-xl font-bold text-[#0E1714]">
+                    Our Vision
+                  </h3>
+                </div>
+                <p className="text-sm leading-relaxed text-[#3D4E47] sm:text-[15px]">
+                  {CORPORATE_IDENTITY.vision}
+                </p>
+              </article>
+
+              <article className="rounded-2xl border border-[#DCE5E0] bg-white p-6 sm:p-8 space-y-4">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#057A55]">
+                    <Target className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display text-xl font-bold text-[#0E1714]">
+                    Our Mission
+                  </h3>
+                </div>
+                <p className="text-sm leading-relaxed text-[#3D4E47] sm:text-[15px]">
+                  {CORPORATE_IDENTITY.mission}
+                </p>
+              </article>
+            </div>
+
+            {/* Our Core Values & What We Value — Asymmetric 12-Column Split */}
+            <div className="mt-6 grid gap-6 lg:grid-cols-12">
+              <article className="lg:col-span-7 flex flex-col justify-between rounded-2xl border border-[#DCE5E0] bg-white p-6 sm:p-8 space-y-5">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EE] text-[#057A55]">
+                      <HeartHandshake className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-display text-xl font-bold text-[#0E1714]">
+                      Our Core Values
+                    </h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[#3D4E47] sm:text-[15px]">
+                    {CORPORATE_IDENTITY.coreValues}
+                  </p>
+                </div>
+
+                <div className="border-t border-[#EDF2EF] pt-4 text-xs font-semibold text-[#057A55]">
+                  {CORPORATE_IDENTITY.coreValuePillars.join(' · ')}
+                </div>
+              </article>
+
+              <article className="lg:col-span-5 rounded-2xl border border-[#DCE5E0] bg-white p-6 sm:p-8 space-y-4">
+                <h3 className="font-display text-xl font-bold text-[#0E1714]">
+                  What We Value
+                </h3>
+                <ul className="divide-y divide-[#EDF2EF] text-sm text-[#2F3E38]">
+                  {CORPORATE_IDENTITY.whatWeValue.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 py-3 first:pt-1 last:pb-0 leading-snug"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 shrink-0 text-sm font-bold text-[#057A55]"
+                      >
+                        ❖
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      {/* Message from the Directors (with ready-to-upload director portrait frames) */}
+      <Reveal>
+        <DirectorsMessageSection />
       </Reveal>
 
       {/* Four Operating Pillars */}
@@ -334,13 +446,23 @@ export function AboutPage({ onRequestConsultation }: AboutPageProps) {
       <Reveal>
         <section className="border-t border-[#E2E8E5] bg-white py-14 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-8 lg:px-10 xl:px-12">
-            <div className="max-w-2xl space-y-2.5">
-              <p className="text-xs font-semibold text-[#057A55]">
-                Clients & National Reach
-              </p>
-              <h2 className="font-display text-3xl font-bold tracking-tight text-[#0E1714]">
-                Industries powered by Green IT infrastructure across Nepal
-              </h2>
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl space-y-2.5">
+                <p className="text-xs font-semibold text-[#057A55]">
+                  Customers &amp; National Reach
+                </p>
+                <h2 className="font-display text-3xl font-bold tracking-tight text-[#0E1714]">
+                  Industries powered by Green IT infrastructure across Nepal
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('customers')}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#057A55] transition-colors hover:text-[#046C4E] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Explore Our Customers Portfolio
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
 
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

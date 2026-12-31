@@ -20,7 +20,9 @@ import {
   CASE_STUDIES,
   CLIENT_SECTORS,
   COMPANY_INFO,
+  CORPORATE_IDENTITY,
   GREEN_COMPUTING_COMPARISON,
+  HERO_BACKGROUND_SLIDES,
   HERO_METRICS,
   IMAGES,
   METHODOLOGY_STEPS,
@@ -29,6 +31,7 @@ import {
   SOLUTIONS,
   type PageKey,
 } from '../data/greenItContent';
+import { HeroBackgroundSlideshow } from '../components/HeroBackgroundSlideshow';
 import { MediaFrame } from '../components/MediaFrame';
 import { Reveal } from '../components/Reveal';
 import { GreenRoiEstimator } from '../components/GreenRoiEstimator';
@@ -61,27 +64,19 @@ export function HomePage({
 
   return (
     <div className="animate-page-enter">
-      {/* Hero Section — Full-bleed softly faded architectural background */}
+      {/* Hero Section — Full-bleed smoothly zooming & rotating architectural background */}
       <section className="relative overflow-hidden bg-[#EEF5F1]">
-        {/* Faded Hero Background Image */}
-        <img
-          src={IMAGES.heroDatacenter}
-          alt=""
-          aria-hidden="true"
-          referrerPolicy="no-referrer"
-          loading="eager"
-          decoding="async"
-          className="pointer-events-none select-none absolute inset-0 h-full w-full object-cover object-[65%_center] sm:object-center"
-        />
+        {/* Randomized Rotating Hero Background with Smooth Ken Burns Zoom/Pan */}
+        <HeroBackgroundSlideshow slides={HERO_BACKGROUND_SLIDES} />
         {/* Directional light-theme fade scrim: preserves crisp WCAG AA text contrast on left while revealing the sunlit glass architecture on right */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F8FAF9]/[0.94] via-[#F8FAF9]/[0.86] to-[#F8FAF9]/[0.72] lg:from-[#F8FAF9]/[0.95] lg:via-[#F8FAF9]/[0.80] lg:to-[#F8FAF9]/[0.36]"
+          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#F8FAF9]/[0.96] via-[#F8FAF9]/[0.88] to-[#F8FAF9]/[0.70] lg:from-[#F8FAF9]/[0.96] lg:via-[#F8FAF9]/[0.84] lg:to-[#F8FAF9]/[0.32]"
         />
         {/* Soft top & bottom edge blend into header and partners band */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F8FAF9]/65 via-transparent to-[#F8FAF9]"
+          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#F8FAF9]/65 via-transparent to-[#F8FAF9]"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 pb-10 pt-7 sm:px-8 sm:pb-12 sm:pt-10 lg:px-10 lg:pt-14 lg:pb-14 xl:px-12 xl:pt-20 xl:pb-16">
@@ -547,10 +542,10 @@ export function HomePage({
               </div>
               <button
                 type="button"
-                onClick={() => onRequestConsultation('Enterprise IT Consultation')}
+                onClick={() => onNavigate('customers')}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#057A55] transition-colors hover:text-[#046C4E] whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Request sector reference brief
+                Explore Our Valued Customers
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
@@ -780,6 +775,54 @@ export function HomePage({
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      {/* Vision, Mission & Directors Leadership Preview */}
+      <Reveal>
+        <section
+          aria-labelledby="home-vision-heading"
+          className="border-t border-[#E2E8E5] bg-[#F8FAF9] py-14 sm:py-16 lg:py-20"
+        >
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-8 lg:px-10 xl:px-12">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl space-y-2.5">
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#057A55]">
+                  <Leaf className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Our Purpose &amp; Leadership</span>
+                </p>
+                <h2
+                  id="home-vision-heading"
+                  className="font-display text-3xl font-bold tracking-tight text-[#0E1714] sm:text-4xl"
+                >
+                  Guided by global vision, equality, and green technology
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('about')}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#057A55] transition-colors hover:text-[#046C4E] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Core Values &amp; Message from Directors
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              <article className="rounded-2xl border border-[#DCE5E0] bg-white p-6 sm:p-7 space-y-2.5">
+                <p className="text-xs font-semibold text-[#057A55]">Our Vision</p>
+                <p className="text-sm leading-relaxed text-[#2F3E38] sm:text-[15px]">
+                  {CORPORATE_IDENTITY.vision}
+                </p>
+              </article>
+              <article className="rounded-2xl border border-[#DCE5E0] bg-white p-6 sm:p-7 space-y-2.5">
+                <p className="text-xs font-semibold text-[#057A55]">Our Mission</p>
+                <p className="text-sm leading-relaxed text-[#2F3E38] sm:text-[15px]">
+                  {CORPORATE_IDENTITY.mission}
+                </p>
+              </article>
             </div>
           </div>
         </section>

@@ -8,6 +8,7 @@ import { AboutPage } from './pages/AboutPage';
 import { SolutionsPage } from './pages/SolutionsPage';
 import { SolutionDetailPage } from './pages/SolutionDetailPage';
 import { ServicesPage } from './pages/ServicesPage';
+import { CustomersPage } from './pages/CustomersPage';
 import { CareersPage } from './pages/CareersPage';
 import { ContactPage } from './pages/ContactPage';
 
@@ -16,6 +17,7 @@ const PAGE_TITLES: Record<PageKey, string> = {
   about: 'About Us — Green IT Solutions Pvt. Ltd.',
   solutions: 'Enterprise Solutions — Green IT Solutions Pvt. Ltd.',
   services: 'Corporate IT Services & AMS — Green IT Solutions Pvt. Ltd.',
+  customers: 'Our Valued Customers — Green IT Solutions Pvt. Ltd.',
   careers: 'Careers in Kathmandu — Green IT Solutions Pvt. Ltd.',
   contact: 'Contact Us — Green IT Solutions Pvt. Ltd.',
 };
@@ -137,7 +139,10 @@ export default function App() {
           />
         )}
         {currentPage === 'about' && (
-          <AboutPage onRequestConsultation={handleRequestConsultation} />
+          <AboutPage
+            onNavigate={navigate}
+            onRequestConsultation={handleRequestConsultation}
+          />
         )}
         {currentPage === 'solutions' && activeSolution && (
           <SolutionDetailPage
@@ -155,6 +160,9 @@ export default function App() {
         )}
         {currentPage === 'services' && (
           <ServicesPage onRequestConsultation={handleRequestConsultation} />
+        )}
+        {currentPage === 'customers' && (
+          <CustomersPage onRequestConsultation={handleRequestConsultation} />
         )}
         {currentPage === 'careers' && <CareersPage />}
         {currentPage === 'contact' && (

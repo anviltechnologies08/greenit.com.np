@@ -12,6 +12,7 @@ const NAV_ITEMS: { key: PageKey; label: string }[] = [
   { key: 'about', label: 'About' },
   { key: 'solutions', label: 'Solutions' },
   { key: 'services', label: 'Services' },
+  { key: 'customers', label: 'Customers' },
   { key: 'careers', label: 'Careers' },
 ];
 
@@ -58,8 +59,8 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           />
         </a>
 
-        {/* Zone 2: 5 concise single-line navigation links */}
-        <nav aria-label="Main navigation" className="hidden md:flex h-full items-center gap-5 lg:gap-9">
+        {/* Zone 2: 6 concise single-line navigation links */}
+        <nav aria-label="Main navigation" className="hidden md:flex h-full items-center gap-4 lg:gap-7">
           {NAV_ITEMS.map((item) => {
             const isActive = currentPage === item.key;
             return (

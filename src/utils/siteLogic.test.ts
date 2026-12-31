@@ -13,6 +13,8 @@ test('resolveRoute and resolveRouteState map top-level and individual solution r
   assert.equal(resolveRoute('/'), 'home');
   assert.equal(resolveRoute('/solutions'), 'solutions');
   assert.equal(resolveRoute('#/services'), 'services');
+  assert.equal(resolveRoute('#/customers'), 'customers');
+  assert.equal(resolveRoute('/CUSTOMERS/'), 'customers');
   assert.equal(resolveRoute('/CAREERS/'), 'careers');
   assert.equal(resolveRoute('/about?tab=qrt'), 'about');
   assert.equal(resolveRoute('/non-existent'), 'home');

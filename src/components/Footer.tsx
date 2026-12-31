@@ -11,6 +11,7 @@ const FOOTER_LINKS: { key: PageKey; label: string }[] = [
   { key: 'about', label: 'About Us' },
   { key: 'solutions', label: 'Solutions' },
   { key: 'services', label: 'Services' },
+  { key: 'customers', label: 'Customers' },
   { key: 'careers', label: 'Careers' },
   { key: 'contact', label: 'Contact' },
 ];
