@@ -205,10 +205,9 @@ export interface CustomerDeploymentProfile {
 
 export interface DirectorProfile {
   id: string;
+  name: string;
   role: string;
-  department: string;
-  initials: string;
-  defaultCaption: string;
+  photo: string;
 }
 
 export const IMAGES = {
@@ -352,18 +351,16 @@ export const CORPORATE_IDENTITY = {
 
 export const DIRECTOR_PROFILES: DirectorProfile[] = [
   {
-    id: 'managing-director',
-    role: 'Managing Director',
-    department: 'Corporate Strategy & Client Partnerships',
-    initials: 'MD',
-    defaultCaption: 'Executive Leadership · Kathmandu HQ',
+    id: 'binod-dhakal',
+    name: 'Er. Binod Dhakal',
+    role: 'Executive Chairperson',
+    photo: '/assets/aistudio/Gemini_Generated_Image_79daca158b071e49_89197586.jpeg',
   },
   {
-    id: 'technical-director',
-    role: 'Executive Director',
-    department: 'Enterprise Architecture & QRT Operations',
-    initials: 'ED',
-    defaultCaption: 'Systems Integration & Governance · Kathmandu HQ',
+    id: 'raju-adhikari',
+    name: 'Mr. Raju Adhikari',
+    role: 'Chief Technology Officer',
+    photo: '/assets/aistudio/a0a9290c-b571-418c-bc9a-49ce3223852a_ce3f5c26.webp',
   },
 ];
 
